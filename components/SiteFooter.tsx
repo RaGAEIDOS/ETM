@@ -18,6 +18,7 @@ const COPY = {
     cs50x: "مسار CS50x",
     leaderboard: "صدارة المتعلمين",
     linux: "قسم لينكس",
+    anahr: "أنا حر — @anaHr",
     religious: "الدورات الدينية",
     playground: "محرر C++",
     projects: "المشاريع",
@@ -41,6 +42,7 @@ const COPY = {
     cs50x: "CS50x Track",
     leaderboard: "Front-Runners",
     linux: "Linux Section",
+    anahr: "anaHr — I'm Free",
     religious: "Religious Courses",
     playground: "C++ Playground",
     projects: "Projects",
@@ -89,6 +91,7 @@ export default function SiteFooter() {
               <li><Link href="/cs50x" className="hover:text-cyan-300 transition-colors">{c.cs50x}</Link></li>
               <li><Link href="/leaderboard" className="hover:text-cyan-300 transition-colors">{c.leaderboard}</Link></li>
               <li><Link href="/linux" className="hover:text-cyan-300 transition-colors">{c.linux}</Link></li>
+              <li><Link href="/anahr" className="hover:text-cyan-300 transition-colors">{c.anahr}</Link></li>
               <li><Link href="/islamic-studies" className="hover:text-cyan-300 transition-colors">{c.religious}</Link></li>
               <li><Link href="/playground" className="hover:text-cyan-300 transition-colors">{c.playground}</Link></li>
               <li><Link href="/projects" className="hover:text-cyan-300 transition-colors">{c.projects}</Link></li>

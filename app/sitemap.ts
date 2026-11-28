@@ -8,6 +8,7 @@ import { linuxVideos } from "@/lib/linux-videos";
 import { paCourses, paVideos } from "@/lib/programmingadvices-videos";
 import { allReligiousLessons, religiousCourses } from "@/lib/religious";
 import { SELF_DEVELOPMENT_BOOKS } from "@/lib/self-development";
+import { ANAHR_PLAYLISTS, orderedAnahrVideos } from "@/lib/anahr";
 
 const BASE_URL = "https://etm-learning.vercel.app";
 
@@ -86,6 +87,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entries.push(entry(`/programmingadvices/${video.id}`, "monthly", 0.5));
   });
   entries.push(entry("/programmingadvices/review", "monthly", 0.4));
+  entries.push(entry("/anahr", "weekly", 0.8));
+  entries.push(entry("/anahr/quick-battle", "monthly", 0.5));
+  entries.push(entry("/anahr/review", "monthly", 0.4));
+  ANAHR_PLAYLISTS.forEach((playlist) => {
+    entries.push(entry(`/anahr/${playlist.id}`, "monthly", 0.6));
+  });
+  orderedAnahrVideos.forEach((video) => {
+    entries.push(entry(`/anahr/${video.playlistId}/${video.id}`, "monthly", 0.5));
+    entries.push(entry(`/anahr/${video.playlistId}/${video.id}/battle`, "monthly", 0.4));
+  });
   entries.push(entry("/islamic-studies", "weekly", 0.8));
   religiousCourses.forEach((course) => {
     entries.push(entry(`/islamic-studies/course/${course.id}`, "monthly", 0.6));

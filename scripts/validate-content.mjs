@@ -627,6 +627,158 @@ await importEachLesson(async (m, f) => {
   for (let i = 1; i <= 53; i++) if (!seenNums.has(i)) fail('lib/linux-videos.ts', -1, `missing video number ${i}`);
 }
 
+// ---------- @anaHr track: integrity, credit, battle generator ----------
+{
+  const m = await importLib('lib/anahr.ts');
+  const playlists = m.ANAHR_PLAYLISTS ?? [];
+  const topics = new Set((m.ANAHR_TOPICS ?? []).map((t) => t.id));
+  const requiredCredit =
+    'Content by @anaHr on YouTube. This platform is not affiliated with this channel.';
+  if (m.ANAHR_CREDIT !== requiredCredit) fail('lib/anahr.ts', -1, 'ANAHR_CREDIT differs from the required credit line');
+  if (m.ANAHR_CHANNEL !== 'https://www.youtube.com/@anaHr') fail('lib/anahr.ts', -1, 'invalid ANAHR_CHANNEL');
+  if (m.ANAHR_CHANNEL_ID !== 'UCLIvNqBJtlcw9ymmRhyAacw') fail('lib/anahr.ts', -1, 'invalid ANAHR_CHANNEL_ID');
+  if (playlists.length !== 16) fail('lib/anahr.ts', -1, `expected 16 public playlists, got ${playlists.length}`);
+  if (playlists.filter((p) => p.status === 'ready').length !== 1) fail('lib/anahr.ts', -1, 'exactly one pilot playlist must be ready');
+  const seenSlugs = new Set();
+  const seenPlaylistIds = new Set();
+  let listedVideos = 0;
+  for (const p of playlists) {
+    const slug = String(p?.id ?? '');
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) fail('lib/anahr.ts', -1, `playlist slug "${slug}" invalid`);
+    else if (seenSlugs.has(slug)) fail('lib/anahr.ts', -1, `duplicate playlist slug "${slug}"`);
+    seenSlugs.add(slug);
+    if (!topics.has(p.topic)) fail('lib/anahr.ts', -1, `playlist "${slug}": unknown topic "${p.topic}"`);
+    if (!/^PL[A-Za-z0-9_-]{32}$/.test(String(p.playlistId ?? ''))) fail('lib/anahr.ts', -1, `playlist "${slug}": invalid playlist id "${p.playlistId}"`);
+    else if (seenPlaylistIds.has(p.playlistId)) fail('lib/anahr.ts', -1, `duplicate playlist id "${p.playlistId}"`);
+    seenPlaylistIds.add(p.playlistId);
+    if (p.playlistUrl !== `https://www.youtube.com/playlist?list=${p.playlistId}`) fail('lib/anahr.ts', -1, `playlist "${slug}": unexpected playlistUrl`);
+    if (!String(p.title ?? '').trim() || !String(p.titleEn ?? '').trim()) fail('lib/anahr.ts', -1, `playlist "${slug}": empty title`);
+    if (!String(p.originalTitle ?? '').trim()) fail('lib/anahr.ts', -1, `playlist "${slug}": empty originalTitle`);
+    if (!String(p.description ?? '').trim() || !String(p.descriptionEn ?? '').trim()) fail('lib/anahr.ts', -1, `playlist "${slug}": empty description`);
+    checkMixed('lib/anahr.ts', `playlist "${slug}" description`, p.description);
+    if (!Number.isInteger(p.videoCount) || p.videoCount < 1) fail('lib/anahr.ts', -1, `playlist "${slug}": invalid videoCount ${p.videoCount}`);
+    if (!/^from-[a-z]+-\d+ to-[a-z]+-\d+$/.test(String(p.color ?? ''))) fail('lib/anahr.ts', -1, `playlist "${slug}": invalid color "${p.color}"`);
+    if (p.status !== 'ready' && p.status !== 'metadata-only') fail('lib/anahr.ts', -1, `playlist "${slug}": invalid status "${p.status}"`);
+    listedVideos += p.videoCount;
+  }
+  if (listedVideos !== m.ANAHR_TOTAL_LISTED_VIDEOS) fail('lib/anahr.ts', -1, `ANAHR_TOTAL_LISTED_VIDEOS ${m.ANAHR_TOTAL_LISTED_VIDEOS} != sum ${listedVideos}`);
+
+  const videos = m.ANAHR_VIDEOS ?? [];
+  if (videos.length !== 5) fail('lib/anahr.ts', -1, `pilot playlist must have exactly 5 curated lessons, got ${videos.length}`);
+  const pilot = playlists.find((p) => p.id === 'numbers');
+  if (!pilot || pilot.status !== 'ready') fail('lib/anahr.ts', -1, 'the "numbers" pilot playlist is missing or not ready');
+  const seenIds = new Set();
+  const seenNumbers = new Set();
+  const seenYouTube = new Set();
+  const focusIds = new Set(['intro', 'properties', 'identity', 'order', 'types']);
+  const sentenceCount = (text) => (String(text).match(/[.!?؟]/g) ?? []).length;
+  for (const v of videos) {
+    const vid = String(v?.id ?? '');
+    if (!/^numbers-\d{2}$/.test(vid)) fail('lib/anahr.ts', -1, `video id "${vid}" not matching numbers-NN`);
+    else if (seenIds.has(vid)) fail('lib/anahr.ts', -1, `duplicate video id "${vid}"`);
+    seenIds.add(vid);
+    if (v.playlistId !== 'numbers') fail('lib/anahr.ts', -1, `video "${vid}": pilot lesson must belong to "numbers"`);
+    if (!Number.isInteger(v.number) || v.number < 1 || v.number > 5) fail('lib/anahr.ts', -1, `video "${vid}": number ${v.number} out of 1..5`);
+    else if (seenNumbers.has(v.number)) fail('lib/anahr.ts', -1, `video "${vid}": duplicate number ${v.number}`);
+    seenNumbers.add(v.number);
+    if (vid !== `numbers-${String(v.number).padStart(2, '0')}`) fail('lib/anahr.ts', -1, `video id "${vid}" != number ${v.number}`);
+    if (!/^[A-Za-z0-9_-]{11}$/.test(String(v.youtubeId ?? ''))) fail('lib/anahr.ts', -1, `video "${vid}": invalid youtubeId "${v.youtubeId}"`);
+    else if (seenYouTube.has(v.youtubeId)) fail('lib/anahr.ts', -1, `video "${vid}": duplicate youtubeId "${v.youtubeId}"`);
+    seenYouTube.add(v.youtubeId);
+    if (v.youtube !== `https://www.youtube.com/watch?v=${v.youtubeId}&list=${pilot?.playlistId ?? ''}`) fail('lib/anahr.ts', -1, `video "${vid}": unexpected youtube URL`);
+    if (!/^PT(?:\d+H)?(?:\d+M)?(?:\d+S)?$/.test(String(v.duration ?? ''))) fail('lib/anahr.ts', -1, `video "${vid}": invalid ISO duration "${v.duration}"`);
+    if (!String(v.title ?? '').trim() || !String(v.titleEn ?? '').trim()) fail('lib/anahr.ts', -1, `video "${vid}": empty title/titleEn`);
+    if (!String(v.originalTitle ?? '').trim()) fail('lib/anahr.ts', -1, `video "${vid}": empty originalTitle`);
+    if (!String(v.section ?? '').trim() || !String(v.sectionEn ?? '').trim()) fail('lib/anahr.ts', -1, `video "${vid}": empty section/sectionEn`);
+    if (!String(v.summary ?? '').trim() || !String(v.summaryEn ?? '').trim()) fail('lib/anahr.ts', -1, `video "${vid}": empty summary/summaryEn`);
+    checkMixed('lib/anahr.ts', `video "${vid}" summary`, v.summary);
+    checkMixed('lib/anahr.ts', `video "${vid}" title`, v.title);
+    const arSentences = sentenceCount(v.summary);
+    const enSentences = sentenceCount(v.summaryEn);
+    if (arSentences < 2 || arSentences > 5) fail('lib/anahr.ts', -1, `video "${vid}": Arabic summary has ${arSentences} sentence marks (need 2..4)`);
+    if (enSentences < 2 || enSentences > 5) fail('lib/anahr.ts', -1, `video "${vid}": English summary has ${enSentences} sentence marks (need 2..4)`);
+    if (v.reviewed !== false) fail('lib/anahr.ts', -1, `video "${vid}": pilot summaries must stay reviewed:false until caption review`);
+    const terms = v.terms ?? [];
+    if (terms.length < 1 || terms.length > 5) fail('lib/anahr.ts', -1, `video "${vid}": ${terms.length} terms (need 1..5)`);
+    const seenTerms = new Set();
+    for (const [ti, t] of terms.entries()) {
+      if (!String(t?.term ?? '').trim() || !String(t?.ar ?? '').trim()) fail('lib/anahr.ts', -1, `video "${vid}" term ${ti}: empty term/ar`);
+      if (!String(t?.example?.ar ?? '').trim() || !String(t?.example?.en ?? '').trim()) fail('lib/anahr.ts', -1, `video "${vid}" term ${ti}: incomplete example`);
+      checkMixed('lib/anahr.ts', `video "${vid}" term ${ti}`, t.ar);
+      checkMixed('lib/anahr.ts', `video "${vid}" term ${ti} example`, t.example.ar);
+      if (seenTerms.has(t.term)) fail('lib/anahr.ts', -1, `video "${vid}": duplicate term "${t.term}"`);
+      seenTerms.add(t.term);
+    }
+    const battle = v.battle ?? {};
+    if (battle.generator !== 'math') fail('lib/anahr.ts', -1, `video "${vid}": pilot battle generator must be "math"`);
+    if (!focusIds.has(battle.focus)) fail('lib/anahr.ts', -1, `video "${vid}": invalid battle focus "${battle.focus}"`);
+    if (!Array.isArray(battle.skills) || battle.skills.length < 1) fail('lib/anahr.ts', -1, `video "${vid}": empty battle skills`);
+    for (const [si, skill] of (battle.skills ?? []).entries()) {
+      if (!String(skill?.ar ?? '').trim() || !String(skill?.en ?? '').trim()) fail('lib/anahr.ts', -1, `video "${vid}" skill ${si}: empty ar/en`);
+    }
+  }
+  if (seenNumbers.size !== 5) fail('lib/anahr.ts', -1, `pilot lessons cover ${seenNumbers.size}/5 numbers`);
+  if (typeof m.findAnahrVideo !== 'function') fail('lib/anahr.ts', -1, 'findAnahrVideo helper missing');
+  if (typeof m.anahrVideosOfPlaylist !== 'function') fail('lib/anahr.ts', -1, 'anahrVideosOfPlaylist helper missing');
+  if ((m.orderedAnahrVideos ?? []).length !== 5) fail('lib/anahr.ts', -1, `orderedAnahrVideos has ${(m.orderedAnahrVideos ?? []).length} lessons (expected 5)`);
+
+  // Every page in the track must render the required credit.
+  const trackDir = path.join(cwd, 'app', '[locale]', 'anahr');
+  const pageFiles = [];
+  const walkPages = (dir) => {
+    for (const entry of fs.readdirSync(dir)) {
+      const p = path.join(dir, entry);
+      if (fs.statSync(p).isDirectory()) walkPages(p);
+      else if (entry === 'page.tsx') pageFiles.push(p);
+    }
+  };
+  walkPages(trackDir);
+  if (pageFiles.length !== 6) fail('app/[locale]/anahr', -1, `expected 6 route pages, found ${pageFiles.length}`);
+  for (const file of pageFiles) {
+    const rel = path.relative(cwd, file).replace(/\\/g, '/');
+    if (!fs.readFileSync(file, 'utf8').includes('AnahrCredit')) fail(rel, -1, 'page does not render AnahrCredit (required on every @anaHr page)');
+  }
+
+  // Battle generator: many seeds and every focus must produce valid problems.
+  const battleLib = await importLib('lib/anahr-battle.ts');
+  let generatedRuns = 0;
+  for (const focus of ['intro', 'properties', 'identity', 'order', 'types', 'mixed']) {
+    for (let seed = 1; seed <= 40; seed += 1) {
+      let problems;
+      try {
+        problems = battleLib.generateMathBattle({ seed, focus });
+        battleLib.assertBattleValid(problems);
+      } catch (error) {
+        fail('lib/anahr-battle.ts', -1, `generateMathBattle(seed=${seed}, focus=${focus}) failed: ${error.message}`);
+        continue;
+      }
+      generatedRuns += 1;
+      if (problems.length < 5 || problems.length > 7) fail('lib/anahr-battle.ts', -1, `seed ${seed}/${focus}: ${problems.length} problems (need 5..7)`);
+      const ids = new Set();
+      for (const p of problems) {
+        if (ids.has(p.id)) fail('lib/anahr-battle.ts', -1, `seed ${seed}/${focus}: duplicate problem id "${p.id}"`);
+        ids.add(p.id);
+        if (p.kind === 'mcq') {
+          if (!Array.isArray(p.choices) || !Array.isArray(p.choicesEn) || p.choices.length !== p.choicesEn.length) fail('lib/anahr-battle.ts', -1, `seed ${seed}/${focus}/${p.id}: bilingual choices mismatch`);
+          if (!Number.isInteger(p.answer) || p.answer < 0 || p.answer >= (p.choices?.length ?? 0)) fail('lib/anahr-battle.ts', -1, `seed ${seed}/${focus}/${p.id}: invalid answer index`);
+        } else {
+          if (typeof p.answer !== 'string' || !p.answer.trim()) fail('lib/anahr-battle.ts', -1, `seed ${seed}/${focus}/${p.id}: empty typed answer`);
+          const accepted = (p.accept ?? []).map(battleLib.normalizeBattleAnswer);
+          if (!accepted.includes(battleLib.normalizeBattleAnswer(p.answer))) fail('lib/anahr-battle.ts', -1, `seed ${seed}/${focus}/${p.id}: canonical answer missing from accept`);
+          if (!battleLib.checkBattleAnswer(p, p.answer)) fail('lib/anahr-battle.ts', -1, `seed ${seed}/${focus}/${p.id}: own answer rejected`);
+        }
+      }
+    }
+  }
+  try {
+    battleLib.assertBattleValid([]);
+    fail('lib/anahr-battle.ts', -1, 'assertBattleValid accepted an empty battle');
+  } catch {
+    /* expected */
+  }
+  console.log(`anahr: ${playlists.length} playlists, ${videos.length} pilot lessons, ${generatedRuns} generated battle runs`);
+}
+
 // ---------- glossary: schema + curated-coverage advisory ----------
 {
   const m = await importLib('lib/glossary.ts');
@@ -758,19 +910,29 @@ await importEachLesson(async (m, f) => {
   const { paVideos: paVideosRaw, paCourses: paCoursesRaw } = await importLib('lib/programmingadvices-videos.ts');
   const paVideoIds = new Set((paVideosRaw ?? []).map((v) => String(v.id)));
   const paCourseIds = new Set((paCoursesRaw ?? []).map((c) => String(c.id)));
+  const { ANAHR_PLAYLISTS: anahrPlaylistsRaw, ANAHR_VIDEOS: anahrVideosRaw } = await importLib('lib/anahr.ts');
+  const anahrPlaylistIds = new Set((anahrPlaylistsRaw ?? []).map((p) => String(p.id)));
+  const anahrVideoPlaylist = new Map(
+    (anahrVideosRaw ?? []).map((v) => [String(v.id), String(v.playlistId)]),
+  );
   const paramChecks = {
     stage: (v, segs) => segs[0] === 'learn' && stageIds.has(segs[1]),
     course: (v, segs) =>
-      segs[0] === 'linux'
-        ? linuxCourseIds.has(segs[2])
-        : segs[0] === 'programmingadvices'
-          ? paCourseIds.has(segs[2])
-          : courseIds.has(segs[2]) && courseStage.get(segs[2]) === segs[1],
+      segs[0] === 'anahr'
+        ? anahrPlaylistIds.has(segs[1])
+        : segs[0] === 'linux'
+          ? linuxCourseIds.has(segs[2])
+          : segs[0] === 'programmingadvices'
+            ? paCourseIds.has(segs[2])
+            : courseIds.has(segs[2]) && courseStage.get(segs[2]) === segs[1],
     lesson: (v, segs) =>
-      segs[0] === 'learn' &&
-      courseIds.has(segs[2]) &&
-      courseStage.get(segs[2]) === segs[1] &&
-      Boolean(lessonsByCourse.get(segs[2])?.has(segs[3])),
+      segs[0] === 'anahr'
+        ? anahrPlaylistIds.has(segs[2]) &&
+          anahrVideoPlaylist.get(segs[3]) === segs[2]
+        : segs[0] === 'learn' &&
+          courseIds.has(segs[2]) &&
+          courseStage.get(segs[2]) === segs[1] &&
+          Boolean(lessonsByCourse.get(segs[2])?.has(segs[3])),
     video: (v, segs) =>
       segs[0] === 'cs50x'
         ? cs50xLectureIds.has(segs[1])

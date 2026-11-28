@@ -2,7 +2,7 @@
 
 import Link from "@/lib/i18n/navigation";
 import { useCopy, useLocale } from "@/lib/i18n/context";
-import { ArrowLeft, BookOpen, CheckCircle2, PlayCircle, GraduationCap, Terminal } from "lucide-react";
+import { ArrowLeft, BookOpen, CheckCircle2, PlayCircle, GraduationCap, Terminal, Swords } from "lucide-react";
 import { useProgressStore } from "@/lib/progress/store";
 import { formatNumber } from "@/lib/i18n/config";
 import { LINUX_SECTIONS, linuxVideos } from "@/lib/linux-videos";
@@ -15,6 +15,7 @@ import {
   orderedPAVideos,
   findPACourse,
 } from "@/lib/programmingadvices-videos";
+import { findAnahrPlaylist, orderedAnahrVideos } from "@/lib/anahr";
 
 /** Section id → localized section title for the linux resume card. */
 const LINUX_SECTION_TITLES: Record<string, string> = Object.fromEntries(
@@ -47,6 +48,10 @@ const COPY = {
     cs50xHubCta: "افتح مسار CS50x",
     linuxDone: "أنهيت كل فيديوهات دورة اللينكس! 🎉",
     linuxHubCta: "افتح قسم لينكس",
+    startAnahr: "ابدأ مسار أنا حر",
+    nextAnahr: "الدرس التالي",
+    anahrDone: "أنهيت كل دروس «أنا حر» المتاحة! 🎉",
+    anahrHubCta: "افتح مسار أنا حر",
     projectsCta: "تحدَّ نفسك بالمشاريع",
     curriculumCta: "راجع المنهج من البداية",
     lesson: "درس",
@@ -76,6 +81,10 @@ const COPY = {
     cs50xHubCta: "Open the CS50x track",
     linuxDone: "You finished every Linux course video! 🎉",
     linuxHubCta: "Open the Linux section",
+    startAnahr: "Start the anaHr track",
+    nextAnahr: "Next lesson",
+    anahrDone: "You finished every available anaHr lesson! 🎉",
+    anahrHubCta: "Open the anaHr track",
     projectsCta: "Challenge yourself with projects",
     curriculumCta: "Review the curriculum from the start",
     lesson: "Lesson",
@@ -95,7 +104,7 @@ const COPY = {
 export default function ResumeCard({
   variant = "auto",
 }: {
-  variant?: "auto" | "cpp" | "elzero" | "english" | "programmingadvices" | "cs50x" | "linux";
+  variant?: "auto" | "cpp" | "elzero" | "english" | "programmingadvices" | "cs50x" | "linux" | "anahr";
 }) {
   const locale = useLocale();
   const c = useCopy(COPY);
@@ -126,14 +135,26 @@ export default function ResumeCard({
   const linuxNext = ready
     ? linuxVideos.find((v) => !doneLinuxIds.has(v.id)) ?? null
     : null;
+  const doneAnahrIds = new Set(stats.doneAnahrVideoIds);
+  const anahrNext = ready
+    ? orderedAnahrVideos.find((v) => !doneAnahrIds.has(v.id)) ?? null
+    : null;
 
-  let track: "cpp" | "elzero" | "english" | "programmingadvices" | "cs50x" | "linux" = "cpp";
+  let track:
+    | "cpp"
+    | "elzero"
+    | "english"
+    | "programmingadvices"
+    | "cs50x"
+    | "linux"
+    | "anahr" = "cpp";
   if (variant === "elzero") track = "elzero";
   else if (variant === "cpp") track = "cpp";
   else if (variant === "english") track = "english";
   else if (variant === "programmingadvices") track = "programmingadvices";
   else if (variant === "cs50x") track = "cs50x";
   else if (variant === "linux") track = "linux";
+  else if (variant === "anahr") track = "anahr";
   else {
     const at = {
       cpp: stats.lastActivityByTrack.cpp ?? "",
@@ -142,9 +163,18 @@ export default function ResumeCard({
       programmingadvices: stats.lastActivityByTrack.programmingadvices ?? "",
       cs50x: stats.lastActivityByTrack.cs50x ?? "",
       linux: stats.lastActivityByTrack.linux ?? "",
+      anahr: stats.lastActivityByTrack.anahr ?? "",
     } as const;
     const ordered = (
-      Object.keys(at) as ("cpp" | "elzero" | "english" | "programmingadvices" | "cs50x" | "linux")[]
+      Object.keys(at) as (
+        | "cpp"
+        | "elzero"
+        | "english"
+        | "programmingadvices"
+        | "cs50x"
+        | "linux"
+        | "anahr"
+      )[]
     ).sort((a, b) => at[b].localeCompare(at[a]));
     const nextFor = {
       cpp: cppNext,
@@ -153,6 +183,7 @@ export default function ResumeCard({
       programmingadvices: paNext,
       cs50x: cs50xNext,
       linux: linuxNext,
+      anahr: anahrNext,
     } as const;
     track = ordered.find((candidate) => nextFor[candidate]) ?? "cpp";
   }
@@ -411,6 +442,59 @@ export default function ResumeCard({
             className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-amber-400 to-orange-500 px-5 py-2.5 text-sm font-bold text-ink-950 hover:opacity-90"
           >
             {c.nextLinux}
+            <ArrowLeft className="h-4 w-4 ltr:rotate-180" />
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  if (track === "anahr") {
+    if (!anahrNext) {
+      return (
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5">
+          <div className="flex items-center gap-3">
+            <CheckCircle2 className="h-6 w-6 text-emerald-400" />
+            <p className="font-bold text-white">{c.anahrDone}</p>
+          </div>
+          <Link
+            href="/anahr"
+            className="inline-flex items-center gap-2 rounded-xl bg-emerald-500/20 px-4 py-2 text-sm font-bold text-emerald-300 hover:bg-emerald-500/30"
+          >
+            {c.anahrHubCta}
+            <ArrowLeft className="h-4 w-4 ltr:rotate-180" />
+          </Link>
+        </div>
+      );
+    }
+    const playlist = findAnahrPlaylist(anahrNext.playlistId);
+    const courseTitle = playlist
+      ? isAr
+        ? playlist.title
+        : playlist.titleEn
+      : anahrNext.sectionEn;
+    return (
+      <div className="rounded-2xl border border-cyan-500/25 bg-gradient-to-l from-cyan-500/[0.08] to-emerald-500/[0.08] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <span className="mt-0.5 flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-300">
+              <Swords className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wide text-cyan-400">
+                {c.label} · {c.nextAnahr}
+              </p>
+              <h3 className="mt-1 font-black text-white leading-6" dir="auto">
+                {formatNumber(anahrNext.number)}. {isAr ? anahrNext.title : anahrNext.titleEn}
+              </h3>
+              <p className="mt-1 text-xs text-slate-400" dir="auto">{courseTitle}</p>
+            </div>
+          </div>
+          <Link
+            href={`/anahr/${anahrNext.playlistId}/${anahrNext.id}`}
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-cyan-400 to-emerald-500 px-5 py-2.5 text-sm font-bold text-ink-950 hover:opacity-90"
+          >
+            {c.nextAnahr}
             <ArrowLeft className="h-4 w-4 ltr:rotate-180" />
           </Link>
         </div>

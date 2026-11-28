@@ -31,6 +31,7 @@ import {
   Trophy,
   ClipboardList,
   GraduationCap,
+  Swords,
 } from "lucide-react";
 
 const COPY = {
@@ -79,6 +80,8 @@ const COPY = {
     reviewCta: "راجع الآن",
     enReviewDue: "مصطلحات الإنجليزية مستحقة",
     enReviewBody: "تلخصها بطاقات المراجعة المتباعدة من قسم الإنجليزية.",
+    anahrReviewDue: "مصطلحات «أنا حر» مستحقة",
+    anahrReviewBody: "بطاقات @anaHr التي حان وقت مراجعتها اليوم.",
   },
   en: {
     loading: "Loading...",
@@ -125,6 +128,8 @@ const COPY = {
     reviewCta: "Review now",
     enReviewDue: "English terms due",
     enReviewBody: "Spaced-repetition cards waiting in the English section.",
+    anahrReviewDue: "anaHr terms due",
+    anahrReviewBody: "Cards from @anaHr lessons that are ready for review today.",
   },
 } as const;
 
@@ -152,6 +157,7 @@ export default function DashboardClient() {
   const upcoming = nextLessons(map, stages, 6);
   const xpInLevel = stats.xp % 100;
   const enTermsDue = ready ? deriveSrs(file.events).dueCount : 0;
+  const anahrTermsDue = ready ? deriveSrs(file.events, undefined, "anahr").dueCount : 0;
 
   const cards = [
     {
@@ -330,6 +336,27 @@ export default function DashboardClient() {
           </div>
         </div>
         <span className="inline-flex items-center gap-1 text-[11px] font-bold text-violet-300 group-hover:text-violet-200">
+          {c.reviewCta}
+          <ArrowLeft className="h-3.5 w-3.5 ltr:rotate-180" />
+        </span>
+      </Link>
+
+      {/* @anaHr spaced review — flat row linking to the anaHr review hub */}
+      <Link
+        href="/anahr/review"
+        className="group mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-cyan-500/20 bg-gradient-to-l from-cyan-500/[0.08] to-violet-500/[0.06] px-5 py-4 transition-colors hover:border-cyan-500/35"
+      >
+        <div className="flex items-center gap-3">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-300">
+            <Swords className="h-5 w-5" />
+          </span>
+          <div>
+            <span className="text-sm font-bold text-white">{c.anahrReviewDue}</span>
+            <span className="ms-2 font-black text-cyan-200">{formatNumber(anahrTermsDue)}</span>
+            <p className="text-[11px] leading-5 text-slate-500">{c.anahrReviewBody}</p>
+          </div>
+        </div>
+        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-cyan-300 group-hover:text-cyan-200">
           {c.reviewCta}
           <ArrowLeft className="h-3.5 w-3.5 ltr:rotate-180" />
         </span>

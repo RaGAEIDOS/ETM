@@ -12,10 +12,12 @@ export default function MaryamAvatar({
 }: {
   size?: number;
   className?: string;
-  mood?: "default" | "sleepy" | "thinking";
+  mood?: "default" | "sleepy" | "thinking" | "win" | "loss";
 }) {
   const thinking = mood === "thinking";
   const sleepy = mood === "sleepy";
+  const win = mood === "win";
+  const loss = mood === "loss";
 
   return (
     <svg
@@ -25,6 +27,7 @@ export default function MaryamAvatar({
       className={className}
       role="img"
       aria-label="Maryam"
+      data-mood={mood}
     >
       <defs>
         <linearGradient id="maryam-bg" x1="0" y1="0" x2="1" y2="1">
@@ -90,17 +93,17 @@ export default function MaryamAvatar({
       />
 
       {/* eyes */}
-      {sleepy ? (
+      {sleepy || win ? (
         <>
           <path
-            d="M45 64 Q50 68 55 64"
+            d={win ? "M45 66 Q50 59 55 66" : "M45 64 Q50 68 55 64"}
             stroke="#2b2140"
             strokeWidth="2.4"
             fill="none"
             strokeLinecap="round"
           />
           <path
-            d="M65 64 Q70 68 75 64"
+            d={win ? "M65 66 Q70 59 75 66" : "M65 64 Q70 68 75 64"}
             stroke="#2b2140"
             strokeWidth="2.4"
             fill="none"
@@ -120,14 +123,14 @@ export default function MaryamAvatar({
 
       {/* brows */}
       <path
-        d="M44 54 Q50 51 56 54"
+        d={loss ? "M44 52 Q50 55 56 53" : "M44 54 Q50 51 56 54"}
         stroke="#2b2140"
         strokeWidth="2"
         fill="none"
         strokeLinecap="round"
       />
       <path
-        d="M64 54 Q70 51 76 54"
+        d={loss ? "M64 53 Q70 55 76 52" : "M64 54 Q70 51 76 54"}
         stroke="#2b2140"
         strokeWidth="2"
         fill="none"
@@ -140,12 +143,32 @@ export default function MaryamAvatar({
 
       {/* mouth */}
       <path
-        d="M55 75 Q60 80 65 75"
+        d={
+          win
+            ? "M53 73 Q60 83 67 73"
+            : loss
+              ? "M55 79 Q60 73 65 79"
+              : "M55 75 Q60 80 65 75"
+        }
         stroke="#9d4f63"
         strokeWidth="2.4"
-        fill="none"
+        fill={win ? "#9d4f63" : "none"}
         strokeLinecap="round"
       />
+
+      {loss && (
+        <path
+          d="M75 67 Q77 72 75 75 Q73 72 75 67 Z"
+          fill="#7dd3fc"
+          opacity="0.9"
+        />
+      )}
+      {win && (
+        <>
+          <path d="M30 30 L31.5 34 L35.5 35.5 L31.5 37 L30 41 L28.5 37 L24.5 35.5 L28.5 34 Z" fill="#fbbf24" />
+          <path d="M90 44 L91 47 L94 48 L91 49 L90 52 L89 49 L86 48 L89 47 Z" fill="#f472b6" />
+        </>
+      )}
 
       {/* small AI spark, replacing the old vocaloid accessories */}
       <path

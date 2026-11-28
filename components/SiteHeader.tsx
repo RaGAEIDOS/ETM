@@ -29,6 +29,7 @@ const COURSE_LINKS = [
   { href: "/elzero-web", key: "elzeroWeb" },
   { href: "/english", key: "english" },
   { href: "/linux", key: "linux" },
+  { href: "/anahr", key: "anahr" },
   { href: "/programmingadvices", key: "programmingadvices" },
   { href: "/islamic-studies", key: "religious" },
 ] as const;
@@ -43,6 +44,7 @@ const COPY = {
     english: "الإنجليزية",
     cs50x: "CS50x من Harvard",
     linux: "لينكس",
+    anahr: "أنا حر",
     programmingadvices: "Programming Advices",
     religious: "الدورات الدينية",
     playground: "المحرر",
@@ -66,6 +68,7 @@ const COPY = {
     english: "English",
     cs50x: "CS50x — Harvard",
     linux: "Linux",
+    anahr: "I'm Free",
     programmingadvices: "Programming Advices",
     religious: "Islamic Studies",
     playground: "Playground",
