@@ -19,6 +19,7 @@ const COPY = {
     leaderboard: "صدارة المتعلمين",
     linux: "قسم لينكس",
     anahr: "أنا حر — @anaHr",
+    bigdata: "بيج داتا بالعربي",
     religious: "الدورات الدينية",
     playground: "محرر C++",
     projects: "المشاريع",
@@ -43,6 +44,7 @@ const COPY = {
     leaderboard: "Front-Runners",
     linux: "Linux Section",
     anahr: "anaHr — I'm Free",
+    bigdata: "Big Data in Arabic",
     religious: "Religious Courses",
     playground: "C++ Playground",
     projects: "Projects",
@@ -92,6 +94,7 @@ export default function SiteFooter() {
               <li><Link href="/leaderboard" className="hover:text-cyan-300 transition-colors">{c.leaderboard}</Link></li>
               <li><Link href="/linux" className="hover:text-cyan-300 transition-colors">{c.linux}</Link></li>
               <li><Link href="/anahr" className="hover:text-cyan-300 transition-colors">{c.anahr}</Link></li>
+              <li><Link href="/bigdata" className="hover:text-cyan-300 transition-colors">{c.bigdata}</Link></li>
               <li><Link href="/islamic-studies" className="hover:text-cyan-300 transition-colors">{c.religious}</Link></li>
               <li><Link href="/playground" className="hover:text-cyan-300 transition-colors">{c.playground}</Link></li>
               <li><Link href="/projects" className="hover:text-cyan-300 transition-colors">{c.projects}</Link></li>
