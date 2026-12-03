@@ -18,6 +18,14 @@ import LinuxCourseProgress from "@/components/linux/LinuxCourseProgress";
 import LinuxCredit from "@/components/linux/LinuxCredit";
 import YouTubeThumbnail from "@/components/YouTubeThumbnail";
 import { formatNumber, localePath } from "@/lib/i18n/config";
+import {
+  AHMED_EID_CHANNEL,
+  AHMED_EID_COURSE,
+  AHMED_EID_COURSE_ID,
+  AHMED_EID_CREDIT,
+  AHMED_EID_VIDEO_ID,
+  ahmedEidChapters,
+} from "@/lib/linux-chapters";
 import { localeFromParams, pageMetadata } from "@/lib/i18n/server";
 
 const COPY = {
@@ -58,7 +66,84 @@ function formatDuration(iso?: string): string {
 }
 
 export function generateStaticParams() {
-  return [{ course: "linux-2021" }];
+  return [{ course: "linux-2021" }, { course: AHMED_EID_COURSE_ID }];
+}
+
+function formatStart(seconds: number): string {
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const s = seconds % 60;
+  return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${m}:${String(s).padStart(2, "0")}`;
+}
+
+/** The second Linux course: one long video split into 33 timed chapters. */
+function AhmedEidCourseView({
+  locale,
+  c,
+}: {
+  locale: "ar" | "en";
+  c: {
+    breadcrumb: string;
+    lessonCount: (n: number) => string;
+    openPlaylist: string;
+    back: string;
+    lessonsTitle: string;
+  };
+}) {
+  const isAr = locale === "ar";
+  return (
+    <div className="mx-auto max-w-5xl px-4 sm:px-6 py-8 sm:py-10">
+      <nav className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-slate-500">
+        <Link href={localePath(locale, "/linux")} className="hover:text-emerald-300">{c.breadcrumb}</Link>
+        <ChevronRight className="h-4 w-4 rtl:rotate-180" />
+        <span className="text-slate-300">{isAr ? AHMED_EID_COURSE.title : AHMED_EID_COURSE.titleEn}</span>
+      </nav>
+      <header className="rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/[0.08] to-cyan-500/[0.06] p-6">
+        <div className="-mx-6 -mt-6 mb-5 overflow-hidden rounded-t-2xl border-b border-white/5 bg-black">
+          <YouTubeThumbnail youtubeId={AHMED_EID_VIDEO_ID} alt={AHMED_EID_COURSE.title} className="aspect-video w-full object-cover" />
+        </div>
+        <div className="flex flex-wrap items-start gap-4">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-600 text-ink-950"><Terminal className="h-7 w-7" /></span>
+          <div className="min-w-0 flex-1">
+            <h1 className="text-2xl font-black leading-tight text-white sm:text-3xl" dir={isAr ? "rtl" : "ltr"}>
+              {isAr ? AHMED_EID_COURSE.title : AHMED_EID_COURSE.titleEn}
+            </h1>
+            <p className="mt-1 text-sm font-semibold text-emerald-400" dir="ltr">{AHMED_EID_COURSE.titleEn}</p>
+            <p className="mt-3 text-sm leading-7 text-slate-400" dir="rtl">{AHMED_EID_COURSE.description}</p>
+          </div>
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-white/5 pt-4">
+          <span className="inline-flex items-center gap-1.5 text-sm text-slate-400"><ListChecks className="h-4 w-4 text-emerald-400" />{c.lessonCount(ahmedEidChapters.length)}</span>
+          <a href={AHMED_EID_CHANNEL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-300 hover:text-emerald-200">
+            <PlayCircle className="h-4 w-4" />{c.openPlaylist}<ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        </div>
+        <LinuxCourseProgress videoIds={ahmedEidChapters.map((v) => v.id)} />
+      </header>
+
+      <section className="mt-8" aria-label={c.lessonsTitle}>
+        <h2 className="mb-4 text-xl font-black text-white">{isAr ? "فصول الفيديو" : "Video chapters"}</h2>
+        <ol className="grid gap-2 sm:grid-cols-2">
+          {ahmedEidChapters.map((v) => (
+            <li key={v.id}>
+              <Link href={localePath(locale, `/linux/${v.id}`)} className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 transition-colors hover:border-emerald-500/30 hover:bg-emerald-500/[0.06]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 font-mono text-xs font-bold text-emerald-300">{formatNumber(v.number)}</span>
+                <span dir="auto" className="flex-1 truncate text-sm font-semibold text-slate-200 group-hover:text-white">{v.title}</span>
+                <span className="shrink-0 font-mono text-xs text-emerald-400" dir="ltr">{formatStart(v.start ?? 0)}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <div className="mt-8">
+        <Link href={localePath(locale, "/linux")} className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-bold text-slate-200 hover:bg-white/10">
+          <ChevronRight className="h-4 w-4 rotate-180 rtl:rotate-0" />{c.back}
+        </Link>
+      </div>
+      <p className="mt-6 text-center text-[11px] text-slate-500">{AHMED_EID_CREDIT}</p>
+    </div>
+  );
 }
 
 export async function generateMetadata({
@@ -68,6 +153,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const locale = localeFromParams(params);
   const c = COPY[locale];
+  if (params.course === AHMED_EID_COURSE_ID) {
+    return pageMetadata({
+      locale,
+      path: `/linux/course/${AHMED_EID_COURSE_ID}`,
+      title: locale === "ar" ? AHMED_EID_COURSE.title : AHMED_EID_COURSE.titleEn,
+      description: AHMED_EID_COURSE.description,
+    });
+  }
   const course = findLinuxCourse(params.course);
   if (!course) return { title: params.course };
   return pageMetadata({
@@ -86,6 +179,9 @@ export default function LinuxCoursePage({
   const locale = localeFromParams(params);
   const c = COPY[locale];
   const isAr = locale === "ar";
+  if (params.course === AHMED_EID_COURSE_ID) {
+    return <AhmedEidCourseView locale={locale} c={c} />;
+  }
   const course = findLinuxCourse(params.course);
   if (!course) notFound();
 

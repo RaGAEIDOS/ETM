@@ -18,6 +18,14 @@ import LinuxCompletionBar from "@/components/linux/LinuxCompletionBar";
 import LinuxLessonPanel from "@/components/linux/LinuxLessonPanel";
 import LinuxCredit from "@/components/linux/LinuxCredit";
 import { formatNumber, localePath } from "@/lib/i18n/config";
+import {
+  AHMED_EID_CHANNEL,
+  AHMED_EID_COURSE,
+  AHMED_EID_COURSE_ID,
+  AHMED_EID_CREDIT,
+  ahmedEidChapters,
+  findAhmedEidChapter,
+} from "@/lib/linux-chapters";
 import { localeFromParams, pageMetadata } from "@/lib/i18n/server";
 
 const COPY = {
@@ -55,7 +63,7 @@ const COPY = {
 const orderedVideos = [...linuxVideos].sort((a, b) => a.number - b.number);
 
 export function generateStaticParams() {
-  return linuxVideos.map((v) => ({ video: v.id }));
+  return [...linuxVideos, ...ahmedEidChapters].map((v) => ({ video: v.id }));
 }
 
 export async function generateMetadata({
@@ -64,7 +72,7 @@ export async function generateMetadata({
   params: { video: string; locale: string };
 }): Promise<Metadata> {
   const locale = localeFromParams(params);
-  const v = findLinuxVideo(params.video);
+  const v = findLinuxVideo(params.video) ?? findAhmedEidChapter(params.video);
   if (!v) return { title: COPY[locale].metaNotFound };
   return pageMetadata({
     locale,
@@ -81,14 +89,20 @@ export default function LinuxVideoPage({
 }) {
   const locale = localeFromParams(params);
   const c = COPY[locale];
-  const v = findLinuxVideo(params.video);
+  const v = findLinuxVideo(params.video) ?? findAhmedEidChapter(params.video);
   if (!v) notFound();
-  const course = findLinuxCourse("linux-2021");
+  const isChapter = v.id.startsWith("aed-");
+  const courseId = isChapter ? AHMED_EID_COURSE_ID : "linux-2021";
+  const course = isChapter ? AHMED_EID_COURSE : findLinuxCourse("linux-2021");
   const section = LINUX_SECTIONS.find((s) => s.id === v.section);
+  const navigation = isChapter ? ahmedEidChapters : orderedVideos;
+  const badge = isChapter
+    ? `${formatNumber(v.number)} / ${formatNumber(ahmedEidChapters.length)}`
+    : c.videoBadge(formatNumber(v.number));
 
-  const idx = orderedVideos.findIndex((item) => item.id === v.id);
-  const prev = idx > 0 ? orderedVideos[idx - 1] : null;
-  const next = idx >= 0 && idx < orderedVideos.length - 1 ? orderedVideos[idx + 1] : null;
+  const idx = navigation.findIndex((item) => item.id === v.id);
+  const prev = idx > 0 ? navigation[idx - 1] : null;
+  const next = idx >= 0 && idx < navigation.length - 1 ? navigation[idx + 1] : null;
 
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6 py-8 sm:py-10">
@@ -104,7 +118,7 @@ export default function LinuxVideoPage({
           {c.breadcrumb}
         </Link>
         <ChevronRight className="h-4 w-4 rtl:rotate-180" />
-        <span className="text-slate-300">{c.videoBadge(formatNumber(v.number))}</span>
+        <span className="text-slate-300">{badge}</span>
       </nav>
 
       {/* Header */}
@@ -119,7 +133,7 @@ export default function LinuxVideoPage({
             </span>
           )}
           <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-slate-400">
-            {c.videoBadge(formatNumber(v.number))}
+            {badge}
           </span>
         </div>
         <h1 className="mt-4 text-2xl font-black leading-snug text-white sm:text-3xl" dir="auto">
@@ -154,18 +168,20 @@ export default function LinuxVideoPage({
           youtubeId={v.youtubeId}
           title={v.title}
           videoId={v.id}
-          courseId="linux-2021"
+          courseId={courseId}
           playlistUrl={v.youtube}
+          startAt={v.start}
+          endAt={v.end}
         />
       </div>
 
       {/* Completion bar */}
       <div className="mt-4">
-        <LinuxCompletionBar videoId={v.id} courseId="linux-2021" />
+        <LinuxCompletionBar videoId={v.id} courseId={courseId} />
       </div>
 
       {/* Interactive panel */}
-      <LinuxLessonPanel video={v} />
+      <LinuxLessonPanel video={v} courseId={courseId} showLab={isChapter ? Boolean(v.labSection) : true} />
 
       {/* Prev / next */}
       <div className="mt-8 flex items-center justify-between gap-3">
@@ -196,6 +212,14 @@ export default function LinuxVideoPage({
         )}
       </div>
 
+      {isChapter && (
+        <>
+          <p className="mt-6 text-center text-[11px] text-slate-500">{AHMED_EID_CREDIT}</p>
+          <a href={AHMED_EID_CHANNEL} target="_blank" rel="noreferrer" className="mt-2 block text-center text-xs font-bold text-emerald-300 hover:text-emerald-200">
+            {locale === "ar" ? "قناة Ahmed Eid على YouTube" : "Ahmed Eid on YouTube"}
+          </a>
+        </>
+      )}
       <LinuxCredit
         videoUrl={v.youtube}
         videoLabel={c.creditVideo}

@@ -63,6 +63,16 @@ export interface LinuxVideo {
   /** 3-5 practice items. */
   practice: LinuxPracticeItem[];
   reviewed: boolean;
+  /** Course this lesson belongs to. Omitted on the original Linuxtopia set (implicit "linux-2021"). */
+  courseId?: string;
+  /** For chapter lessons cut from one long video: chapter start in seconds. */
+  start?: number;
+  /** For chapter lessons: next chapter start in seconds; absent on the last chapter. */
+  end?: number;
+  /** 1-based chapter number inside a long video. */
+  chapter?: number;
+  /** Terminal Lab section id; undefined means no lab challenges. */
+  labSection?: string;
 }
 
 export interface LinuxSection {
