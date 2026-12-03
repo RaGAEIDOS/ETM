@@ -325,6 +325,8 @@ export function toggleCompletion(track: Track, itemId: string, topic?: string): 
               ? stats.doneReligiousLessonIds.includes(itemId)
             : track === "anahr"
               ? stats.doneAnahrVideoIds.includes(itemId)
+            : track === "bigdata"
+              ? stats.doneBigdataVideoIds.includes(itemId)
             : track === "elzero-web"
               ? stats.doneElzeroWebVideoIds.includes(itemId)
               : stats.doneLessonIds.includes(itemId);
@@ -341,6 +343,7 @@ export function isItemDone(file: ProgressFile, track: Track, itemId: string): bo
   if (track === "linux") return stats.doneLinuxVideoIds.includes(itemId);
   if (track === "religious") return stats.doneReligiousLessonIds.includes(itemId);
   if (track === "anahr") return stats.doneAnahrVideoIds.includes(itemId);
+  if (track === "bigdata") return stats.doneBigdataVideoIds.includes(itemId);
   if (track === "elzero-web") return stats.doneElzeroWebVideoIds.includes(itemId);
   return stats.doneLessonIds.includes(itemId);
 }
@@ -515,6 +518,8 @@ export function useProgressStore(): ProgressStore {
                 ? stats.doneReligiousLessonIds.includes(itemId)
                 : track === "anahr"
                   ? stats.doneAnahrVideoIds.includes(itemId)
+                : track === "bigdata"
+                  ? stats.doneBigdataVideoIds.includes(itemId)
                 : track === "elzero-web"
                 ? stats.doneElzeroWebVideoIds.includes(itemId)
                 : stats.doneLessonIds.includes(itemId),
