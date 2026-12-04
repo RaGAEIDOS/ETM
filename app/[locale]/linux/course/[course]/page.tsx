@@ -159,7 +159,7 @@ function AddedCourseView({
             <li key={v.id}>
               <Link href={localePath(locale, `/linux/${v.id}`)} className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 transition-colors hover:border-cyan-500/30 hover:bg-cyan-500/[0.06]">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 font-mono text-xs font-bold text-cyan-300">
-                  {showTimestamps ? formatNumber(v.number) : formatStart(v.start ?? 0)}
+                  {showTimestamps ? formatStart(v.start ?? 0) : formatNumber(v.number)}
                 </span>
                 <span dir="auto" className="flex-1 truncate text-sm font-semibold text-slate-200 group-hover:text-white">{v.title}</span>
                 {v.reviewed === false && <span className="shrink-0 rounded-full border border-amber-500/25 bg-amber-500/10 px-2 py-0.5 text-[9px] font-bold text-amber-200">{isAr ? "لم تُراجع" : "Unreviewed"}</span>}
