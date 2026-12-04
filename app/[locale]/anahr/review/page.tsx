@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, RefreshCw } from "lucide-react";
 import AnahrReviewClient from "@/components/anahr/AnahrReviewClient";
 import AnahrCredit from "@/components/anahr/AnahrCredit";
+import { localePath } from "@/lib/i18n/config";
 import { localeFromParams, pageMetadata } from "@/lib/i18n/server";
 
 const COPY = {
@@ -54,7 +55,7 @@ export default function AnahrReviewPage({ params }: { params: { locale: string }
         <h1 className="mt-2 text-3xl font-black text-white sm:text-4xl">{c.title}</h1>
         <p className="mt-2 text-sm leading-7 text-slate-400">{c.body}</p>
         <Link
-          href="/anahr"
+          href={localePath(locale, "/anahr")}
           className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-cyan-300 hover:text-cyan-200"
         >
           {c.back}

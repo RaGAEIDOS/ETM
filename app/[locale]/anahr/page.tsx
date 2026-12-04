@@ -18,7 +18,7 @@ import {
 } from "@/lib/anahr";
 import AnahrCredit from "@/components/anahr/AnahrCredit";
 import AnahrPlaylistCard from "@/components/anahr/AnahrPlaylistCard";
-import { formatNumber } from "@/lib/i18n/config";
+import { formatNumber, localePath } from "@/lib/i18n/config";
 import { localeFromParams, pageMetadata } from "@/lib/i18n/server";
 
 const COPY = {
@@ -160,7 +160,7 @@ export default function AnahrHubPage({ params }: { params: { locale: string } })
       {/* Quick + review */}
       <section className="mt-6 grid gap-4 md:grid-cols-2">
         <Link
-          href="/anahr/quick-battle"
+          href={localePath(locale, "/anahr/quick-battle")}
           className="group flex items-start gap-4 rounded-2xl border border-cyan-500/20 bg-gradient-to-l from-cyan-500/[0.08] to-violet-500/[0.06] p-5 transition-colors hover:border-cyan-400/40"
         >
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-300">
@@ -177,7 +177,7 @@ export default function AnahrHubPage({ params }: { params: { locale: string } })
         </Link>
 
         <Link
-          href="/anahr/review"
+          href={localePath(locale, "/anahr/review")}
           className="group flex items-start gap-4 rounded-2xl border border-violet-500/20 bg-gradient-to-l from-violet-500/[0.08] to-emerald-500/[0.05] p-5 transition-colors hover:border-violet-400/40"
         >
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-violet-500/15 text-violet-300">

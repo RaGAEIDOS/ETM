@@ -79,7 +79,7 @@ export default function AnahrBattlePage({
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <nav className="flex flex-wrap items-center gap-1.5 text-sm text-slate-500">
-          <Link href="/anahr" className="hover:text-cyan-300">
+          <Link href={localePath(locale, "/anahr")} className="hover:text-cyan-300">
             {c.breadcrumb}
           </Link>
           <ChevronRight className="h-4 w-4 rtl:rotate-180" />
@@ -91,7 +91,7 @@ export default function AnahrBattlePage({
           </Link>
         </nav>
         <Link
-          href={lessonHref}
+          href={localePath(locale, lessonHref)}
           className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2 text-sm font-bold text-slate-300 hover:text-white"
         >
           {c.back}

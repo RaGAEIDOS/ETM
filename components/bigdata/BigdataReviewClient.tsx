@@ -8,7 +8,7 @@ import { useCopy, useLocale } from "@/lib/i18n/context";
 import { formatNumber } from "@/lib/i18n/config";
 import { useProgressStore } from "@/lib/progress/store";
 import { deriveSrs } from "@/lib/english/srs";
-import { BIGDATA_CREDIT, BIGDATA_VIDEOS } from "@/lib/bigdata";
+import { BIGDATA_VIDEOS } from "@/lib/bigdata";
 import { ArrowLeft, Check, Layers, RotateCcw, X } from "lucide-react";
 
 const COPY = {
@@ -121,7 +121,6 @@ export default function BigdataReviewClient() {
         <button type="button" onClick={() => answer(false)} className="flex items-center justify-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 font-bold text-rose-300"><X className="h-5 w-5" />{c.dontKnow}</button>
         <button type="button" onClick={() => answer(true)} className="flex items-center justify-center gap-2 rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-4 py-3 font-bold text-cyan-300"><Check className="h-5 w-5" />{c.know}</button>
       </div>
-      <p className="mt-6 text-center text-[11px] text-slate-600">{BIGDATA_CREDIT}</p>
     </div>
   );
 }

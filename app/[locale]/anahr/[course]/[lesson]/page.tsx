@@ -152,7 +152,7 @@ export default function AnahrLessonPage({
             {c.watch}
           </a>
           <Link
-            href={`/anahr/${playlist.id}/${video.id}/battle`}
+            href={localePath(locale, `/anahr/${playlist.id}/${video.id}/battle`)}
             className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-violet-400 to-cyan-400 px-5 py-2.5 text-sm font-black text-ink-950 transition-opacity hover:opacity-90"
           >
             <Swords className="h-4 w-4" />

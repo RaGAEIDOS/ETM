@@ -189,7 +189,7 @@ export default function AnahrCoursePage({
             {videos.map((video) => (
               <li key={video.id}>
                 <Link
-                  href={`/anahr/${playlist.id}/${video.id}`}
+                  href={localePath(locale, `/anahr/${playlist.id}/${video.id}`)}
                   className="group flex flex-wrap items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-4 transition-colors hover:border-cyan-400/40 hover:bg-white/[0.04]"
                 >
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 font-mono text-sm font-black text-cyan-300">
@@ -234,7 +234,7 @@ export default function AnahrCoursePage({
               {c.watchPlaylist}
             </a>
             <Link
-              href="/anahr/numbers"
+              href={localePath(locale, "/anahr/numbers")}
               className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-2.5 text-sm font-bold text-cyan-300 hover:bg-cyan-500/20"
             >
               {c.openPilot}
