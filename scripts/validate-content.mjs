@@ -866,7 +866,7 @@ function validateLinuxCourseSet(file, label, videos, expectedCount, idPattern, c
   if (m.BIGDATA_CHANNEL !== 'https://www.youtube.com/@bigdata4756') fail('lib/bigdata.ts', -1, 'invalid BIGDATA_CHANNEL');
   if (m.BIGDATA_CHANNEL_ID !== 'UCFEnFy6vRzxYXslnY6mEweQ') fail('lib/bigdata.ts', -1, 'invalid BIGDATA_CHANNEL_ID');
   if (playlists.length !== 4) fail('lib/bigdata.ts', -1, `expected 4 public playlists, got ${playlists.length}`);
-  if (playlists.filter((p) => p.status === 'ready').length !== 1) fail('lib/bigdata.ts', -1, 'exactly one pilot playlist must be ready');
+  if (playlists.filter((p) => p.status === 'ready').length !== 2) fail('lib/bigdata.ts', -1, 'exactly two pilot playlists must be ready');
   const seenPlaylistIds = new Set();
   const seenSlugs = new Set();
   let listed = 0;
@@ -944,7 +944,9 @@ function validateLinuxCourseSet(file, label, videos, expectedCount, idPattern, c
     const rel = path.relative(cwd, file).replace(/\\\\/g, '/');
     if (!fs.readFileSync(file, 'utf8').includes('BigdataCredit')) fail(rel, -1, 'page does not render BigdataCredit');
   }
-  console.log(`bigdata: ${playlists.length} playlists, ${videos.length} lessons`);
+  console.log(
+    `bigdata: ${playlists.length} playlists, ${playlists.filter((p) => p.status === 'ready').length} ready, ${videos.length} lessons`,
+  );
 }
 
 // ---------- Ahmed Eid chapter course (Linux) ----------

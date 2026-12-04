@@ -70,12 +70,12 @@ export const BIGDATA_PLAYLISTS: BigdataPlaylist[] = [
     titleEn: "Data Science",
     originalTitle: "Data Science",
     description:
-      "قائمة علم البيانات على القناة: أدوات العمل، وتحكم الإصدارات، وأساسيات بايثون، ثم التحليل الاستكشافي. المحتوى التفاعلي للقائمة قيد الإعداد.",
+      "قائمة علم البيانات على القناة: أدوات العمل، وتحكم الإصدارات، وأساسيات بايثون، ثم التحليل الاستكشافي. كل الدروس الستة متاحة بملخصات ومصطلحات وتدريبات أصلية.",
     descriptionEn:
-      "The channel's data science playlist covers working tools, version control, Python basics and exploratory analysis. The interactive layer is being prepared.",
+      "The channel's data science playlist covers working tools, version control, Python basics and exploratory analysis. All six lessons are available with original summaries, terms and practice.",
     playlistId: "PLrooD4hY1QqDjPYUvDsxjfh9np7DjBwAg",
     videoCount: 6,
-    status: "metadata-only",
+    status: "ready",
     icon: "function",
     color: "from-violet-400 to-cyan-500",
   }),
@@ -154,6 +154,17 @@ export type BigdataSectionId =
   | "git"
   | "python"
   | "analysis";
+
+/** Arabic section labels for the course list; English lives on each lesson. */
+export const BIGDATA_SECTION_AR: Record<BigdataSectionId, string> = {
+  docker: "الحاويات والتنسيق",
+  databases: "قواعد البيانات وSQL",
+  linux: "لينكس للمهندسين",
+  tools: "أدوات المطور",
+  git: "Git وGitHub",
+  python: "أساسيات بايثون",
+  analysis: "التحليل الاستكشافي",
+};
 
 export interface BigdataVideo {
   /** Stable, globally unique ETM lesson id ("bd-01" … "bd-09"). */

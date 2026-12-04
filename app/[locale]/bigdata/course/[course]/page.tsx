@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ChevronRight, Clock3, ListVideo, PlayCircle, Youtube } from "lucide-react";
 import {
   BIGDATA_PLAYLISTS,
+  BIGDATA_SECTION_AR,
   BIGDATA_VIDEOS,
   bigdataVideosOfPlaylist,
   findBigdataPlaylist,
@@ -26,7 +27,7 @@ const COPY = {
     start: "ابدأ الدرس",
     syncing: "الدروس التفاعلية قيد الإعداد",
     syncingBody: "هذه القائمة العامة مسجّلة في بيانات المسار، لكن دروسها التفاعلية ستُضاف بعد اعتماد التجربة الأولى. يمكنك مشاهدة القائمة كاملة على YouTube الآن.",
-    pilot: "التجربة الأولى مكتملة على قائمة «هندسة البيانات». افتحها لتجربة الدرس كاملًا.",
+    pilot: "التجربة الأولى مكتملة على قائمتي «هندسة البيانات» و«علم البيانات». افتح أي درس لتجربة المسار كاملًا.",
     openPilot: "افتح قائمة هندسة البيانات",
   },
   en: {
@@ -41,7 +42,7 @@ const COPY = {
     start: "Start lesson",
     syncing: "Interactive lessons are being prepared",
     syncingBody: "This public playlist is already in the track data, but its interactive lessons will be added after the first pilot is approved. You can watch the full playlist on YouTube now.",
-    pilot: "The first pilot is complete on the Data Engineering playlist. Open it to try a full lesson.",
+    pilot: "The first pilot is complete on the Data Engineering and Data Science playlists. Open any lesson to try the full track.",
     openPilot: "Open the Data Engineering playlist",
   },
 } as const;
@@ -112,10 +113,10 @@ export default function BigdataCoursePage({ params }: { params: { course: string
           <ol className="mt-4 space-y-3">
             {videos.map((video) => (
               <li key={video.id}>
-                <Link href={`/bigdata/${video.id}`} className="group flex flex-wrap items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-4 transition-colors hover:border-cyan-400/40 hover:bg-white/[0.04]">
+                <Link href={localePath(locale, `/bigdata/${video.id}`)} className="group flex flex-wrap items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-4 transition-colors hover:border-cyan-400/40 hover:bg-white/[0.04]">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 font-mono text-sm font-black text-cyan-300">{String(video.number).padStart(2, "0")}</span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-xs font-bold text-slate-500">{c.lesson} {formatNumber(video.number)} · {isAr ? video.sectionEn : video.sectionEn}</span>
+                    <span className="block text-xs font-bold text-slate-500">{c.lesson} {formatNumber(video.number)} · {isAr ? BIGDATA_SECTION_AR[video.section] : video.sectionEn}</span>
                     <span className="mt-1 block font-bold leading-6 text-white" dir="auto">{isAr ? video.title : video.titleEn}</span>
                   </span>
                   <span className="flex items-center gap-3 text-xs text-slate-500">
@@ -133,7 +134,7 @@ export default function BigdataCoursePage({ params }: { params: { course: string
           <p className="mt-2 text-sm leading-7 text-amber-100/80">{c.syncingBody}</p>
           <div className="mt-4 flex flex-wrap gap-3">
             <a href={playlist.playlistUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-rose-500/15 px-4 py-2.5 text-sm font-bold text-rose-200"><Youtube className="h-4 w-4" />{c.watch}</a>
-            <Link href="/bigdata/course/data-engineering" className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-2.5 text-sm font-bold text-cyan-300"><ArrowLeft className="h-4 w-4 ltr:rotate-180" />{c.openPilot}</Link>
+            <Link href={localePath(locale, "/bigdata/course/data-engineering")} className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-2.5 text-sm font-bold text-cyan-300"><ArrowLeft className="h-4 w-4 ltr:rotate-180" />{c.openPilot}</Link>
           </div>
           <p className="mt-4 text-xs leading-6 text-slate-400">{c.pilot}</p>
         </section>

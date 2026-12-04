@@ -10,20 +10,20 @@ import {
 } from "@/lib/bigdata";
 import BigdataCredit from "@/components/bigdata/BigdataCredit";
 import BigdataPlaylistCard from "@/components/bigdata/BigdataPlaylistCard";
-import { formatNumber } from "@/lib/i18n/config";
+import { formatNumber, localePath } from "@/lib/i18n/config";
 import { localeFromParams, pageMetadata } from "@/lib/i18n/server";
 
 const COPY = {
   ar: {
     metaTitle: "بيج داتا بالعربي — مسار ETM",
     metaDescription: "قنوات @bigdata4756 العامة في مسار تفاعلي: ملخصات أصلية، مصطلحات، وتدريب بعد كل درس. الفيديوهات على YouTube الرسمي فقط.",
-    eyebrow: "مسار جديد · بالتعاون مع قناة بالعربي Big Data",
+    eyebrow: "مسار جديد · من قناة بالعربي Big Data",
     titleLead: "بيج داتا",
     titleAccent: "بالعربي",
     intro: "قوائم قناة بالعربي Big Data العامة، من هندسة البيانات إلى علم البيانات والتحليل. كل درس له ملخص أصلي ومصطلحات وتمرين، والفيديو يبقى على YouTube دائمًا.",
     channel: "القناة على YouTube",
     stats: { playlists: "قائمة عامة", videos: "فيديو في القوائم", ready: "دروس جاهزة الآن" },
-    pilot: "التجربة الأولى تشمل قائمة «هندسة البيانات» كاملة (٣ حلقات). بقية القوائم تعرض بياناتها الرسمية وتُجهز دروسها بعد اعتماد التجربة.",
+    pilot: "التجربة الأولى تشمل قائمتي «هندسة البيانات» (٣ حلقات) و«علم البيانات» (٦ حلقات). قائمتا «تحليل البيانات» و«هندسة البيانات — الجزء الثاني» تعرضان بياناتهما الرسمية وتُجهز دروسهما بعد اعتماد التجربة.",
     reviewTitle: "مراجعة المصطلحات",
     reviewBody: "المصطلحات المستحقة اليوم من نظام المراجعة المتباعدة.",
     reviewCta: "افتح المراجعة",
@@ -39,7 +39,7 @@ const COPY = {
     intro: "The public playlists of بالعربي Big Data, from data engineering to data science and analysis. Each lesson has an original summary, key terms and practice — and every video stays on YouTube.",
     channel: "The channel on YouTube",
     stats: { playlists: "public playlists", videos: "listed videos", ready: "lessons ready now" },
-    pilot: "The first pilot covers the complete “Data Engineering” playlist (3 videos). The other playlists show their public metadata and will receive lessons after the pilot is approved.",
+    pilot: "The first pilot covers Data Engineering (3 videos) and Data Science (6 videos). Data Analysis and Data Engineering — Part 2 show their public metadata and will receive lessons after the pilot is approved.",
     reviewTitle: "Key-term review",
     reviewBody: "Terms due today from the spaced-repetition queue.",
     reviewCta: "Open review",
@@ -91,7 +91,7 @@ export default function BigdataHubPage({ params }: { params: { locale: string } 
 
       <p className="mt-4 rounded-2xl border border-amber-500/20 bg-amber-500/[0.06] px-5 py-4 text-xs leading-7 text-amber-100">{c.pilot}</p>
 
-      <Link href="/bigdata/review" className="group mt-6 flex items-center gap-4 rounded-2xl border border-violet-500/20 bg-gradient-to-l from-violet-500/[0.08] to-emerald-500/[0.05] p-5 transition-colors hover:border-violet-400/40">
+      <Link href={localePath(locale, "/bigdata/review")} className="group mt-6 flex items-center gap-4 rounded-2xl border border-violet-500/20 bg-gradient-to-l from-violet-500/[0.08] to-emerald-500/[0.05] p-5 transition-colors hover:border-violet-400/40">
         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-violet-500/15 text-violet-300"><RefreshCw className="h-6 w-6" /></span>
         <span className="min-w-0">
           <span className="block font-black text-white">{c.reviewTitle}</span>

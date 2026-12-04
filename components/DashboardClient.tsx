@@ -32,6 +32,7 @@ import {
   ClipboardList,
   GraduationCap,
   Swords,
+  Layers3,
 } from "lucide-react";
 
 const COPY = {
@@ -82,6 +83,8 @@ const COPY = {
     enReviewBody: "تلخصها بطاقات المراجعة المتباعدة من قسم الإنجليزية.",
     anahrReviewDue: "مصطلحات «أنا حر» مستحقة",
     anahrReviewBody: "بطاقات @anaHr التي حان وقت مراجعتها اليوم.",
+    bigdataReviewDue: "مصطلحات بيج داتا مستحقة",
+    bigdataReviewBody: "بطاقات قناة بالعربي Big Data التي حان وقت مراجعتها اليوم.",
   },
   en: {
     loading: "Loading...",
@@ -130,6 +133,8 @@ const COPY = {
     enReviewBody: "Spaced-repetition cards waiting in the English section.",
     anahrReviewDue: "anaHr terms due",
     anahrReviewBody: "Cards from @anaHr lessons that are ready for review today.",
+    bigdataReviewDue: "Big Data terms due",
+    bigdataReviewBody: "Cards from بالعربي Big Data lessons that are ready for review today.",
   },
 } as const;
 
@@ -158,6 +163,7 @@ export default function DashboardClient() {
   const xpInLevel = stats.xp % 100;
   const enTermsDue = ready ? deriveSrs(file.events).dueCount : 0;
   const anahrTermsDue = ready ? deriveSrs(file.events, undefined, "anahr").dueCount : 0;
+  const bigdataTermsDue = ready ? deriveSrs(file.events, undefined, "bigdata").dueCount : 0;
 
   const cards = [
     {
@@ -357,6 +363,27 @@ export default function DashboardClient() {
           </div>
         </div>
         <span className="inline-flex items-center gap-1 text-[11px] font-bold text-cyan-300 group-hover:text-cyan-200">
+          {c.reviewCta}
+          <ArrowLeft className="h-3.5 w-3.5 ltr:rotate-180" />
+        </span>
+      </Link>
+
+      {/* Big Data spaced review — flat row linking to the Big Data review hub */}
+      <Link
+        href="/bigdata/review"
+        className="group mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-500/20 bg-gradient-to-l from-emerald-500/[0.08] to-cyan-500/[0.06] px-5 py-4 transition-colors hover:border-emerald-500/35"
+      >
+        <div className="flex items-center gap-3">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-300">
+            <Layers3 className="h-5 w-5" />
+          </span>
+          <div>
+            <span className="text-sm font-bold text-white">{c.bigdataReviewDue}</span>
+            <span className="ms-2 font-black text-emerald-200">{formatNumber(bigdataTermsDue)}</span>
+            <p className="text-[11px] leading-5 text-slate-500">{c.bigdataReviewBody}</p>
+          </div>
+        </div>
+        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-300 group-hover:text-emerald-200">
           {c.reviewCta}
           <ArrowLeft className="h-3.5 w-3.5 ltr:rotate-180" />
         </span>

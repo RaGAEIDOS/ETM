@@ -2,7 +2,7 @@
 
 import Link from "@/lib/i18n/navigation";
 import { useCopy, useLocale } from "@/lib/i18n/context";
-import { ArrowLeft, BookOpen, CheckCircle2, PlayCircle, GraduationCap, Terminal, Swords } from "lucide-react";
+import { ArrowLeft, BookOpen, CheckCircle2, PlayCircle, GraduationCap, Terminal, Swords, Layers3 } from "lucide-react";
 import { useProgressStore } from "@/lib/progress/store";
 import { formatNumber } from "@/lib/i18n/config";
 import { LINUX_SECTIONS, linuxVideos } from "@/lib/linux-videos";
@@ -16,6 +16,7 @@ import {
   findPACourse,
 } from "@/lib/programmingadvices-videos";
 import { findAnahrPlaylist, orderedAnahrVideos } from "@/lib/anahr";
+import { findBigdataPlaylist, orderedBigdataVideos } from "@/lib/bigdata";
 
 /** Section id → localized section title for the linux resume card. */
 const LINUX_SECTION_TITLES: Record<string, string> = Object.fromEntries(
@@ -52,6 +53,10 @@ const COPY = {
     nextAnahr: "الدرس التالي",
     anahrDone: "أنهيت كل دروس «أنا حر» المتاحة! 🎉",
     anahrHubCta: "افتح مسار أنا حر",
+    startBigdata: "ابدأ مسار بيج داتا",
+    nextBigdata: "الدرس التالي",
+    bigdataDone: "أنهيت كل دروس بيج داتا المتاحة! 🎉",
+    bigdataHubCta: "افتح مسار بيج داتا",
     projectsCta: "تحدَّ نفسك بالمشاريع",
     curriculumCta: "راجع المنهج من البداية",
     lesson: "درس",
@@ -85,6 +90,10 @@ const COPY = {
     nextAnahr: "Next lesson",
     anahrDone: "You finished every available anaHr lesson! 🎉",
     anahrHubCta: "Open the anaHr track",
+    startBigdata: "Start the Big Data track",
+    nextBigdata: "Next lesson",
+    bigdataDone: "You finished every available Big Data lesson! 🎉",
+    bigdataHubCta: "Open the Big Data track",
     projectsCta: "Challenge yourself with projects",
     curriculumCta: "Review the curriculum from the start",
     lesson: "Lesson",
@@ -104,7 +113,7 @@ const COPY = {
 export default function ResumeCard({
   variant = "auto",
 }: {
-  variant?: "auto" | "cpp" | "elzero" | "english" | "programmingadvices" | "cs50x" | "linux" | "anahr";
+  variant?: "auto" | "cpp" | "elzero" | "english" | "programmingadvices" | "cs50x" | "linux" | "anahr" | "bigdata";
 }) {
   const locale = useLocale();
   const c = useCopy(COPY);
@@ -139,6 +148,10 @@ export default function ResumeCard({
   const anahrNext = ready
     ? orderedAnahrVideos.find((v) => !doneAnahrIds.has(v.id)) ?? null
     : null;
+  const doneBigdataIds = new Set(stats.doneBigdataVideoIds);
+  const bigdataNext = ready
+    ? orderedBigdataVideos.find((v) => !doneBigdataIds.has(v.id)) ?? null
+    : null;
 
   let track:
     | "cpp"
@@ -147,7 +160,8 @@ export default function ResumeCard({
     | "programmingadvices"
     | "cs50x"
     | "linux"
-    | "anahr" = "cpp";
+    | "anahr"
+    | "bigdata" = "cpp";
   if (variant === "elzero") track = "elzero";
   else if (variant === "cpp") track = "cpp";
   else if (variant === "english") track = "english";
@@ -155,6 +169,7 @@ export default function ResumeCard({
   else if (variant === "cs50x") track = "cs50x";
   else if (variant === "linux") track = "linux";
   else if (variant === "anahr") track = "anahr";
+  else if (variant === "bigdata") track = "bigdata";
   else {
     const at = {
       cpp: stats.lastActivityByTrack.cpp ?? "",
@@ -164,6 +179,7 @@ export default function ResumeCard({
       cs50x: stats.lastActivityByTrack.cs50x ?? "",
       linux: stats.lastActivityByTrack.linux ?? "",
       anahr: stats.lastActivityByTrack.anahr ?? "",
+      bigdata: stats.lastActivityByTrack.bigdata ?? "",
     } as const;
     const ordered = (
       Object.keys(at) as (
@@ -174,6 +190,7 @@ export default function ResumeCard({
         | "cs50x"
         | "linux"
         | "anahr"
+        | "bigdata"
       )[]
     ).sort((a, b) => at[b].localeCompare(at[a]));
     const nextFor = {
@@ -184,6 +201,7 @@ export default function ResumeCard({
       cs50x: cs50xNext,
       linux: linuxNext,
       anahr: anahrNext,
+      bigdata: bigdataNext,
     } as const;
     track = ordered.find((candidate) => nextFor[candidate]) ?? "cpp";
   }
@@ -495,6 +513,59 @@ export default function ResumeCard({
             className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-cyan-400 to-emerald-500 px-5 py-2.5 text-sm font-bold text-ink-950 hover:opacity-90"
           >
             {c.nextAnahr}
+            <ArrowLeft className="h-4 w-4 ltr:rotate-180" />
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  if (track === "bigdata") {
+    if (!bigdataNext) {
+      return (
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5">
+          <div className="flex items-center gap-3">
+            <CheckCircle2 className="h-6 w-6 text-emerald-400" />
+            <p className="font-bold text-white">{c.bigdataDone}</p>
+          </div>
+          <Link
+            href="/bigdata"
+            className="inline-flex items-center gap-2 rounded-xl bg-emerald-500/20 px-4 py-2 text-sm font-bold text-emerald-300 hover:bg-emerald-500/30"
+          >
+            {c.bigdataHubCta}
+            <ArrowLeft className="h-4 w-4 ltr:rotate-180" />
+          </Link>
+        </div>
+      );
+    }
+    const playlist = findBigdataPlaylist(bigdataNext.playlistId);
+    const courseTitle = playlist
+      ? isAr
+        ? playlist.title
+        : playlist.titleEn
+      : bigdataNext.sectionEn;
+    return (
+      <div className="rounded-2xl border border-emerald-500/25 bg-gradient-to-l from-emerald-500/[0.08] to-cyan-500/[0.08] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <span className="mt-0.5 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-300">
+              <Layers3 className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wide text-emerald-400">
+                {c.label} · {c.nextBigdata}
+              </p>
+              <h3 className="mt-1 font-black text-white leading-6" dir="auto">
+                {formatNumber(bigdataNext.number)}. {isAr ? bigdataNext.title : bigdataNext.titleEn}
+              </h3>
+              <p className="mt-1 text-xs text-slate-400" dir="auto">{courseTitle}</p>
+            </div>
+          </div>
+          <Link
+            href={`/bigdata/${bigdataNext.id}`}
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-emerald-400 to-cyan-500 px-5 py-2.5 text-sm font-bold text-ink-950 hover:opacity-90"
+          >
+            {c.nextBigdata}
             <ArrowLeft className="h-4 w-4 ltr:rotate-180" />
           </Link>
         </div>
