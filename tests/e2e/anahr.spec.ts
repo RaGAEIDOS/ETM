@@ -52,15 +52,15 @@ test.describe("@anaHr track", () => {
     for (const playlist of ANAHR_PLAYLISTS) {
       await expect(page.locator(`a[href="/en/anahr/${playlist.id}"]`).first()).toBeVisible();
     }
-    await expect(page.locator('a[href="/anahr/quick-battle"]').first()).toBeVisible();
-    await expect(page.locator('a[href="/anahr/review"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/en/anahr/quick-battle"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/en/anahr/review"]').first()).toBeVisible();
   });
 
   test("pilot course lists five lessons; metadata-only playlists explain the pilot scope", async ({ page }) => {
     await page.goto("/en/anahr/numbers", { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("heading", { name: /Lessons/i })).toBeVisible();
     for (const video of ANAHR_VIDEOS) {
-      await expect(page.locator(`a[href="/anahr/numbers/${video.id}"]`).first()).toBeVisible();
+      await expect(page.locator(`a[href="/en/anahr/numbers/${video.id}"]`).first()).toBeVisible();
     }
     await expect(page.getByText(CREDIT).first()).toBeVisible();
 

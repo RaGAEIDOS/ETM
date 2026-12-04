@@ -33,18 +33,20 @@ test.describe("Big Data + Linux chapter pilots", () => {
     for (const p of BIGDATA_PLAYLISTS) {
       await expect(page.locator(`a[href="/en/bigdata/course/${p.id}"]`).first()).toBeVisible();
     }
-    await expect(page.locator('a[href="/bigdata/review"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/en/bigdata/review"]').first()).toBeVisible();
   });
 
-  test("pilot playlist lists its three lessons; other playlists are metadata-only", async ({ page }) => {
-    await page.goto("/en/bigdata/course/data-engineering", { waitUntil: "domcontentloaded" });
-    await expect(page.getByRole("heading", { name: /Playlist lessons/i })).toBeVisible();
-    for (const video of BIGDATA_VIDEOS.filter((v) => v.playlistId === "data-engineering")) {
-      await expect(page.locator(`a[href="/bigdata/${video.id}"]`).first()).toBeVisible();
+  test("ready playlists list their lessons in the active locale; pending playlists stay metadata-only", async ({ page }) => {
+    for (const playlistId of ["data-engineering", "data-science"]) {
+      await page.goto(`/en/bigdata/course/${playlistId}`, { waitUntil: "domcontentloaded" });
+      await expect(page.getByRole("heading", { name: /Playlist lessons/i })).toBeVisible();
+      for (const video of BIGDATA_VIDEOS.filter((v) => v.playlistId === playlistId)) {
+        await expect(page.locator(`a[href="/en/bigdata/${video.id}"]`).first()).toBeVisible();
+      }
+      await expect(page.getByText(BIGDATA_CREDIT).first()).toBeVisible();
     }
-    await expect(page.getByText(BIGDATA_CREDIT).first()).toBeVisible();
 
-    await page.goto("/en/bigdata/course/data-science", { waitUntil: "domcontentloaded" });
+    await page.goto("/en/bigdata/course/data-analysis", { waitUntil: "domcontentloaded" });
     await expect(page.getByText(/Interactive lessons are being prepared/i).first()).toBeVisible();
   });
 

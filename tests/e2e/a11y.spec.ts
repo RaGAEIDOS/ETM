@@ -29,6 +29,14 @@ const PAGES = [
   ["islamic-studies", "/islamic-studies"],
   ["islamic-studies-course-1", "/islamic-studies/course/islam-essentials"],
   ["islamic-studies-course-2", "/islamic-studies/course/contemporary-awareness"],
+  ["bigdata-index", "/bigdata"],
+  ["bigdata-course", "/bigdata/course/data-science"],
+  ["bigdata-lesson", "/bigdata/bd-01"],
+  ["bigdata-review", "/bigdata/review"],
+  ["anahr-index", "/anahr"],
+  ["anahr-course", "/anahr/numbers"],
+  ["anahr-lesson", "/anahr/numbers/numbers-01"],
+  ["anahr-review", "/anahr/review"],
 ] as const;
 
 for (const [name, route] of PAGES) {
