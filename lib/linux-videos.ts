@@ -63,6 +63,16 @@ export interface LinuxVideo {
   /** 3-5 practice items. */
   practice: LinuxPracticeItem[];
   reviewed: boolean;
+  /** Course id for lessons added beyond the original Linuxtopia course. */
+  courseId?: string;
+  /** Chapter start in seconds for single-video chapter courses. */
+  start?: number;
+  /** Chapter end in seconds; absent on the final chapter. */
+  end?: number;
+  /** 1-based chapter number. */
+  chapter?: number;
+  /** Terminal Lab section id; undefined means no lab challenges. */
+  labSection?: string;
 }
 
 export interface LinuxSection {

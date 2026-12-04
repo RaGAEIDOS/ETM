@@ -5,6 +5,8 @@ import { ELZERO_WEB_COURSES, elzeroWebVideos } from "@/lib/elzero-web-videos";
 import { englishCourses, englishVideos } from "@/lib/english-videos";
 import { CS50X_LECTURES } from "@/lib/cs50x";
 import { linuxVideos } from "@/lib/linux-videos";
+import { YOCTO_COURSE_ID, yoctoVideos } from "@/lib/linux-yocto";
+import { SECURITY_COURSE_ID, securityChapters } from "@/lib/linux-security";
 import { paCourses, paVideos } from "@/lib/programmingadvices-videos";
 import { allReligiousLessons, religiousCourses } from "@/lib/religious";
 import { SELF_DEVELOPMENT_BOOKS } from "@/lib/self-development";
@@ -75,8 +77,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   entries.push(entry("/linux", "weekly", 0.9));
   entries.push(entry("/linux/course/linux-2021", "monthly", 0.6));
+  entries.push(entry(`/linux/course/${YOCTO_COURSE_ID}`, "monthly", 0.6));
+  entries.push(entry(`/linux/course/${SECURITY_COURSE_ID}`, "monthly", 0.6));
   entries.push(entry("/linux/review", "monthly", 0.4));
   linuxVideos.forEach((video) => {
+    entries.push(entry(`/linux/${video.id}`, "monthly", 0.5));
+  });
+  [...yoctoVideos, ...securityChapters].forEach((video) => {
     entries.push(entry(`/linux/${video.id}`, "monthly", 0.5));
   });
   entries.push(entry("/programmingadvices", "weekly", 0.8));

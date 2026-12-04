@@ -779,6 +779,83 @@ await importEachLesson(async (m, f) => {
   console.log(`anahr: ${playlists.length} playlists, ${videos.length} pilot lessons, ${generatedRuns} generated battle runs`);
 }
 
+// ---------- added Linux courses: Yocto (advanced) and Security Jordan (beginner) ----------
+function validateLinuxCourseSet(file, label, videos, expectedCount, idPattern, credit, extra) {
+  if (videos.length !== expectedCount) fail(file, -1, `${label}: expected ${expectedCount} lessons, got ${videos.length}`);
+  if (extra.credit !== credit) fail(file, -1, `${label}: credit mismatch`);
+  const seen = new Set();
+  let previousStart = -1;
+  for (const [i, v] of videos.entries()) {
+    const id = String(v?.id ?? "");
+    if (!idPattern.test(id)) fail(file, -1, `${label} lesson ${i}: invalid id "${id}"`);
+    if (seen.has(id)) fail(file, -1, `${label}: duplicate id "${id}"`);
+    seen.add(id);
+    if (v.number !== i + 1) fail(file, -1, `${label} lesson ${id}: number mismatch`);
+    if (v.courseId !== extra.courseId) fail(file, -1, `${label} lesson ${id}: wrong courseId`);
+    if (v.reviewed !== false) fail(file, -1, `${label} lesson ${id}: must stay reviewed:false`);
+    if (extra.singleVideo && v.youtubeId !== extra.videoId) fail(file, -1, `${label} lesson ${id}: wrong youtubeId`);
+    if (extra.playlistId && v.youtube !== `https://www.youtube.com/watch?v=${v.youtubeId}&list=${extra.playlistId}`) fail(file, -1, `${label} lesson ${id}: wrong watch URL`);
+    if (!String(v.summary ?? '').trim()) fail(file, -1, `${label} lesson ${id}: empty summary`);
+    const sentences = (String(v.summary ?? '').match(/[.!?؟]/g) ?? []).length;
+    if (sentences < 2 || sentences > 5) fail(file, -1, `${label} lesson ${id}: summary has ${sentences} sentences`);
+    checkMixed(file, `${label} lesson ${id} summary`, v.summary);
+    const terms = v.terms ?? [];
+    if (terms.length < 1 || terms.length > 5) fail(file, -1, `${label} lesson ${id}: ${terms.length} terms`);
+    for (const t of terms) {
+      if (!String(t?.en ?? '').trim() || !String(t?.ar ?? '').trim()) fail(file, -1, `${label} lesson ${id}: incomplete term`);
+      checkMixed(file, `${label} lesson ${id} term`, t.ar);
+    }
+    const practice = v.practice ?? [];
+    if (practice.length < 2 || practice.length > 5) fail(file, -1, `${label} lesson ${id}: ${practice.length} practice items`);
+    for (const [pi, item] of practice.entries()) {
+      if (!String(item?.prompt ?? '').trim() || !String(item?.explanation ?? '').trim()) fail(file, -1, `${label} lesson ${id} practice ${pi}: empty prompt/explanation`);
+      if (item.type === 'mcq') {
+        const opts = item.options ?? [];
+        if (opts.length < 2 || new Set(opts).size !== opts.length) fail(file, -1, `${label} lesson ${id} practice ${pi}: bad options`);
+        if (!Number.isInteger(item.answer) || item.answer < 0 || item.answer >= opts.length) fail(file, -1, `${label} lesson ${id} practice ${pi}: invalid answer index`);
+      } else if (item.type === 'cmd' || item.type === 'chmod') {
+        if (!String(item.answer ?? '').trim() || !Array.isArray(item.accept)) fail(file, -1, `${label} lesson ${id} practice ${pi}: invalid typed answer`);
+      } else if (item.type === 'order') {
+        if (!Array.isArray(item.steps) || item.steps.length < 2) fail(file, -1, `${label} lesson ${id} practice ${pi}: bad order steps`);
+      } else if (item.type === 'match') {
+        if (!Array.isArray(item.pairs) || item.pairs.length < 2) fail(file, -1, `${label} lesson ${id} practice ${pi}: bad match pairs`);
+      } else fail(file, -1, `${label} lesson ${id} practice ${pi}: unknown type`);
+    }
+    if (extra.singleVideo) {
+      if (!Number.isInteger(v.start) || v.start < previousStart) fail(file, -1, `${label} lesson ${id}: chapter timestamps not increasing`);
+      if (i < videos.length - 1 && v.end !== videos[i + 1].start) fail(file, -1, `${label} lesson ${id}: end != next start`);
+      if (i === videos.length - 1 && v.end !== undefined) fail(file, -1, `${label}: last chapter must have no end`);
+      if (v.labSection && !new Set(['start', 'filesystem', 'commands', 'permissions', 'packages', 'users', 'bash', 'servers']).has(v.labSection)) fail(file, -1, `${label} lesson ${id}: invalid labSection`);
+      previousStart = v.start;
+    }
+  }
+}
+
+{
+  const m = await importLib('lib/linux-yocto.ts');
+  validateLinuxCourseSet('lib/linux-yocto.ts', 'yocto', m.yoctoVideos ?? [], 33, /^yocto-\d{2}$/, 'Content by TechLeef on YouTube. This platform is not affiliated with TechLeef.', {
+    credit: m.YOCTO_CREDIT,
+    courseId: m.YOCTO_COURSE_ID,
+    playlistId: m.YOCTO_PLAYLIST_ID,
+  });
+  if (m.yoctoVideos?.some((v) => v.labSection)) fail('lib/linux-yocto.ts', -1, 'Yocto course must not have Terminal Lab challenges');
+  console.log(`linux-yocto: ${(m.yoctoVideos ?? []).length} lessons`);
+}
+{
+  const m = await importLib('lib/linux-security.ts');
+  validateLinuxCourseSet('lib/linux-security.ts', 'security', m.securityChapters ?? [], 28, /^sec-\d{2}$/, 'Content by Security Jordan on YouTube. This platform is not affiliated with Security Jordan.', {
+    credit: m.SECURITY_CREDIT,
+    courseId: m.SECURITY_COURSE_ID,
+    singleVideo: true,
+    videoId: m.SECURITY_VIDEO_ID,
+  });
+  const last = (m.securityChapters ?? []).at(-1);
+  if (last?.start !== m.SECURITY_VIDEO_DURATION) fail('lib/linux-security.ts', -1, 'final "remaining content" lesson must start at the real video duration');
+  if (last?.end !== undefined) fail('lib/linux-security.ts', -1, 'final lesson must have no end');
+  if (m.SECURITY_VIDEO_DURATION <= (m.securityChapters ?? [])[26]?.start) fail('lib/linux-security.ts', -1, 'video must be longer than the last published chapter');
+  console.log(`linux-security: ${(m.securityChapters ?? []).length} lessons, ${(m.securityChapters ?? []).filter((v) => v.labSection).length} with Terminal Lab`);
+}
+
 // ---------- glossary: schema + curated-coverage advisory ----------
 {
   const m = await importLib('lib/glossary.ts');
@@ -905,8 +982,10 @@ await importEachLesson(async (m, f) => {
   });
   const videoIds = new Set(elzeroVideos.map((v) => String(v.id)));
   const { linuxVideos: linuxVideosRaw, linuxCourses: linuxCoursesRaw } = await importLib('lib/linux-videos.ts');
-  const linuxVideoIds = new Set((linuxVideosRaw ?? []).map((v) => String(v.id)));
-  const linuxCourseIds = new Set((linuxCoursesRaw ?? []).map((c) => String(c.id)));
+  const { yoctoVideos: yoctoVideosRaw, YOCTO_COURSE_ID: yoctoCourseId } = await importLib('lib/linux-yocto.ts');
+  const { securityChapters: securityChaptersRaw, SECURITY_COURSE_ID: securityCourseId } = await importLib('lib/linux-security.ts');
+  const linuxVideoIds = new Set([...(linuxVideosRaw ?? []), ...(yoctoVideosRaw ?? []), ...(securityChaptersRaw ?? [])].map((v) => String(v.id)));
+  const linuxCourseIds = new Set([...(linuxCoursesRaw ?? []).map((c) => String(c.id)), String(yoctoCourseId), String(securityCourseId)]);
   const { paVideos: paVideosRaw, paCourses: paCoursesRaw } = await importLib('lib/programmingadvices-videos.ts');
   const paVideoIds = new Set((paVideosRaw ?? []).map((v) => String(v.id)));
   const paCourseIds = new Set((paCoursesRaw ?? []).map((c) => String(c.id)));
