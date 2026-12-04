@@ -85,7 +85,13 @@ interface Line {
 
 const trimOutput = (s: string) => s.replace(/\n+$/, "");
 
-export default function TerminalLab({ video }: { video: LinuxVideo }) {
+export default function TerminalLab({
+  video,
+  courseId = "linux-2021",
+}: {
+  video: LinuxVideo;
+  courseId?: string;
+}) {
   const c = useCopy(COPY);
   const { file } = useProgressStore();
   const challenges = useMemo(() => challengesForSection(video.section), [video.section]);
@@ -160,7 +166,7 @@ export default function TerminalLab({ video }: { video: LinuxVideo }) {
     const ok = challenge.check({ fs: fsRef.current, lastOutput: fsRef.current.lastOutput });
     trackEvent("linux", "exercise_run", {
       itemId: video.id,
-      topic: "linux-2021",
+      topic: courseId,
       payload: { success: ok, exerciseId: challenge.id },
     });
     if (ok) {

@@ -83,6 +83,8 @@ export default function LinuxVideoFacade({
   videoId,
   courseId,
   playlistUrl,
+  startAt,
+  endAt,
 }: {
   /** YouTube video id (embedded via youtube-nocookie). */
   youtubeId: string;
@@ -94,6 +96,10 @@ export default function LinuxVideoFacade({
   courseId: string;
   /** Original watch URL incl. &list= for the fallback link. */
   playlistUrl: string;
+  /** Chapter start in seconds. */
+  startAt?: number;
+  /** Chapter end in seconds; omitted on the last chapter. */
+  endAt?: number;
 }) {
   const { ready, file, saveVideoProgress } = useProgressStore();
   const [stage, setStage] = useState<"facade" | "loading" | "playing" | "error">("facade");
@@ -138,7 +144,10 @@ export default function LinuxVideoFacade({
   const mountPlainEmbed = () => {
     if (!containerRef.current) return;
     const iframe = document.createElement("iframe");
-    iframe.src = `https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0&modestbranding=1&playsinline=1`;
+    const params = new URLSearchParams({ rel: "0", modestbranding: "1", playsinline: "1" });
+    if (startAt !== undefined) params.set("start", String(startAt));
+    if (endAt !== undefined) params.set("end", String(endAt));
+    iframe.src = `https://www.youtube-nocookie.com/embed/${youtubeId}?${params}`;
     iframe.title = title;
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
     iframe.allowFullscreen = true;
@@ -164,12 +173,17 @@ export default function LinuxVideoFacade({
           modestbranding: 1,
           playsinline: 1,
           autoplay: 1,
+          ...(startAt !== undefined ? { start: startAt } : {}),
+          ...(endAt !== undefined ? { end: endAt } : {}),
         },
         events: {
           onReady: () => {
             setStage("playing");
             const resume = Math.max(0, Math.floor(resumeSeconds));
-            if (resume > 10) {
+            const inChapter =
+              startAt === undefined ||
+              (resume >= startAt && (endAt === undefined || resume < endAt));
+            if (resume > 10 && inChapter) {
               try {
                 playerRef.current?.seekTo(resume, true);
                 lastSavedAtRef.current = resume;

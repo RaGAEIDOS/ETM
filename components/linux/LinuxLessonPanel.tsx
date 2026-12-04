@@ -54,14 +54,23 @@ const TABS = [
 
 type TabId = (typeof TABS)[number]["id"];
 
-export default function LinuxLessonPanel({ video }: { video: LinuxVideo }) {
+export default function LinuxLessonPanel({
+  video,
+  courseId = "linux-2021",
+  showLab = true,
+}: {
+  video: LinuxVideo;
+  courseId?: string;
+  showLab?: boolean;
+}) {
   const c = useCopy(COPY);
   const [tab, setTab] = useState<TabId>("summary");
+  const tabs = showLab ? TABS : TABS.filter((item) => item.id !== "lab");
 
   return (
     <div className="mt-6">
       <div role="tablist" aria-label={c.tabs.summary} className="flex gap-2 overflow-x-auto pb-1">
-        {TABS.map(({ id, icon: Icon }) => {
+        {tabs.map(({ id, icon: Icon }) => {
           const active = tab === id;
           return (
             <button
@@ -108,17 +117,17 @@ export default function LinuxLessonPanel({ video }: { video: LinuxVideo }) {
         )}
         {tab === "terms" && (
           <div role="tabpanel">
-            <LinuxKeyTerms terms={video.terms} videoId={video.id} courseId="linux-2021" />
+            <LinuxKeyTerms terms={video.terms} videoId={video.id} courseId={courseId} />
           </div>
         )}
         {tab === "practice" && (
           <div role="tabpanel">
-            <LinuxPractice items={video.practice} videoId={video.id} courseId="linux-2021" />
+            <LinuxPractice items={video.practice} videoId={video.id} courseId={courseId} />
           </div>
         )}
         {tab === "lab" && (
           <div role="tabpanel">
-            <TerminalLab video={video} />
+            <TerminalLab video={video} courseId={courseId} />
           </div>
         )}
         {tab === "notes" && (

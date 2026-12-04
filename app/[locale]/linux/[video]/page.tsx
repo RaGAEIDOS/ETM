@@ -18,6 +18,22 @@ import LinuxCompletionBar from "@/components/linux/LinuxCompletionBar";
 import LinuxLessonPanel from "@/components/linux/LinuxLessonPanel";
 import LinuxCredit from "@/components/linux/LinuxCredit";
 import { formatNumber, localePath } from "@/lib/i18n/config";
+import {
+  SECURITY_CHANNEL,
+  SECURITY_COURSE,
+  SECURITY_COURSE_ID,
+  SECURITY_CREDIT,
+  findSecurityChapter,
+  securityChapters,
+} from "@/lib/linux-security";
+import {
+  YOCTO_CHANNEL,
+  YOCTO_COURSE,
+  YOCTO_COURSE_ID,
+  YOCTO_CREDIT,
+  findYoctoVideo,
+  yoctoVideos,
+} from "@/lib/linux-yocto";
 import { localeFromParams, pageMetadata } from "@/lib/i18n/server";
 
 const COPY = {
@@ -55,7 +71,7 @@ const COPY = {
 const orderedVideos = [...linuxVideos].sort((a, b) => a.number - b.number);
 
 export function generateStaticParams() {
-  return linuxVideos.map((v) => ({ video: v.id }));
+  return [...linuxVideos, ...yoctoVideos, ...securityChapters].map((v) => ({ video: v.id }));
 }
 
 export async function generateMetadata({
@@ -64,7 +80,7 @@ export async function generateMetadata({
   params: { video: string; locale: string };
 }): Promise<Metadata> {
   const locale = localeFromParams(params);
-  const v = findLinuxVideo(params.video);
+  const v = findLinuxVideo(params.video) ?? findYoctoVideo(params.video) ?? findSecurityChapter(params.video);
   if (!v) return { title: COPY[locale].metaNotFound };
   return pageMetadata({
     locale,
@@ -81,14 +97,30 @@ export default function LinuxVideoPage({
 }) {
   const locale = localeFromParams(params);
   const c = COPY[locale];
-  const v = findLinuxVideo(params.video);
+  const yocto = findYoctoVideo(params.video);
+  const security = findSecurityChapter(params.video);
+  const v = findLinuxVideo(params.video) ?? yocto ?? security;
   if (!v) notFound();
-  const course = findLinuxCourse("linux-2021");
+  const courseId = yocto ? YOCTO_COURSE_ID : security ? SECURITY_COURSE_ID : "linux-2021";
+  const course = yocto ? YOCTO_COURSE : security ? SECURITY_COURSE : findLinuxCourse("linux-2021");
   const section = LINUX_SECTIONS.find((s) => s.id === v.section);
+  const navigation = yocto
+    ? [...yoctoVideos].sort((a, b) => a.number - b.number)
+    : security
+      ? [...securityChapters].sort((a, b) => (a.start ?? 0) - (b.start ?? 0))
+      : orderedVideos;
+  const badge = yocto
+    ? c.videoBadge(`${formatNumber(v.number)} / ${formatNumber(yoctoVideos.length)}`)
+    : security
+      ? `${formatNumber(v.number)} / ${formatNumber(securityChapters.length)}`
+      : c.videoBadge(formatNumber(v.number));
+  const showLab = yocto ? false : security ? Boolean(v.labSection) : true;
+  const credit = yocto ? YOCTO_CREDIT : security ? SECURITY_CREDIT : null;
+  const channel = yocto ? YOCTO_CHANNEL : security ? SECURITY_CHANNEL : null;
 
-  const idx = orderedVideos.findIndex((item) => item.id === v.id);
-  const prev = idx > 0 ? orderedVideos[idx - 1] : null;
-  const next = idx >= 0 && idx < orderedVideos.length - 1 ? orderedVideos[idx + 1] : null;
+  const idx = navigation.findIndex((item) => item.id === v.id);
+  const prev = idx > 0 ? navigation[idx - 1] : null;
+  const next = idx >= 0 && idx < navigation.length - 1 ? navigation[idx + 1] : null;
 
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6 py-8 sm:py-10">
@@ -104,7 +136,7 @@ export default function LinuxVideoPage({
           {c.breadcrumb}
         </Link>
         <ChevronRight className="h-4 w-4 rtl:rotate-180" />
-        <span className="text-slate-300">{c.videoBadge(formatNumber(v.number))}</span>
+        <span className="text-slate-300">{badge}</span>
       </nav>
 
       {/* Header */}
@@ -119,7 +151,7 @@ export default function LinuxVideoPage({
             </span>
           )}
           <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-slate-400">
-            {c.videoBadge(formatNumber(v.number))}
+            {badge}
           </span>
         </div>
         <h1 className="mt-4 text-2xl font-black leading-snug text-white sm:text-3xl" dir="auto">
@@ -154,18 +186,20 @@ export default function LinuxVideoPage({
           youtubeId={v.youtubeId}
           title={v.title}
           videoId={v.id}
-          courseId="linux-2021"
+          courseId={courseId}
           playlistUrl={v.youtube}
+          startAt={v.start}
+          endAt={v.end}
         />
       </div>
 
       {/* Completion bar */}
       <div className="mt-4">
-        <LinuxCompletionBar videoId={v.id} courseId="linux-2021" />
+        <LinuxCompletionBar videoId={v.id} courseId={courseId} />
       </div>
 
       {/* Interactive panel */}
-      <LinuxLessonPanel video={v} />
+      <LinuxLessonPanel video={v} courseId={courseId} showLab={showLab} />
 
       {/* Prev / next */}
       <div className="mt-8 flex items-center justify-between gap-3">
@@ -196,6 +230,16 @@ export default function LinuxVideoPage({
         )}
       </div>
 
+      {credit && (
+        <>
+          <p className="mt-6 text-center text-[11px] text-slate-500">{credit}</p>
+          {channel && (
+            <a href={channel} target="_blank" rel="noreferrer" className="mt-2 block text-center text-xs font-bold text-cyan-300 hover:text-cyan-200">
+              {locale === "ar" ? "القناة على YouTube" : "Channel on YouTube"}
+            </a>
+          )}
+        </>
+      )}
       <LinuxCredit
         videoUrl={v.youtube}
         videoLabel={c.creditVideo}

@@ -18,6 +18,20 @@ import {
   linuxVideos,
   linuxVideosBySection,
 } from "@/lib/linux-videos";
+import {
+  SECURITY_CHANNEL,
+  SECURITY_COURSE,
+  SECURITY_COURSE_ID,
+  SECURITY_CREDIT,
+  securityChapters,
+} from "@/lib/linux-security";
+import {
+  YOCTO_CHANNEL,
+  YOCTO_COURSE,
+  YOCTO_COURSE_ID,
+  YOCTO_CREDIT,
+  yoctoVideos,
+} from "@/lib/linux-yocto";
 import { localeFromParams, pageMetadata } from "@/lib/i18n/server";
 import { formatNumber, localePath } from "@/lib/i18n/config";
 import ResumeCard from "@/components/ResumeCard";
@@ -157,6 +171,53 @@ export default function LinuxHubPage({ params }: { params: { locale: string } })
         <LinuxReviewDueCard />
       </div>
 
+      {/* Two learning tracks */}
+      <section className="mb-6">
+        <h2 className="mb-4 text-2xl font-black text-white">
+          {locale === "ar" ? "مساران للتعلّم" : "Two learning paths"}
+        </h2>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div className="rounded-2xl border border-sky-500/20 bg-white/[0.02] p-5">
+            <p className="text-xs font-black uppercase tracking-widest text-sky-400">
+              {locale === "ar" ? "مبتدئ" : "Beginner"}
+            </p>
+            <ul className="mt-3 space-y-2">
+              <li>
+                <Link href={localePath(locale, "/linux/course/linux-2021")} className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm font-bold text-slate-200 hover:border-sky-400/40">
+                  <span dir="auto">{linuxCourses[0].title}</span>
+                  <ArrowLeft className="h-4 w-4 shrink-0 text-sky-300 ltr:rotate-180" />
+                </Link>
+              </li>
+              <li>
+                <Link href={localePath(locale, `/linux/course/${SECURITY_COURSE_ID}`)} className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm font-bold text-slate-200 hover:border-sky-400/40">
+                  <span dir="auto">{locale === "ar" ? SECURITY_COURSE.title : SECURITY_COURSE.titleEn}</span>
+                  <ArrowLeft className="h-4 w-4 shrink-0 text-sky-300 ltr:rotate-180" />
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div className="rounded-2xl border border-violet-500/20 bg-white/[0.02] p-5">
+            <p className="text-xs font-black uppercase tracking-widest text-violet-400">
+              {locale === "ar" ? "متقدم" : "Advanced"}
+            </p>
+            <Link href={localePath(locale, `/linux/course/${YOCTO_COURSE_ID}`)} className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm font-bold text-slate-200 hover:border-violet-400/40">
+              <span dir="auto">{locale === "ar" ? YOCTO_COURSE.title : YOCTO_COURSE.titleEn}</span>
+              <ArrowLeft className="h-4 w-4 shrink-0 text-violet-300 ltr:rotate-180" />
+            </Link>
+          </div>
+        </div>
+        <div className="mt-4 rounded-2xl border border-amber-500/20 bg-amber-500/[0.06] p-5">
+          <p className="text-sm font-black text-amber-100">
+            {locale === "ar" ? "المسار المقترح" : "Suggested path"}
+          </p>
+          <p className="mt-2 text-xs leading-6 text-slate-300">
+            {locale === "ar"
+              ? "ابدأ بدورة لينكس للمبتدئين كمسار رئيسي، ثم تعامل مع بقية الدروس كمراجعة عند الحاجة."
+              : "Start with the beginner Linux course as the main path; treat the other beginner material as review when needed."}
+          </p>
+        </div>
+      </section>
+
       {/* The course card */}
       <h2 className="mb-5 text-2xl font-black text-white">{c.coursesTitle}</h2>
       <div className="rounded-2xl border border-white/10 bg-ink-900/60 p-6 transition-all hover:border-amber-500/25">
@@ -263,6 +324,13 @@ export default function LinuxHubPage({ params }: { params: { locale: string } })
         </ol>
       </section>
 
+      <p className="mt-4 text-center text-[11px] text-slate-500">{SECURITY_CREDIT}</p>
+      <p className="mt-1 text-center text-[11px] text-slate-500">{YOCTO_CREDIT}</p>
+      <p className="mt-1 text-center text-[11px] text-slate-500">
+        <a href={SECURITY_CHANNEL} target="_blank" rel="noreferrer" className="hover:text-sky-300">Security Jordan</a>
+        {" · "}
+        <a href={YOCTO_CHANNEL} target="_blank" rel="noreferrer" className="hover:text-violet-300">TechLeef</a>
+      </p>
       <LinuxCredit />
     </div>
   );

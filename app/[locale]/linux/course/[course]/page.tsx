@@ -14,7 +14,22 @@ import {
   linuxVideos,
   linuxVideosBySection,
 } from "@/lib/linux-videos";
+import {
+  SECURITY_CHANNEL,
+  SECURITY_COURSE,
+  SECURITY_COURSE_ID,
+  SECURITY_CREDIT,
+  securityChapters,
+} from "@/lib/linux-security";
+import {
+  YOCTO_CHANNEL,
+  YOCTO_COURSE,
+  YOCTO_COURSE_ID,
+  YOCTO_CREDIT,
+  yoctoVideos,
+} from "@/lib/linux-yocto";
 import LinuxCourseProgress from "@/components/linux/LinuxCourseProgress";
+import LinuxContinueButton from "@/components/linux/LinuxContinueButton";
 import LinuxCredit from "@/components/linux/LinuxCredit";
 import YouTubeThumbnail from "@/components/YouTubeThumbnail";
 import { formatNumber, localePath } from "@/lib/i18n/config";
@@ -57,8 +72,112 @@ function formatDuration(iso?: string): string {
   return `${min}:${String(s).padStart(2, "0")}`;
 }
 
+type AddedCourse = {
+  id: string;
+  title: string;
+  titleEn: string;
+  description: string;
+  playlistUrl: string;
+  color: string;
+};
+
+function formatStart(seconds: number): string {
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const s = seconds % 60;
+  return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${m}:${String(s).padStart(2, "0")}`;
+}
+
+/** Shared view for the two added Linux courses. */
+function AddedCourseView({
+  course,
+  videos,
+  credit,
+  channel,
+  c,
+  locale,
+  showTimestamps,
+}: {
+  course: AddedCourse;
+  videos: import("@/lib/linux-videos").LinuxVideo[];
+  credit: string;
+  channel: string;
+  c: {
+    breadcrumb: string;
+    lessonCount: (n: number) => string;
+    openPlaylist: string;
+    back: string;
+    lessonsTitle: string;
+  };
+  locale: "ar" | "en";
+  showTimestamps: boolean;
+}) {
+  const isAr = locale === "ar";
+  return (
+    <div className="mx-auto max-w-5xl px-4 sm:px-6 py-8 sm:py-10">
+      <nav className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-slate-500">
+        <Link href={localePath(locale, "/linux")} className="hover:text-cyan-300">{c.breadcrumb}</Link>
+        <ChevronRight className="h-4 w-4 rtl:rotate-180" />
+        <span className="text-slate-300">{isAr ? course.title : course.titleEn}</span>
+      </nav>
+      <header className="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex items-start gap-4">
+            <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${course.color} text-ink-950`}><Terminal className="h-7 w-7" /></span>
+            <div className="min-w-0">
+              <h1 className="text-2xl font-black leading-tight text-white sm:text-3xl" dir={isAr ? "rtl" : "ltr"}>
+                {isAr ? course.title : course.titleEn}
+              </h1>
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400" dir="rtl">{course.description}</p>
+            </div>
+          </div>
+          <a href={course.playlistUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-bold text-cyan-300 hover:text-cyan-200">
+            <PlayCircle className="h-4 w-4" />{c.openPlaylist}<ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-white/5 pt-4">
+          <span className="inline-flex items-center gap-1.5 text-sm text-slate-400"><ListChecks className="h-4 w-4 text-cyan-400" />{c.lessonCount(videos.length)}</span>
+          <LinuxContinueButton videoIds={videos.map((v) => v.id)} />
+        </div>
+        <div className="mt-5">
+          <LinuxCourseProgress videoIds={videos.map((v) => v.id)} />
+        </div>
+      </header>
+
+      <section className="mt-8" aria-label={c.lessonsTitle}>
+        <h2 className="mb-4 text-xl font-black text-white">{isAr ? "دروس الدورة" : c.lessonsTitle}</h2>
+        <ol className="grid gap-2 sm:grid-cols-2">
+          {videos.map((v) => (
+            <li key={v.id}>
+              <Link href={localePath(locale, `/linux/${v.id}`)} className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 transition-colors hover:border-cyan-500/30 hover:bg-cyan-500/[0.06]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 font-mono text-xs font-bold text-cyan-300">
+                  {showTimestamps ? formatNumber(v.number) : formatStart(v.start ?? 0)}
+                </span>
+                <span dir="auto" className="flex-1 truncate text-sm font-semibold text-slate-200 group-hover:text-white">{v.title}</span>
+                {v.reviewed === false && <span className="shrink-0 rounded-full border border-amber-500/25 bg-amber-500/10 px-2 py-0.5 text-[9px] font-bold text-amber-200">{isAr ? "لم تُراجع" : "Unreviewed"}</span>}
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <div className="mt-8">
+        <Link href={localePath(locale, "/linux")} className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-bold text-slate-200 hover:bg-white/10">
+          <ChevronRight className="h-4 w-4 rotate-180 rtl:rotate-0" />{c.back}
+        </Link>
+      </div>
+      <p className="mt-6 text-center text-[11px] text-slate-500">{credit}</p>
+      <a href={channel} target="_blank" rel="noreferrer" className="mt-2 block text-center text-xs font-bold text-cyan-300 hover:text-cyan-200">{isAr ? "القناة على YouTube" : "Channel on YouTube"}</a>
+    </div>
+  );
+}
+
 export function generateStaticParams() {
-  return [{ course: "linux-2021" }];
+  return [
+    { course: "linux-2021" },
+    { course: YOCTO_COURSE_ID },
+    { course: SECURITY_COURSE_ID },
+  ];
 }
 
 export async function generateMetadata({
@@ -68,6 +187,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const locale = localeFromParams(params);
   const c = COPY[locale];
+  if (params.course === YOCTO_COURSE_ID || params.course === SECURITY_COURSE_ID) {
+    const added = params.course === YOCTO_COURSE_ID ? YOCTO_COURSE : SECURITY_COURSE;
+    return pageMetadata({
+      locale,
+      path: `/linux/course/${params.course}`,
+      title: locale === "ar" ? added.title : added.titleEn,
+      description: added.description,
+    });
+  }
   const course = findLinuxCourse(params.course);
   if (!course) return { title: params.course };
   return pageMetadata({
@@ -86,6 +214,32 @@ export default function LinuxCoursePage({
   const locale = localeFromParams(params);
   const c = COPY[locale];
   const isAr = locale === "ar";
+  if (params.course === YOCTO_COURSE_ID) {
+    return (
+      <AddedCourseView
+        course={YOCTO_COURSE}
+        videos={yoctoVideos}
+        credit={YOCTO_CREDIT}
+        channel={YOCTO_CHANNEL}
+        c={c}
+        locale={locale}
+        showTimestamps={false}
+      />
+    );
+  }
+  if (params.course === SECURITY_COURSE_ID) {
+    return (
+      <AddedCourseView
+        course={SECURITY_COURSE}
+        videos={securityChapters}
+        credit={SECURITY_CREDIT}
+        channel={SECURITY_CHANNEL}
+        c={c}
+        locale={locale}
+        showTimestamps
+      />
+    );
+  }
   const course = findLinuxCourse(params.course);
   if (!course) notFound();
 
@@ -142,7 +296,12 @@ export default function LinuxCoursePage({
           </a>
         </div>
 
-        <LinuxCourseProgress videoIds={linuxVideos.map((v) => v.id)} />
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <LinuxContinueButton videoIds={linuxVideos.map((v) => v.id)} />
+        </div>
+        <div className="mt-4">
+          <LinuxCourseProgress videoIds={linuxVideos.map((v) => v.id)} />
+        </div>
       </header>
 
       {/* Lessons grouped by section (course order on the channel) */}
