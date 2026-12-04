@@ -3,7 +3,21 @@
 Single source of truth for the multi-phase master plan (`docs/MASTER_PROMPT.md`).
 Update after every task. If a session is interrupted, resume from here.
 
-**Updated**: 2026-11-15 · **Branch**: `feat/rebrand-assets`; real logo, favicons, manifest, OG metadata and hero banner shipped and verified (merge of `feat/new-logo` and `feat/maryam-banner`)
+**Updated**: 2026-12-04 · **Branch**: `feat/linux-advanced-and-security`; Task B (Yocto advanced + Security Jordan beginner Linux courses) pilot complete, gates green, awaiting review.
+
+## Task B — Linux advanced (Yocto) + Security Jordan beginner course (2026-12-04, pilot)
+
+1. Scope: branch `feat/linux-advanced-and-security` cut from `main` @ `262865a` so it is independent of Task A's branch. The existing Linuxtopia course, URLs, stored progress, notes and Terminal Lab challenges are unchanged; the new courses use the same Linux progress track with distinct `topic` course ids.
+2. Metadata: **no `YOUTUBE_API_KEY`**, so the requested Data API verification of `status.embeddable`, public state and duration is **UNVERIFIED**. Metadata came from the Invidious mirror `yt.chocolatemoo53.com` (playlist id, 33 videos, ids, lengths) and `r.jina.ai` (Security Jordan's 27 chapter timestamps/titles and published duration). Snapshot: `out/bigdata-linux/metadata.json`. oEmbed returned an iframe for the sampled videos; no video was downloaded, re-hosted or transcribed.
+3. Course A (advanced): TechLeef playlist `PLb5CM1Zkh7Z0` has the unusually short id but resolves to the real 33-video Yocto course. All 33 lessons have original Arabic summaries, 1–4 terms and 2–3 single-correct MCQs; pilot = first 5. `reviewed:false` throughout. **No Terminal Lab challenges** (Yocto needs a real build environment).
+4. Course B (beginner): Security Jordan video `JBGnzEtimmg` (published 2026-08-17, 10:02:04) split into 27 published chapters (00:00 → 09:28:45) plus a 28th explicit lesson «المحتوى المتبقي» starting at 36124 s because the video runs longer than the last chapter. All chapters have original Arabic summaries, terms and single-correct MCQs; pilot = chapters 1–5. `reviewed:false`.
+5. Terminal Lab attached only to chapters 14 (basic commands), 15 (help/man), 19 (permissions), 21 (search) and 22 (redirection). **Skipped**: Vim #23, compression #24, processes #26, task scheduling #27, users/groups #16–18, special permissions #20 and all non-command chapters — their commands are outside the simulated lab.
+6. Shared features: the Linux hub now shows «مبتدئ» (Linuxtopia + Security Jordan) and «متقدم» (Yocto) tracks plus a Suggested path card; every course page has a progress bar and a Continue button; chapter lessons embed the same official YouTube video with `start`/`end`, save per-chapter resume, and hide the lab tab when no challenge applies.
+7. Credit on every new page: `Content by TechLeef on YouTube. This platform is not affiliated with TechLeef.` and `Content by Security Jordan on YouTube. This platform is not affiliated with Security Jordan.` No license terms were present in the fetched descriptions; no conflict flagged.
+8. Gates: `npm run typecheck`, `npm run lint` (pre-existing warnings only), `npm run test:content` (linux-yocto 33 lessons; linux-security 28 lessons/5 lab), `npm run build` and `tests/e2e/linux-advanced.spec.ts` 6/6 on chromium-desktop all PASS.
+9. Screenshots: `docs/screenshots/linux-hub-two-tracks-{desktop,mobile}.png` (scrolled to the two tracks), `linux-yocto-course-{desktop,mobile}.png`, `linux-security-course-{desktop,mobile}.png`.
+10. Not embeddable: none detected via oEmbed; formal API `status.embeddable` remains UNVERIFIED. All 61 added lessons are `reviewed:false`.
+
 
 ## Rebrand assets — done (2026-11-15, 12-line digest)
 
