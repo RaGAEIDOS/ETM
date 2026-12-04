@@ -22,6 +22,7 @@ export type Track =
   | "linux"
   | "religious"
   | "anahr"
+  | "bigdata"
   | "projects"
   | "playground"
   | "books";
@@ -296,7 +297,9 @@ export interface DerivedProgress {
   doneReligiousLessonIds: string[];
   /** @anaHr lesson ids completed (numbers-01 …). */
   doneAnahrVideoIds: string[];
-  /** cpp + elzero + english + programmingadvices + cs50x + elzero-web + linux + religious + anahr lessons completed. */
+  /** بالعربي Big Data lesson ids completed (bd-01 …). */
+  doneBigdataVideoIds: string[];
+  /** cpp + elzero + english + programmingadvices + cs50x + elzero-web + linux + religious + anahr + bigdata lessons completed. */
   totalCompletions: number;
   minutesByDay: Record<string, number>;
   totalFocusMinutes: number;
@@ -335,6 +338,7 @@ const TRACKS: Track[] = [
   "linux",
   "religious",
   "anahr",
+  "bigdata",
   "projects",
   "playground",
   "books",
@@ -360,6 +364,7 @@ export function deriveProgress(events: ProgressEvent[], opts: DeriveOptions = {}
   const doneLinux = new Set<string>();
   const doneReligious = new Set<string>();
   const doneAnahr = new Set<string>();
+  const doneBigdata = new Set<string>();
   const minutesByDay: Record<string, number> = {};
   const dayHadActivity: Record<string, boolean> = {};
   const perTopic: Record<string, TopicAccuracy> = {};
@@ -402,6 +407,7 @@ export function deriveProgress(events: ProgressEvent[], opts: DeriveOptions = {}
         else if (e.track === "linux") doneLinux.add(e.itemId);
         else if (e.track === "religious") doneReligious.add(e.itemId);
         else if (e.track === "anahr") doneAnahr.add(e.itemId);
+        else if (e.track === "bigdata") doneBigdata.add(e.itemId);
         else doneCpp.add(e.itemId); // cpp + projects-style completions both count as lesson ids
         break;
       }
@@ -415,6 +421,7 @@ export function deriveProgress(events: ProgressEvent[], opts: DeriveOptions = {}
         else if (e.track === "linux") doneLinux.delete(e.itemId);
         else if (e.track === "religious") doneReligious.delete(e.itemId);
         else if (e.track === "anahr") doneAnahr.delete(e.itemId);
+        else if (e.track === "bigdata") doneBigdata.delete(e.itemId);
         else doneCpp.delete(e.itemId);
         break;
       }
@@ -467,6 +474,7 @@ export function deriveProgress(events: ProgressEvent[], opts: DeriveOptions = {}
   for (const id of Array.from(doneLinux)) map[`linux-${id}`] = true;
   for (const id of Array.from(doneReligious)) map[`religious-${id}`] = true;
   for (const id of Array.from(doneAnahr)) map[`anahr-${id}`] = true;
+  for (const id of Array.from(doneBigdata)) map[`bigdata-${id}`] = true;
   for (const id of Array.from(doneProgrammingAdvices)) map[`pa-${id}`] = true;
 
   const weakTopics = Object.entries(perTopic)
@@ -501,6 +509,7 @@ export function deriveProgress(events: ProgressEvent[], opts: DeriveOptions = {}
     doneLinuxVideoIds: Array.from(doneLinux),
     doneReligiousLessonIds: Array.from(doneReligious),
     doneAnahrVideoIds: Array.from(doneAnahr),
+    doneBigdataVideoIds: Array.from(doneBigdata),
     totalCompletions:
       doneCpp.size +
       doneElzero.size +
@@ -510,7 +519,8 @@ export function deriveProgress(events: ProgressEvent[], opts: DeriveOptions = {}
       doneElzeroWeb.size +
       doneLinux.size +
       doneReligious.size +
-      doneAnahr.size,
+      doneAnahr.size +
+      doneBigdata.size,
     minutesByDay,
     totalFocusMinutes,
     minutesThisWeek,

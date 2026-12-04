@@ -856,6 +856,152 @@ function validateLinuxCourseSet(file, label, videos, expectedCount, idPattern, c
   console.log(`linux-security: ${(m.securityChapters ?? []).length} lessons, ${(m.securityChapters ?? []).filter((v) => v.labSection).length} with Terminal Lab`);
 }
 
+// ---------- بالعربي Big Data track ----------
+{
+  const m = await importLib('lib/bigdata.ts');
+  const playlists = m.BIGDATA_PLAYLISTS ?? [];
+  const requiredCredit =
+    'Content by بالعربي Big Data on YouTube. This platform is not affiliated with بالعربي Big Data.';
+  if (m.BIGDATA_CREDIT !== requiredCredit) fail('lib/bigdata.ts', -1, 'BIGDATA_CREDIT differs from the required credit line');
+  if (m.BIGDATA_CHANNEL !== 'https://www.youtube.com/@bigdata4756') fail('lib/bigdata.ts', -1, 'invalid BIGDATA_CHANNEL');
+  if (m.BIGDATA_CHANNEL_ID !== 'UCFEnFy6vRzxYXslnY6mEweQ') fail('lib/bigdata.ts', -1, 'invalid BIGDATA_CHANNEL_ID');
+  if (playlists.length !== 4) fail('lib/bigdata.ts', -1, `expected 4 public playlists, got ${playlists.length}`);
+  if (playlists.filter((p) => p.status === 'ready').length !== 1) fail('lib/bigdata.ts', -1, 'exactly one pilot playlist must be ready');
+  const seenPlaylistIds = new Set();
+  const seenSlugs = new Set();
+  let listed = 0;
+  for (const p of playlists) {
+    const slug = String(p?.id ?? '');
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) fail('lib/bigdata.ts', -1, `invalid playlist slug "${slug}"`);
+    else if (seenSlugs.has(slug)) fail('lib/bigdata.ts', -1, `duplicate playlist slug "${slug}"`);
+    seenSlugs.add(slug);
+    if (!/^PL[A-Za-z0-9_-]{10,}$/.test(String(p.playlistId ?? ''))) fail('lib/bigdata.ts', -1, `playlist "${slug}": invalid playlistId`);
+    else if (seenPlaylistIds.has(p.playlistId)) fail('lib/bigdata.ts', -1, `duplicate playlistId "${p.playlistId}"`);
+    seenPlaylistIds.add(p.playlistId);
+    if (p.playlistUrl !== `https://www.youtube.com/playlist?list=${p.playlistId}`) fail('lib/bigdata.ts', -1, `playlist "${slug}": unexpected playlistUrl`);
+    if (!Number.isInteger(p.videoCount) || p.videoCount < 1) fail('lib/bigdata.ts', -1, `playlist "${slug}": invalid videoCount`);
+    listed += p.videoCount;
+    checkMixed('lib/bigdata.ts', `bigdata playlist "${slug}"`, p.description);
+  }
+  if (listed !== 24) fail('lib/bigdata.ts', -1, `listed videos ${listed} != 24`);
+  if (m.BIGDATA_TOTAL_LISTED_VIDEOS !== listed) fail('lib/bigdata.ts', -1, 'BIGDATA_TOTAL_LISTED_VIDEOS mismatch');
+
+  const videos = m.BIGDATA_VIDEOS ?? [];
+  const seenVideoIds = new Set();
+  const seenYouTube = new Set();
+  for (const v of videos) {
+    const id = String(v?.id ?? '');
+    if (!/^bd-\d{2}$/.test(id)) fail('lib/bigdata.ts', -1, `invalid bigdata video id "${id}"`);
+    else if (seenVideoIds.has(id)) fail('lib/bigdata.ts', -1, `duplicate bigdata video id "${id}"`);
+    seenVideoIds.add(id);
+    if (!seenSlugs.has(String(v.playlistId))) fail('lib/bigdata.ts', -1, `video "${id}": unknown playlistId`);
+    if (!/^[A-Za-z0-9_-]{11}$/.test(String(v.youtubeId ?? ''))) fail('lib/bigdata.ts', -1, `video "${id}": invalid youtubeId`);
+    else if (seenYouTube.has(v.youtubeId)) {
+      // A shared video may appear in two playlists only with different ids.
+      if ((videos.filter((x) => x.youtubeId === v.youtubeId).length) < 2) fail('lib/bigdata.ts', -1, `video "${id}": duplicate youtubeId`);
+    }
+    seenYouTube.add(v.youtubeId);
+    if (v.youtube !== `https://www.youtube.com/watch?v=${v.youtubeId}&list=${v.playlistId}`) fail('lib/bigdata.ts', -1, `video "${id}": unexpected watch URL`);
+    if (!/^PT(?:\d+H)?(?:\d+M)?(?:\d+S)?$/.test(String(v.duration ?? ''))) fail('lib/bigdata.ts', -1, `video "${id}": invalid duration`);
+    const sentences = (String(v.summary ?? '').match(/[.!?؟]/g) ?? []).length;
+    if (sentences < 2 || sentences > 5) fail('lib/bigdata.ts', -1, `video "${id}": summary has ${sentences} sentences`);
+    checkMixed('lib/bigdata.ts', `bigdata video "${id}"`, v.summary);
+    checkMixed('lib/bigdata.ts', `bigdata video "${id}" title`, v.title);
+    if (v.reviewed !== false) fail('lib/bigdata.ts', -1, `video "${id}": must stay reviewed:false`);
+    const terms = v.terms ?? [];
+    if (terms.length < 1 || terms.length > 5) fail('lib/bigdata.ts', -1, `video "${id}": ${terms.length} terms`);
+    for (const t of terms) {
+      if (!String(t?.term ?? '').trim() || !String(t?.ar ?? '').trim() || !String(t?.example?.ar ?? '').trim() || !String(t?.example?.en ?? '').trim()) fail('lib/bigdata.ts', -1, `video "${id}": incomplete term`);
+      checkMixed('lib/bigdata.ts', `bigdata video "${id}" term`, t.ar);
+    }
+    const practice = v.practice ?? [];
+    if (practice.length < 2 || practice.length > 5) fail('lib/bigdata.ts', -1, `video "${id}": ${practice.length} practice items`);
+    for (const [i, item] of practice.entries()) {
+      if (!String(item?.prompt ?? '').trim() || !String(item?.explanation ?? '').trim()) fail('lib/bigdata.ts', -1, `video "${id}" practice ${i}: empty prompt/explanation`);
+      if (item.type === 'mcq') {
+        const opts = item.options ?? [];
+        if (opts.length < 2 || new Set(opts).size !== opts.length) fail('lib/bigdata.ts', -1, `video "${id}" practice ${i}: bad options`);
+        if (!Number.isInteger(item.answer) || item.answer < 0 || item.answer >= opts.length) fail('lib/bigdata.ts', -1, `video "${id}" practice ${i}: invalid answer index`);
+      } else if (item.type === 'cmd') {
+        if (!String(item.answer ?? '').trim() || !Array.isArray(item.accept) || !item.accept.includes(String(item.answer))) fail('lib/bigdata.ts', -1, `video "${id}" practice ${i}: invalid typed answer`);
+      } else fail('lib/bigdata.ts', -1, `video "${id}" practice ${i}: unknown type`);
+    }
+  }
+  if (videos.length !== 9) fail('lib/bigdata.ts', -1, `expected 9 bigdata lessons, got ${videos.length}`);
+
+  const bigDir = path.join(cwd, 'app', '[locale]', 'bigdata');
+  const pages = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir)) {
+      const p = path.join(dir, entry);
+      if (fs.statSync(p).isDirectory()) walk(p);
+      else if (entry === 'page.tsx') pages.push(p);
+    }
+  };
+  walk(bigDir);
+  if (pages.length !== 4) fail('app/[locale]/bigdata', -1, `expected 4 route pages, found ${pages.length}`);
+  for (const file of pages) {
+    const rel = path.relative(cwd, file).replace(/\\\\/g, '/');
+    if (!fs.readFileSync(file, 'utf8').includes('BigdataCredit')) fail(rel, -1, 'page does not render BigdataCredit');
+  }
+  console.log(`bigdata: ${playlists.length} playlists, ${videos.length} lessons`);
+}
+
+// ---------- Ahmed Eid chapter course (Linux) ----------
+{
+  const m = await importLib('lib/linux-chapters.ts');
+  const chapters = m.ahmedEidChapters ?? [];
+  if (m.AHMED_EID_VIDEO_ID !== '8f2Zsb89uoM') fail('lib/linux-chapters.ts', -1, 'wrong Ahmed Eid video id');
+  if (m.AHMED_EID_CHANNEL_ID !== 'UCMhONEmMSM6yiwxDPhfgR4g') fail('lib/linux-chapters.ts', -1, 'wrong Ahmed Eid channel id');
+  if (m.AHMED_EID_CREDIT !== 'Content by Ahmed Eid on YouTube. This platform is not affiliated with Ahmed Eid.') fail('lib/linux-chapters.ts', -1, 'wrong Ahmed Eid credit');
+  if (chapters.length !== 33) fail('lib/linux-chapters.ts', -1, `expected 33 chapters, got ${chapters.length}`);
+  const seen = new Set();
+  let previousEnd = -1;
+  const labSections = new Set(['start', 'filesystem', 'commands', 'permissions', 'packages', 'users', 'bash', 'servers']);
+  for (const [i, ch] of chapters.entries()) {
+    const id = String(ch?.id ?? '');
+    if (id !== `aed-${String(i + 1).padStart(2, '0')}`) fail('lib/linux-chapters.ts', -1, `chapter ${i + 1}: unexpected id "${id}"`);
+    if (seen.has(id)) fail('lib/linux-chapters.ts', -1, `duplicate chapter id "${id}"`);
+    seen.add(id);
+    if (ch.number !== i + 1 || ch.chapter !== i + 1) fail('lib/linux-chapters.ts', -1, `chapter ${id}: number mismatch`);
+    if (ch.youtubeId !== m.AHMED_EID_VIDEO_ID) fail('lib/linux-chapters.ts', -1, `chapter ${id}: wrong youtubeId`);
+    if (!Number.isInteger(ch.start) || ch.start < previousEnd) fail('lib/linux-chapters.ts', -1, `chapter ${id}: timestamps overlap (start ${ch.start}, previous end ${previousEnd})`);
+    if (!labSections.has(ch.section)) fail('lib/linux-chapters.ts', -1, `chapter ${id}: unknown section "${ch.section}"`);
+    if (i < chapters.length - 1 && ch.end !== chapters[i + 1].start) fail('lib/linux-chapters.ts', -1, `chapter ${id}: end does not match next start`);
+    if (i === chapters.length - 1 && ch.end !== undefined) fail('lib/linux-chapters.ts', -1, 'last chapter must have no end');
+    if (ch.labSection !== undefined && !labSections.has(ch.labSection)) fail('lib/linux-chapters.ts', -1, `chapter ${id}: invalid labSection`);
+    if ((String(ch.summary ?? '').match(/[.!?؟]/g) ?? []).length < 2) fail('lib/linux-chapters.ts', -1, `chapter ${id}: summary too short`);
+    checkMixed('lib/linux-chapters.ts', `chapter ${id} summary`, ch.summary);
+    if (ch.reviewed !== false) fail('lib/linux-chapters.ts', -1, `chapter ${id}: must stay reviewed:false`);
+    const terms = ch.terms ?? [];
+    if (terms.length < 1 || terms.length > 5) fail('lib/linux-chapters.ts', -1, `chapter ${id}: ${terms.length} terms`);
+    for (const t of terms) {
+      if (!String(t?.en ?? '').trim() || !String(t?.ar ?? '').trim()) fail('lib/linux-chapters.ts', -1, `chapter ${id}: incomplete term`);
+      checkMixed('lib/linux-chapters.ts', `chapter ${id} term`, t.ar);
+    }
+    const practice = ch.practice ?? [];
+    if (practice.length < 2 || practice.length > 5) fail('lib/linux-chapters.ts', -1, `chapter ${id}: ${practice.length} practice items`);
+    for (const [pi, item] of practice.entries()) {
+      if (!String(item?.prompt ?? '').trim() || !String(item?.explanation ?? '').trim()) fail('lib/linux-chapters.ts', -1, `chapter ${id} practice ${pi}: empty prompt/explanation`);
+      if (item.type === 'mcq') {
+        const opts = item.options ?? [];
+        if (opts.length < 2 || new Set(opts).size !== opts.length) fail('lib/linux-chapters.ts', -1, `chapter ${id} practice ${pi}: bad options`);
+        if (!Number.isInteger(item.answer) || item.answer < 0 || item.answer >= opts.length) fail('lib/linux-chapters.ts', -1, `chapter ${id} practice ${pi}: invalid answer index`);
+      } else if (item.type === 'cmd' || item.type === 'chmod') {
+        if (!String(item.answer ?? '').trim() || !Array.isArray(item.accept)) fail('lib/linux-chapters.ts', -1, `chapter ${id} practice ${pi}: invalid typed answer`);
+      } else if (item.type === 'order') {
+        if (!Array.isArray(item.steps) || item.steps.length < 2) fail('lib/linux-chapters.ts', -1, `chapter ${id} practice ${pi}: bad order steps`);
+      } else if (item.type === 'match') {
+        if (!Array.isArray(item.pairs) || item.pairs.length < 2) fail('lib/linux-chapters.ts', -1, `chapter ${id} practice ${pi}: bad match pairs`);
+      } else fail('lib/linux-chapters.ts', -1, `chapter ${id} practice ${pi}: unknown type`);
+    }
+    if (ch.end !== undefined) previousEnd = ch.end;
+  }
+  if (chapters[0]?.start !== 0) fail('lib/linux-chapters.ts', -1, 'first chapter must start at 0');
+  if (chapters[chapters.length - 1]?.start !== 23280) fail('lib/linux-chapters.ts', -1, 'last chapter must start at 23280');
+  console.log(`linux-chapters: ${chapters.length} chapters, ${chapters.filter((c) => c.labSection).length} with Terminal Lab`);
+}
+
 // ---------- glossary: schema + curated-coverage advisory ----------
 {
   const m = await importLib('lib/glossary.ts');
@@ -982,14 +1128,18 @@ function validateLinuxCourseSet(file, label, videos, expectedCount, idPattern, c
   });
   const videoIds = new Set(elzeroVideos.map((v) => String(v.id)));
   const { linuxVideos: linuxVideosRaw, linuxCourses: linuxCoursesRaw } = await importLib('lib/linux-videos.ts');
+  const { ahmedEidChapters: ahmedEidChaptersRaw, AHMED_EID_COURSE_ID: ahmedEidCourseId } = await importLib('lib/linux-chapters.ts');
   const { yoctoVideos: yoctoVideosRaw, YOCTO_COURSE_ID: yoctoCourseId } = await importLib('lib/linux-yocto.ts');
   const { securityChapters: securityChaptersRaw, SECURITY_COURSE_ID: securityCourseId } = await importLib('lib/linux-security.ts');
-  const linuxVideoIds = new Set([...(linuxVideosRaw ?? []), ...(yoctoVideosRaw ?? []), ...(securityChaptersRaw ?? [])].map((v) => String(v.id)));
-  const linuxCourseIds = new Set([...(linuxCoursesRaw ?? []).map((c) => String(c.id)), String(yoctoCourseId), String(securityCourseId)]);
+  const linuxVideoIds = new Set([...(linuxVideosRaw ?? []), ...(ahmedEidChaptersRaw ?? []), ...(yoctoVideosRaw ?? []), ...(securityChaptersRaw ?? [])].map((v) => String(v.id)));
+  const linuxCourseIds = new Set([...(linuxCoursesRaw ?? []).map((c) => String(c.id)), String(ahmedEidCourseId), String(yoctoCourseId), String(securityCourseId)]);
   const { paVideos: paVideosRaw, paCourses: paCoursesRaw } = await importLib('lib/programmingadvices-videos.ts');
   const paVideoIds = new Set((paVideosRaw ?? []).map((v) => String(v.id)));
   const paCourseIds = new Set((paCoursesRaw ?? []).map((c) => String(c.id)));
   const { ANAHR_PLAYLISTS: anahrPlaylistsRaw, ANAHR_VIDEOS: anahrVideosRaw } = await importLib('lib/anahr.ts');
+  const { BIGDATA_PLAYLISTS: bigdataPlaylistsRaw, BIGDATA_VIDEOS: bigdataVideosRaw } = await importLib('lib/bigdata.ts');
+  const bigdataPlaylistIds = new Set((bigdataPlaylistsRaw ?? []).map((p) => String(p.id)));
+  const bigdataVideoIds = new Set((bigdataVideosRaw ?? []).map((v) => String(v.id)));
   const anahrPlaylistIds = new Set((anahrPlaylistsRaw ?? []).map((p) => String(p.id)));
   const anahrVideoPlaylist = new Map(
     (anahrVideosRaw ?? []).map((v) => [String(v.id), String(v.playlistId)]),
@@ -999,7 +1149,9 @@ function validateLinuxCourseSet(file, label, videos, expectedCount, idPattern, c
     course: (v, segs) =>
       segs[0] === 'anahr'
         ? anahrPlaylistIds.has(segs[1])
-        : segs[0] === 'linux'
+        : segs[0] === 'bigdata'
+          ? bigdataPlaylistIds.has(segs[2])
+          : segs[0] === 'linux'
           ? linuxCourseIds.has(segs[2])
           : segs[0] === 'programmingadvices'
             ? paCourseIds.has(segs[2])
@@ -1013,9 +1165,11 @@ function validateLinuxCourseSet(file, label, videos, expectedCount, idPattern, c
           courseStage.get(segs[2]) === segs[1] &&
           Boolean(lessonsByCourse.get(segs[2])?.has(segs[3])),
     video: (v, segs) =>
-      segs[0] === 'cs50x'
-        ? cs50xLectureIds.has(segs[1])
-        : segs[0] === 'linux'
+      segs[0] === 'bigdata'
+        ? bigdataVideoIds.has(segs[1])
+        : segs[0] === 'cs50x'
+          ? cs50xLectureIds.has(segs[1])
+          : segs[0] === 'linux'
           ? linuxVideoIds.has(segs[1])
           : segs[0] === 'programmingadvices'
             ? paVideoIds.has(segs[1])

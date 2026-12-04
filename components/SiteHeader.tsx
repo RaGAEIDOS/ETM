@@ -30,6 +30,7 @@ const COURSE_LINKS = [
   { href: "/english", key: "english" },
   { href: "/linux", key: "linux" },
   { href: "/anahr", key: "anahr" },
+  { href: "/bigdata", key: "bigdata" },
   { href: "/programmingadvices", key: "programmingadvices" },
   { href: "/islamic-studies", key: "religious" },
 ] as const;
@@ -45,6 +46,7 @@ const COPY = {
     cs50x: "CS50x من Harvard",
     linux: "لينكس",
     anahr: "أنا حر",
+    bigdata: "بيج داتا بالعربي",
     programmingadvices: "Programming Advices",
     religious: "الدورات الدينية",
     playground: "المحرر",
@@ -69,6 +71,7 @@ const COPY = {
     cs50x: "CS50x — Harvard",
     linux: "Linux",
     anahr: "I'm Free",
+    bigdata: "Big Data in Arabic",
     programmingadvices: "Programming Advices",
     religious: "Islamic Studies",
     playground: "Playground",

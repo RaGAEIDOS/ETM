@@ -5,12 +5,14 @@ import { ELZERO_WEB_COURSES, elzeroWebVideos } from "@/lib/elzero-web-videos";
 import { englishCourses, englishVideos } from "@/lib/english-videos";
 import { CS50X_LECTURES } from "@/lib/cs50x";
 import { linuxVideos } from "@/lib/linux-videos";
+import { AHMED_EID_COURSE_ID, ahmedEidChapters } from "@/lib/linux-chapters";
 import { YOCTO_COURSE_ID, yoctoVideos } from "@/lib/linux-yocto";
 import { SECURITY_COURSE_ID, securityChapters } from "@/lib/linux-security";
 import { paCourses, paVideos } from "@/lib/programmingadvices-videos";
 import { allReligiousLessons, religiousCourses } from "@/lib/religious";
 import { SELF_DEVELOPMENT_BOOKS } from "@/lib/self-development";
 import { ANAHR_PLAYLISTS, orderedAnahrVideos } from "@/lib/anahr";
+import { BIGDATA_PLAYLISTS, BIGDATA_VIDEOS } from "@/lib/bigdata";
 
 const BASE_URL = "https://etm-learning.vercel.app";
 
@@ -77,13 +79,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   entries.push(entry("/linux", "weekly", 0.9));
   entries.push(entry("/linux/course/linux-2021", "monthly", 0.6));
+  entries.push(entry(`/linux/course/${AHMED_EID_COURSE_ID}`, "monthly", 0.6));
   entries.push(entry(`/linux/course/${YOCTO_COURSE_ID}`, "monthly", 0.6));
   entries.push(entry(`/linux/course/${SECURITY_COURSE_ID}`, "monthly", 0.6));
   entries.push(entry("/linux/review", "monthly", 0.4));
   linuxVideos.forEach((video) => {
     entries.push(entry(`/linux/${video.id}`, "monthly", 0.5));
   });
-  [...yoctoVideos, ...securityChapters].forEach((video) => {
+  [...ahmedEidChapters, ...yoctoVideos, ...securityChapters].forEach((video) => {
     entries.push(entry(`/linux/${video.id}`, "monthly", 0.5));
   });
   entries.push(entry("/programmingadvices", "weekly", 0.8));
@@ -103,6 +106,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   orderedAnahrVideos.forEach((video) => {
     entries.push(entry(`/anahr/${video.playlistId}/${video.id}`, "monthly", 0.5));
     entries.push(entry(`/anahr/${video.playlistId}/${video.id}/battle`, "monthly", 0.4));
+  });
+  entries.push(entry("/bigdata", "weekly", 0.8));
+  entries.push(entry("/bigdata/review", "monthly", 0.4));
+  BIGDATA_PLAYLISTS.forEach((playlist) => {
+    entries.push(entry(`/bigdata/course/${playlist.id}`, "monthly", 0.6));
+  });
+  BIGDATA_VIDEOS.forEach((video) => {
+    entries.push(entry(`/bigdata/${video.id}`, "monthly", 0.5));
   });
   entries.push(entry("/islamic-studies", "weekly", 0.8));
   religiousCourses.forEach((course) => {

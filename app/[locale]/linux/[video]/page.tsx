@@ -19,6 +19,14 @@ import LinuxLessonPanel from "@/components/linux/LinuxLessonPanel";
 import LinuxCredit from "@/components/linux/LinuxCredit";
 import { formatNumber, localePath } from "@/lib/i18n/config";
 import {
+  AHMED_EID_CHANNEL,
+  AHMED_EID_COURSE,
+  AHMED_EID_COURSE_ID,
+  AHMED_EID_CREDIT,
+  ahmedEidChapters,
+  findAhmedEidChapter,
+} from "@/lib/linux-chapters";
+import {
   SECURITY_CHANNEL,
   SECURITY_COURSE,
   SECURITY_COURSE_ID,
@@ -71,7 +79,7 @@ const COPY = {
 const orderedVideos = [...linuxVideos].sort((a, b) => a.number - b.number);
 
 export function generateStaticParams() {
-  return [...linuxVideos, ...yoctoVideos, ...securityChapters].map((v) => ({ video: v.id }));
+  return [...linuxVideos, ...ahmedEidChapters, ...yoctoVideos, ...securityChapters].map((v) => ({ video: v.id }));
 }
 
 export async function generateMetadata({
@@ -80,7 +88,11 @@ export async function generateMetadata({
   params: { video: string; locale: string };
 }): Promise<Metadata> {
   const locale = localeFromParams(params);
-  const v = findLinuxVideo(params.video) ?? findYoctoVideo(params.video) ?? findSecurityChapter(params.video);
+  const v =
+    findLinuxVideo(params.video) ??
+    findAhmedEidChapter(params.video) ??
+    findYoctoVideo(params.video) ??
+    findSecurityChapter(params.video);
   if (!v) return { title: COPY[locale].metaNotFound };
   return pageMetadata({
     locale,
@@ -97,26 +109,61 @@ export default function LinuxVideoPage({
 }) {
   const locale = localeFromParams(params);
   const c = COPY[locale];
+  const ahmed = findAhmedEidChapter(params.video);
   const yocto = findYoctoVideo(params.video);
   const security = findSecurityChapter(params.video);
-  const v = findLinuxVideo(params.video) ?? yocto ?? security;
+  const v = findLinuxVideo(params.video) ?? ahmed ?? yocto ?? security;
   if (!v) notFound();
-  const courseId = yocto ? YOCTO_COURSE_ID : security ? SECURITY_COURSE_ID : "linux-2021";
-  const course = yocto ? YOCTO_COURSE : security ? SECURITY_COURSE : findLinuxCourse("linux-2021");
+  const courseId = ahmed
+    ? AHMED_EID_COURSE_ID
+    : yocto
+      ? YOCTO_COURSE_ID
+      : security
+        ? SECURITY_COURSE_ID
+        : "linux-2021";
+  const course = ahmed
+    ? AHMED_EID_COURSE
+    : yocto
+      ? YOCTO_COURSE
+      : security
+        ? SECURITY_COURSE
+        : findLinuxCourse("linux-2021");
   const section = LINUX_SECTIONS.find((s) => s.id === v.section);
-  const navigation = yocto
-    ? [...yoctoVideos].sort((a, b) => a.number - b.number)
-    : security
-      ? [...securityChapters].sort((a, b) => (a.start ?? 0) - (b.start ?? 0))
-      : orderedVideos;
-  const badge = yocto
-    ? c.videoBadge(`${formatNumber(v.number)} / ${formatNumber(yoctoVideos.length)}`)
-    : security
-      ? `${formatNumber(v.number)} / ${formatNumber(securityChapters.length)}`
-      : c.videoBadge(formatNumber(v.number));
-  const showLab = yocto ? false : security ? Boolean(v.labSection) : true;
-  const credit = yocto ? YOCTO_CREDIT : security ? SECURITY_CREDIT : null;
-  const channel = yocto ? YOCTO_CHANNEL : security ? SECURITY_CHANNEL : null;
+  const navigation = ahmed
+    ? ahmedEidChapters
+    : yocto
+      ? [...yoctoVideos].sort((a, b) => a.number - b.number)
+      : security
+        ? [...securityChapters].sort((a, b) => (a.start ?? 0) - (b.start ?? 0))
+        : orderedVideos;
+  const badge = ahmed
+    ? `${formatNumber(v.number)} / ${formatNumber(ahmedEidChapters.length)}`
+    : yocto
+      ? c.videoBadge(`${formatNumber(v.number)} / ${formatNumber(yoctoVideos.length)}`)
+      : security
+        ? `${formatNumber(v.number)} / ${formatNumber(securityChapters.length)}`
+        : c.videoBadge(formatNumber(v.number));
+  const showLab = ahmed
+    ? Boolean(v.labSection)
+    : yocto
+      ? false
+      : security
+        ? Boolean(v.labSection)
+        : true;
+  const credit = ahmed
+    ? AHMED_EID_CREDIT
+    : yocto
+      ? YOCTO_CREDIT
+      : security
+        ? SECURITY_CREDIT
+        : null;
+  const channel = ahmed
+    ? AHMED_EID_CHANNEL
+    : yocto
+      ? YOCTO_CHANNEL
+      : security
+        ? SECURITY_CHANNEL
+        : null;
 
   const idx = navigation.findIndex((item) => item.id === v.id);
   const prev = idx > 0 ? navigation[idx - 1] : null;

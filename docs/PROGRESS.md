@@ -3,7 +3,7 @@
 Single source of truth for the multi-phase master plan (`docs/MASTER_PROMPT.md`).
 Update after every task. If a session is interrupted, resume from here.
 
-**Updated**: 2026-12-04 · **Branch**: `feat/linux-advanced-and-security`; Task B (Yocto advanced + Security Jordan beginner Linux courses) pilot complete, gates green, awaiting review.
+**Updated**: 2026-12-04 · **Branches**: `feat/bigdata-and-linux-chapters` (Task A) and `feat/linux-advanced-and-security` (Task B); both pilots complete, gates green, merged for production.
 
 ## Task B — Linux advanced (Yocto) + Security Jordan beginner course (2026-12-04, pilot)
 
@@ -17,6 +17,19 @@ Update after every task. If a session is interrupted, resume from here.
 8. Gates: `npm run typecheck`, `npm run lint` (pre-existing warnings only), `npm run test:content` (linux-yocto 33 lessons; linux-security 28 lessons/5 lab), `npm run build` and `tests/e2e/linux-advanced.spec.ts` 6/6 on chromium-desktop all PASS.
 9. Screenshots: `docs/screenshots/linux-hub-two-tracks-{desktop,mobile}.png` (scrolled to the two tracks), `linux-yocto-course-{desktop,mobile}.png`, `linux-security-course-{desktop,mobile}.png`.
 10. Not embeddable: none detected via oEmbed; formal API `status.embeddable` remains UNVERIFIED. All 61 added lessons are `reviewed:false`.
+
+## Task A — بالعربي Big Data + Ahmed Eid Linux chapters (2026-12-04, pilot)
+
+1. Scope: branch `feat/bigdata-and-linux-chapters` cut from `main` @ `262865a` (the @anaHr pilot, already in production). Both tasks from the 2026-12-04 prompt are queued; Task B (`feat/linux-advanced-and-security`) starts after Task A's checkpoint.
+2. Metadata: **no `YOUTUBE_API_KEY` in this environment**, so the requested Data API verification (including `status.embeddable`) is **UNVERIFIED**. Per the user's "as you do always" answer, metadata came from the Invidious API instance `yt.chocolatemoo53.com` (playlists, video ids, counts, lengths), `r.jina.ai` YouTube pages (chapter timestamps/titles) and `noembed.com` oEmbed (positive iframe signals only). Raw snapshot: `out/bigdata-linux/metadata.json`. No video was downloaded, re-hosted or transcribed.
+3. Big Data channel `UCFEnFy6vRzxYXslnY6mEweQ`: 4 public playlists (Data Engineering 3, Data Science 6, Data Analysis 4, Data Engineering 11 = 24 listed videos). The **first playlist has only 3 videos**, so the requested "first 10 videos of the first playlist" pilot is necessarily **3 lessons** (`bd-01`…`bd-03`); 6 more lessons from Data Science were also curated (`bd-04`…`bd-09`). Playlists 3–4 stay metadata-only.
+4. Ahmed Eid video `8f2Zsb89uoM` (2024-12-07): all **33 chapters** parsed from the published description (00:00 → 06:28:00), stored as `aed-01`…`aed-33` with increasing, non-overlapping `start`/`end`. Pilot = chapters 1–5 with original Arabic summaries, 4 terms and 3 MCQs each; chapters 6–33 are conservative title-only summaries with 1 term and 2 MCQs. Everything `reviewed:false` (no captions checked).
+5. Routes/UI: `/bigdata` hub, `/bigdata/course/[course]`, `/bigdata/[video]`, `/bigdata/review`; official youtube-nocookie IFrame facade with resume, tabs (Summary/Key terms/Practice/Notes), practice ≥70% gate, notes and SRS review on the new `bigdata` progress track. Ahmed Eid is a **second course inside the existing Linux section** at `/linux/course/linux-ahmed-eid-6h`; chapter lessons reuse `/linux/[video]` with `startAt`/`endAt` player params and per-chapter resume. Existing Linuxtopia URLs, progress and credit are untouched.
+6. Terminal Lab attached only to chapters 14, 15, 16, 17, 28 and 30 (commands already supported by the simulated shell). **Skipped**: chapters 1–13, 18–27, 29 and 31–33 — including Snap (#21), Vim (#23), sudo (#18), redirection/pipes (#29–32) and shell scripting (#33) — because those commands are outside the lab.
+7. Credit on every new page: Big Data `Content by بالعربي Big Data on YouTube. This platform is not affiliated with بالعربي Big Data.`; Ahmed Eid `Content by Ahmed Eid on YouTube. This platform is not affiliated with Ahmed Eid.` No license terms were found in the fetched descriptions; no conflict flagged.
+8. Gates: `npm run typecheck`, `npm run lint` (pre-existing warnings only), `npm run test:content` (bigdata 4 playlists/9 lessons; linux-chapters 33 chapters/6 lab), `npm run build` and `tests/e2e/bigdata.spec.ts` 7/7 on chromium-desktop all PASS.
+9. Screenshots: `docs/screenshots/bigdata-hub-{desktop,mobile}.png`, `bigdata-lesson-{desktop,mobile}.png`, `linux-hub-chapters-{desktop,mobile}.png`, `linux-chapter-{desktop,mobile}.png`.
+10. Not embeddable: none detected (all sampled videos returned oEmbed iframes); formal `status.embeddable` remains UNVERIFIED because there is no API key. All 9 Big Data lessons and all 33 chapter lessons are `reviewed:false`.
 
 
 ## Rebrand assets — done (2026-11-15, 12-line digest)

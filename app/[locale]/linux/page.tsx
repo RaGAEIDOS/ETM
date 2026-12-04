@@ -19,6 +19,13 @@ import {
   linuxVideosBySection,
 } from "@/lib/linux-videos";
 import {
+  AHMED_EID_CHANNEL,
+  AHMED_EID_COURSE,
+  AHMED_EID_CREDIT,
+  AHMED_EID_VIDEO_ID,
+  ahmedEidChapters,
+} from "@/lib/linux-chapters";
+import {
   SECURITY_CHANNEL,
   SECURITY_COURSE,
   SECURITY_COURSE_ID,
@@ -137,7 +144,10 @@ export default function LinuxHubPage({ params }: { params: { locale: string } })
           {c.intro}
         </p>
         <p className="mt-3 font-mono text-sm font-bold text-amber-300" dir="ltr">
-          {c.catalogue(linuxCourses.length, linuxVideos.length)}
+          {c.catalogue(
+            linuxCourses.length + 3,
+            linuxVideos.length + ahmedEidChapters.length + yoctoVideos.length + securityChapters.length,
+          )}
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-400">
           {c.whatToDo.map((item) => (
@@ -274,6 +284,53 @@ export default function LinuxHubPage({ params }: { params: { locale: string } })
         </div>
       </div>
 
+      {/* Second course — Ahmed Eid, one video split into 33 chapters */}
+      <div className="mt-4 rounded-2xl border border-white/10 bg-ink-900/60 p-6 transition-all hover:border-emerald-500/25">
+        <div className="-mx-6 -mt-6 mb-4 overflow-hidden rounded-t-2xl border-b border-white/5 bg-black">
+          <YouTubeThumbnail
+            youtubeId={AHMED_EID_VIDEO_ID}
+            alt={AHMED_EID_COURSE.title}
+            className="aspect-video w-full object-cover opacity-90"
+          />
+        </div>
+        <div className="flex flex-wrap items-start gap-4">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-600 text-ink-950">
+            <Terminal className="h-7 w-7" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h3 className="text-xl font-black leading-snug text-white" dir="rtl">{AHMED_EID_COURSE.title}</h3>
+            <p className="mt-1 text-xs font-bold uppercase tracking-wide text-emerald-400" dir="ltr">{AHMED_EID_COURSE.titleEn}</p>
+            <p dir="rtl" className="mt-2 max-w-3xl text-sm leading-7 text-slate-400">{AHMED_EID_COURSE.description}</p>
+          </div>
+        </div>
+        <LinuxCourseProgress videoIds={ahmedEidChapters.map((v) => v.id)} />
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/5 pt-4 text-xs">
+          <span className="inline-flex items-center gap-1.5 text-slate-400">
+            <ListChecks className="h-4 w-4 text-emerald-400" />
+            {c.videoCount(ahmedEidChapters.length)}
+          </span>
+          <div className="flex items-center gap-3">
+            <Link
+              href={localePath(locale, `/linux/course/${AHMED_EID_COURSE.id}`)}
+              className="inline-flex items-center gap-1 font-bold text-emerald-300 hover:text-emerald-200"
+            >
+              {c.openCourse}
+              <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
+            </Link>
+            <a
+              href={AHMED_EID_CHANNEL}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={c.openPlaylist}
+              title={c.openPlaylist}
+              className="text-slate-500 transition-colors hover:text-emerald-300"
+            >
+              <ExternalLink className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      </div>
+
       {/* Course sections teaser */}
       <section className="mt-10" aria-label={c.sectionsTitle}>
         <h2 className="mb-4 flex items-center gap-2 text-2xl font-black text-white">
@@ -324,12 +381,15 @@ export default function LinuxHubPage({ params }: { params: { locale: string } })
         </ol>
       </section>
 
-      <p className="mt-4 text-center text-[11px] text-slate-500">{SECURITY_CREDIT}</p>
+      <p className="mt-4 text-center text-[11px] text-slate-500">{AHMED_EID_CREDIT}</p>
+      <p className="mt-1 text-center text-[11px] text-slate-500">{SECURITY_CREDIT}</p>
       <p className="mt-1 text-center text-[11px] text-slate-500">{YOCTO_CREDIT}</p>
       <p className="mt-1 text-center text-[11px] text-slate-500">
         <a href={SECURITY_CHANNEL} target="_blank" rel="noreferrer" className="hover:text-sky-300">Security Jordan</a>
         {" · "}
         <a href={YOCTO_CHANNEL} target="_blank" rel="noreferrer" className="hover:text-violet-300">TechLeef</a>
+        {" · "}
+        <a href={AHMED_EID_CHANNEL} target="_blank" rel="noreferrer" className="hover:text-emerald-300">Ahmed Eid</a>
       </p>
       <LinuxCredit />
     </div>
