@@ -10,8 +10,11 @@ import {
   Search,
   Play,
   GraduationCap,
+  Heart,
+  ExternalLink,
 } from "lucide-react";
 import { totalLessons, totalCourses } from "@/lib/data";
+import { FREECODECAMP_CREDIT } from "@/lib/freecodecamp";
 import { projects } from "@/lib/projects";
 import HeroBanner from "@/components/HeroBanner";
 import Stat from "@/components/Stat";
@@ -85,6 +88,75 @@ const HOW_IT_WORKS_COPY: Record<Locale, Record<string, { title: string; desc: st
     "3": { title: "Build a project", desc: "Every course ends with a real project that brings everything together — the best way to make it stick." },
   },
 };
+
+const CREDITS = [
+  {
+    name: "Elzero Web School",
+    url: "https://www.youtube.com/@ElzeroWebSchool",
+    ar: "فيديوهات ElZero ومسار الويب",
+    en: "ElZero videos and the web track",
+  },
+  {
+    name: "zAmericanEnglish",
+    url: "https://www.youtube.com/@ZAmericanEnglish",
+    ar: "قسم اللغة الإنجليزية",
+    en: "The English section",
+  },
+  {
+    name: "freeCodeCamp.org",
+    url: "https://www.youtube.com/@freecodecamp",
+    ar: "مسار الهندسة: الإلكترونيات، C، C++، لينكس، Arduino وتعريفات الأجهزة",
+    en: "The engineering track: electronics, C, C++, Linux, Arduino and device drivers",
+  },
+  {
+    name: "بالعربي Big Data",
+    url: "https://www.youtube.com/@bigdata4756",
+    ar: "مسار البيج داتا",
+    en: "The Big Data track",
+  },
+  {
+    name: "@anaHr",
+    url: "https://www.youtube.com/@anaHr",
+    ar: "مسار أنا حر",
+    en: "The anaHr track",
+  },
+  {
+    name: "CS50",
+    url: "https://www.youtube.com/@cs50",
+    ar: "مسار CS50x",
+    en: "The CS50x track",
+  },
+  {
+    name: "Linuxtopia",
+    url: "https://www.youtube.com/@Linuxtopia",
+    ar: "أساسيات لينكس",
+    en: "Linux fundamentals",
+  },
+  {
+    name: "Ahmed Eid",
+    url: "https://www.youtube.com/@ahmedeidsec",
+    ar: "فصول لينكس المتقدمة",
+    en: "Advanced Linux chapters",
+  },
+  {
+    name: "TechLeef",
+    url: "https://www.youtube.com/@techleef-tn",
+    ar: "مسار Yocto",
+    en: "The Yocto track",
+  },
+  {
+    name: "Security Jordan",
+    url: "https://www.youtube.com/@securityjordan6081",
+    ar: "أمن لينكس",
+    en: "Linux security",
+  },
+  {
+    name: "Sameh Elgendawey",
+    url: "https://www.youtube.com/c/SamehElgendawey",
+    ar: "الدراسات الإسلامية",
+    en: "Islamic studies",
+  },
+] as const;
 
 const FAQS: Record<Locale, { q: string; a: string }[]> = {
   ar: [
@@ -201,6 +273,60 @@ export default function LandingPage({ params }: Props) {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* ============ THANKS & CREDITS ============ */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-20">
+        <Reveal>
+          <div className="text-center max-w-2xl mx-auto">
+            <span className="inline-flex items-center gap-2 text-sm font-bold text-emerald-400">
+              <Heart className="h-4 w-4" />
+              {isAr ? "شكر وتقدير" : "Thanks & credits"}
+            </span>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-black text-white">
+              {isAr ? "الفضل لأصحاب المحتوى الأصلي" : "Credit to the original creators"}
+            </h2>
+            <p className="mt-4 text-lg text-slate-400 leading-8">
+              {isAr
+                ? "ETM يعيد كتابة الملخصات والتمارين بالعربية، ويعرض الفيديوهات من قنواتها الرسمية على YouTube فقط. كل الشكر لهؤلاء المعلمين."
+                : "ETM rewrites the summaries and practice in Arabic, and embeds videos only from their official YouTube channels. All thanks to these teachers."}
+            </p>
+          </div>
+        </Reveal>
+        <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {CREDITS.map((credit, i) => (
+            <Reveal key={credit.name} delay={i * 40}>
+              <a
+                href={credit.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex h-full items-start justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-emerald-400/40 hover:bg-white/[0.05]"
+              >
+                <span className="min-w-0">
+                  <span className="block font-black text-white group-hover:text-emerald-200" dir="auto">
+                    {credit.name}
+                  </span>
+                  <span className="mt-1 block text-xs leading-6 text-slate-400">
+                    {isAr ? credit.ar : credit.en}
+                  </span>
+                </span>
+                <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-slate-500 group-hover:text-emerald-300" />
+              </a>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mx-auto mt-6 max-w-3xl rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.06] px-5 py-4 text-center text-xs leading-7 text-emerald-100">
+          {FREECODECAMP_CREDIT}
+        </p>
+        <p className="mt-4 text-center text-xs leading-6 text-slate-500">
+          {isAr
+            ? "نعرض الفيديوهات من القنوات الرسمية فقط. إذا كنت صاحب محتوى وتريد تعديل الإسناد، "
+            : "We only embed videos from official channels. If you own content and want the attribution changed, "}
+          <Link href={localePath(locale, "/sources")} className="font-bold text-emerald-300 hover:text-emerald-200">
+            {isAr ? "تواصل معنا" : "contact us"}
+          </Link>
+          .
+        </p>
       </section>
 
       {/* ============ CTA ============ */}

@@ -7,13 +7,6 @@ export function seedMaryamDone(page: Page): void {
   });
 }
 
-/**
- * @deprecated Compatibility alias for the protected `programmingadvices.spec.ts`
- * fixture, which still imports the pre-rename name. New tests must use
- * `seedMaryamDone`.
- */
-export const seedMikuDone = seedMaryamDone;
-
 // Instrument a page BEFORE navigating: collect console errors and failed/4xx/5xx requests,
 // and seed localStorage so the Maryam onboarding tour does not open (it is a full-screen
 // modal and intercepts pointer events).

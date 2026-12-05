@@ -386,161 +386,302 @@ await importEachLesson(async (m, f) => {
   console.log(`english: ${courses.length} courses, ${videos.length} videos`);
 }
 
-// ---------- Programming Advices: integrity + legal boundaries ----------
+// ---------- freeCodeCamp engineering track: integrity + legal boundaries ----------
 {
-  const m = await importLib('lib/programmingadvices-videos.ts');
-  const videos = m.paVideos ?? [];
-  const courses = m.paCourses ?? [];
-  const courseIds = new Set(courses.map((c) => c.id));
+  const m = await importLib('lib/freecodecamp.ts');
+  const courses = m.FREECODECAMP_COURSES ?? [];
+  const lessons = m.FREECODECAMP_LESSONS ?? [];
+  const courseExams = m.FREECODECAMP_COURSE_EXAMS ?? [];
+  const finalExam = m.FREECODECAMP_FINAL_EXAM;
+  const requiredCredit =
+    'Content by freeCodeCamp.org on YouTube. This platform is not affiliated with freeCodeCamp.org.';
+  if (m.FREECODECAMP_CREDIT !== requiredCredit) {
+    fail('lib/freecodecamp/types.ts', -1, 'FREECODECAMP_CREDIT differs from the required credit line');
+  }
+  if (!/^https:\/\/www\.youtube\.com\/@freecodecamp$/.test(String(m.FREECODECAMP_CHANNEL ?? ''))) {
+    fail('lib/freecodecamp/types.ts', -1, 'invalid FREECODECAMP_CHANNEL');
+  }
+
   const expectedCourses = new Map([
-    ['pa-foundations', { number: 1, playlistId: 'PL3X--QIIK-OHgMV2yBz3GLfM5d_5BxOSj', count: 20 }],
-    ['pa-algorithms', { number: 2, playlistId: 'PL3X--QIIK-OEUIwbQU79V76RHelBUQKiz', count: 50 }],
+    ['electronics', { number: 1, youtubeId: 'zJ-LqeX_fLU', prefix: 'el', count: 7 }],
+    ['c', { number: 2, youtubeId: 'KJgsSFOSQv0', prefix: 'c', count: 4, extraYoutubeIds: ['MIL2BK02X8A'] }],
+    ['cpp', { number: 3, youtubeId: 'vLnPwxZdW4Y', prefix: 'cpp', count: 4 }],
+    ['linux', { number: 4, youtubeId: 'sWbUDq4S6Y8', prefix: 'linux', count: 8 }],
+    ['arduino', { number: 5, youtubeId: 'DPqiIzK97K0', prefix: 'ard', count: 4 }],
+    ['drivers', { number: 6, youtubeId: 'iSiyDHobXHA', prefix: 'drv', count: 6 }],
   ]);
-  if (courses.length !== 2) fail('lib/programmingadvices-videos.ts', -1, `expected exactly 2 courses, got ${courses.length}`);
+  if (courses.length !== 6) {
+    fail('lib/freecodecamp/courses.ts', -1, `expected exactly 6 courses, got ${courses.length}`);
+  }
   const seenCourseIds = new Set();
   for (const c of courses) {
     const expected = expectedCourses.get(c.id);
-    if (!expected) fail('lib/programmingadvices-videos.ts', -1, `unexpected course "${c.id}" (only the two approved courses are allowed)`);
-    else if (seenCourseIds.has(c.id)) fail('lib/programmingadvices-videos.ts', -1, `duplicate course id "${c.id}"`);
+    if (!expected) {
+      fail('lib/freecodecamp/courses.ts', -1, `unexpected course "${c.id}"`);
+      continue;
+    }
+    if (seenCourseIds.has(c.id)) {
+      fail('lib/freecodecamp/courses.ts', -1, `duplicate course id "${c.id}"`);
+    }
     seenCourseIds.add(c.id);
-    if (!expected) continue;
-    if (c.number !== expected.number) fail('lib/programmingadvices-videos.ts', -1, `course "${c.id}": number ${c.number} != ${expected.number}`);
-    if (c.playlistId !== expected.playlistId) fail('lib/programmingadvices-videos.ts', -1, `course "${c.id}": wrong playlistId "${c.playlistId}"`);
-    if (c.videoCount !== expected.count) fail('lib/programmingadvices-videos.ts', -1, `course "${c.id}": videoCount ${c.videoCount} != ${expected.count}`);
-    if (!String(c.title ?? '').trim() || !String(c.titleEn ?? '').trim()) fail('lib/programmingadvices-videos.ts', -1, `course "${c.id}": empty title/titleEn`);
-    if (!String(c.shortTitle ?? '').trim() || !String(c.shortTitleEn ?? '').trim()) fail('lib/programmingadvices-videos.ts', -1, `course "${c.id}": empty shortTitle/shortTitleEn`);
-    if (!String(c.description ?? '').trim() || !String(c.descriptionEn ?? '').trim()) fail('lib/programmingadvices-videos.ts', -1, `course "${c.id}": empty description/descriptionEn`);
-    if (c.playlistUrl !== `https://www.youtube.com/playlist?list=${expected.playlistId}`) fail('lib/programmingadvices-videos.ts', -1, `course "${c.id}": unexpected playlistUrl`);
-    if (!/^https:\/\/programmingadvices\.com\/p\/[A-Za-z0-9]+$/.test(String(c.officialPageUrl ?? ''))) fail('lib/programmingadvices-videos.ts', -1, `course "${c.id}": invalid officialPageUrl`);
-    if (!/^from-[a-z]+-\d+ to-[a-z]+-\d+$/.test(String(c.color ?? ''))) fail('lib/programmingadvices-videos.ts', -1, `course "${c.id}": invalid color "${c.color}"`);
-    if (c.icon !== 'foundations' && c.icon !== 'algorithms') fail('lib/programmingadvices-videos.ts', -1, `course "${c.id}": invalid icon "${c.icon}"`);
+    if (c.number !== expected.number) {
+      fail('lib/freecodecamp/courses.ts', -1, `course "${c.id}": number ${c.number} != ${expected.number}`);
+    }
+    if (c.youtubeId !== expected.youtubeId) {
+      fail('lib/freecodecamp/courses.ts', -1, `course "${c.id}": unexpected youtubeId "${c.youtubeId}"`);
+    }
+    if (!String(c.title ?? '').trim() || !String(c.titleEn ?? '').trim()) {
+      fail('lib/freecodecamp/courses.ts', -1, `course "${c.id}": empty title/titleEn`);
+    }
+    if (!String(c.shortTitle ?? '').trim() || !String(c.shortTitleEn ?? '').trim()) {
+      fail('lib/freecodecamp/courses.ts', -1, `course "${c.id}": empty shortTitle/shortTitleEn`);
+    }
+    if (!String(c.description ?? '').trim() || !String(c.descriptionEn ?? '').trim()) {
+      fail('lib/freecodecamp/courses.ts', -1, `course "${c.id}": empty description/descriptionEn`);
+    }
+    if (!/^PT(?:\d+H)?(?:\d+M)?(?:\d+S)?$/.test(String(c.duration ?? ''))) {
+      fail('lib/freecodecamp/courses.ts', -1, `course "${c.id}": invalid ISO duration "${c.duration}"`);
+    }
+    if (!/^from-[a-z]+-\d+ to-[a-z]+-\d+$/.test(String(c.color ?? ''))) {
+      fail('lib/freecodecamp/courses.ts', -1, `course "${c.id}": invalid color "${c.color}"`);
+    }
+    if (!['beginner', 'intermediate', 'advanced'].includes(c.level)) {
+      fail('lib/freecodecamp/courses.ts', -1, `course "${c.id}": invalid level "${c.level}"`);
+    }
+    if (!['circuit', 'c', 'cpp', 'terminal', 'cpu', 'chip'].includes(c.icon)) {
+      fail('lib/freecodecamp/courses.ts', -1, `course "${c.id}": invalid icon "${c.icon}"`);
+    }
   }
-  if (m.externalContent?.permissionGranted !== false) fail('lib/programmingadvices-videos.ts', -1, 'externalContent.permissionGranted must stay false');
-  const requiredCredit =
-    'Content by Dr. Mohammed Abu-Hadhoud / Programming Advices on YouTube. This platform is not affiliated with Programming Advices.';
-  if (m.ETM_PA_CREDIT !== requiredCredit) fail('lib/programmingadvices-videos.ts', -1, 'ETM_PA_CREDIT differs from the required credit line');
-  if (!/Programming Advices/.test(String(m.ETM_PA_CREDIT_AR ?? ''))) fail('lib/programmingadvices-videos.ts', -1, 'ETM_PA_CREDIT_AR must name Programming Advices');
-  if (!/^https:\/\/www\.youtube\.com\/c\/ProgrammingAdvices$/.test(String(m.ETM_PA_CHANNEL ?? ''))) fail('lib/programmingadvices-videos.ts', -1, 'invalid ETM_PA_CHANNEL');
-  if (!/^https:\/\/programmingadvices\.com\//.test(String(m.ETM_PA_TERMS ?? ''))) fail('lib/programmingadvices-videos.ts', -1, 'invalid ETM_PA_TERMS');
+  for (const id of expectedCourses.keys()) {
+    if (!seenCourseIds.has(id)) fail('lib/freecodecamp/courses.ts', -1, `missing course "${id}"`);
+  }
 
   const sentences = (text) => (String(text).match(/[.!?؟]/g) ?? []).length;
-  const seenIds = new Set();
+  const seenLessonIds = new Set();
   const seenNumbers = new Map();
   const perCourse = new Map();
-  for (const v of videos) {
-    const vid = String(v?.id ?? '');
-    const match = vid.match(/^pa([12])-(\d{2})$/);
-    if (!match) fail('lib/programmingadvices-videos.ts', -1, `video id "${vid}" not matching pa1-NN / pa2-NN`);
-    else if (seenIds.has(vid)) fail('lib/programmingadvices-videos.ts', -1, `duplicate video id "${vid}"`);
-    seenIds.add(vid);
-    if (!courseIds.has(v.courseId)) fail('lib/programmingadvices-videos.ts', -1, `video "${vid}": unknown courseId "${v.courseId}"`);
-    const expectedCourse = match?.[1] === '1' ? 'pa-foundations' : 'pa-algorithms';
-    if (v.courseId !== expectedCourse) fail('lib/programmingadvices-videos.ts', -1, `video "${vid}": prefix/courseId mismatch (${v.courseId})`);
-    const course = courses.find((c) => c.id === v.courseId);
-    if (!Number.isInteger(v.number) || v.number < 1 || v.number > (course?.videoCount ?? 0)) fail('lib/programmingadvices-videos.ts', -1, `video "${vid}": number ${v.number} out of 1..${course?.videoCount ?? 0}`);
-    if (match && Number(match[2]) !== v.number) fail('lib/programmingadvices-videos.ts', -1, `video "${vid}": id suffix != number ${v.number}`);
-    const key = `${v.courseId}:${v.number}`;
-    if (seenNumbers.has(key)) fail('lib/programmingadvices-videos.ts', -1, `duplicate number ${v.number} in course "${v.courseId}"`);
-    seenNumbers.set(key, vid);
-    perCourse.set(v.courseId, (perCourse.get(v.courseId) ?? 0) + 1);
-    if (!/^[A-Za-z0-9_-]{11}$/.test(String(v.youtubeId ?? ''))) fail('lib/programmingadvices-videos.ts', -1, `video "${vid}": invalid youtubeId "${v.youtubeId}"`);
-    if (!/^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}&list=[A-Za-z0-9_-]+$/.test(String(v.youtube ?? ''))) fail('lib/programmingadvices-videos.ts', -1, `video "${vid}": unexpected youtube URL`);
-    if (!String(v.youtube ?? '').includes(`v=${v.youtubeId}`)) fail('lib/programmingadvices-videos.ts', -1, `video "${vid}": youtube URL does not carry its video id`);
-    if (!course?.playlistId || !String(v.youtube).includes(`list=${course.playlistId}`)) fail('lib/programmingadvices-videos.ts', -1, `video "${vid}": youtube URL does not carry the course playlist`);
-    if (!/^PT(?:\d+H)?(?:\d+M)?(?:\d+S)?$/.test(String(v.duration ?? ''))) fail('lib/programmingadvices-videos.ts', -1, `video "${vid}": invalid ISO duration "${v.duration}"`);
-    if (!String(v.title ?? '').trim() || !String(v.titleEn ?? '').trim()) fail('lib/programmingadvices-videos.ts', -1, `video "${vid}": empty title/titleEn`);
-    if (!String(v.summary ?? '').trim() || !String(v.summaryEn ?? '').trim()) fail('lib/programmingadvices-videos.ts', -1, `video "${vid}": empty summary/summaryEn`);
-    if (!String(v.section ?? '').trim() || !String(v.sectionEn ?? '').trim()) fail('lib/programmingadvices-videos.ts', -1, `video "${vid}": empty section/sectionEn`);
-    checkMixed('lib/programmingadvices-videos.ts', `video "${vid}" summary`, v.summary);
-    checkMixed('lib/programmingadvices-videos.ts', `video "${vid}" section`, v.section);
-    const arSentences = sentences(v.summary);
-    if (arSentences < 2 || arSentences > 4) fail('lib/programmingadvices-videos.ts', -1, `video "${vid}": Arabic summary has ${arSentences} sentences (need 2..4)`);
-    if (typeof v.reviewed !== 'boolean') fail('lib/programmingadvices-videos.ts', -1, `video "${vid}": reviewed flag not boolean`);
-    if (v.embeddable !== undefined && typeof v.embeddable !== 'boolean') fail('lib/programmingadvices-videos.ts', -1, `video "${vid}": embeddable flag not boolean`);
-    const terms = v.terms ?? [];
-    const practice = v.practice ?? [];
-    if (terms.length < 1) fail('lib/programmingadvices-videos.ts', -1, `video "${vid}": zero key terms`);
-    if (terms.length > 5) fail('lib/programmingadvices-videos.ts', -1, `video "${vid}": ${terms.length} terms (max 5)`);
-    if (practice.length < 3) fail('lib/programmingadvices-videos.ts', -1, `video "${vid}": ${practice.length} practice item(s) (need >= 3)`);
-    if (practice.length > 5) fail('lib/programmingadvices-videos.ts', -1, `video "${vid}": ${practice.length} practice items (max 5)`);
+  for (const l of lessons) {
+    const id = String(l?.id ?? '');
+    const match = id.match(/^fcc-(el|cpp|c|linux|ard|drv)-(\d{2})$/);
+    if (!match) {
+      fail('lib/freecodecamp/lessons-*.ts', -1, `lesson id "${id}" not matching fcc-<course>-NN`);
+      continue;
+    }
+    if (seenLessonIds.has(id)) {
+      fail('lib/freecodecamp/lessons-*.ts', -1, `duplicate lesson id "${id}"`);
+    }
+    seenLessonIds.add(id);
+    const expected = expectedCourses.get(l.courseId);
+    if (!expected) {
+      fail('lib/freecodecamp/lessons-*.ts', -1, `lesson "${id}": unknown courseId "${l.courseId}"`);
+      continue;
+    }
+    if (match[1] !== expected.prefix) {
+      fail('lib/freecodecamp/lessons-*.ts', -1, `lesson "${id}": prefix/courseId mismatch (${l.courseId})`);
+    }
+    if (!Number.isInteger(l.number) || l.number < 1 || l.number > expected.count) {
+      fail('lib/freecodecamp/lessons-*.ts', -1, `lesson "${id}": number ${l.number} out of 1..${expected.count}`);
+    }
+    if (Number(match[2]) !== l.number) {
+      fail('lib/freecodecamp/lessons-*.ts', -1, `lesson "${id}": id suffix != number ${l.number}`);
+    }
+    const key = `${l.courseId}:${l.number}`;
+    if (seenNumbers.has(key)) {
+      fail('lib/freecodecamp/lessons-*.ts', -1, `duplicate number ${l.number} in course "${l.courseId}"`);
+    }
+    seenNumbers.set(key, id);
+    perCourse.set(l.courseId, (perCourse.get(l.courseId) ?? 0) + 1);
+    const allowedYoutubeIds = new Set([expected.youtubeId, ...(expected.extraYoutubeIds ?? [])]);
+    if (!allowedYoutubeIds.has(l.youtubeId)) {
+      fail('lib/freecodecamp/lessons-*.ts', -1, `lesson "${id}": unexpected youtubeId "${l.youtubeId}"`);
+    }
+    if (!/^[A-Za-z0-9_-]{11}$/.test(String(l.youtubeId ?? ''))) {
+      fail('lib/freecodecamp/lessons-*.ts', -1, `lesson "${id}": invalid youtubeId "${l.youtubeId}"`);
+    }
+    if (l.youtube !== `https://www.youtube.com/watch?v=${l.youtubeId}`) {
+      fail('lib/freecodecamp/lessons-*.ts', -1, `lesson "${id}": unexpected youtube URL`);
+    }
+    if (!String(l.title ?? '').trim() || !String(l.titleEn ?? '').trim()) {
+      fail('lib/freecodecamp/lessons-*.ts', -1, `lesson "${id}": empty title/titleEn`);
+    }
+    if (!String(l.originalTitle ?? '').trim()) {
+      fail('lib/freecodecamp/lessons-*.ts', -1, `lesson "${id}": empty originalTitle`);
+    }
+    if (!String(l.section ?? '').trim() || !String(l.sectionEn ?? '').trim()) {
+      fail('lib/freecodecamp/lessons-*.ts', -1, `lesson "${id}": empty section/sectionEn`);
+    }
+    if (!String(l.summary ?? '').trim() || !String(l.summaryEn ?? '').trim()) {
+      fail('lib/freecodecamp/lessons-*.ts', -1, `lesson "${id}": empty summary/summaryEn`);
+    }
+    checkMixed('lib/freecodecamp/lessons-*.ts', `lesson "${id}" summary`, l.summary);
+    checkMixed('lib/freecodecamp/lessons-*.ts', `lesson "${id}" section`, l.section);
+    const arSentences = sentences(l.summary);
+    if (arSentences < 2 || arSentences > 4) {
+      fail('lib/freecodecamp/lessons-*.ts', -1, `lesson "${id}": Arabic summary has ${arSentences} sentences (need 2..4)`);
+    }
+    if (typeof l.reviewed !== 'boolean') {
+      fail('lib/freecodecamp/lessons-*.ts', -1, `lesson "${id}": reviewed flag not boolean`);
+    }
+    if (l.start !== undefined && (!Number.isInteger(l.start) || l.start < 0)) {
+      fail('lib/freecodecamp/lessons-*.ts', -1, `lesson "${id}": invalid start timestamp`);
+    }
+    if (l.end !== undefined && (!Number.isInteger(l.end) || l.end <= (l.start ?? 0))) {
+      fail('lib/freecodecamp/lessons-*.ts', -1, `lesson "${id}": invalid end timestamp`);
+    }
+    const terms = l.terms ?? [];
+    const practice = l.practice ?? [];
+    if (terms.length < 1 || terms.length > 5) {
+      fail('lib/freecodecamp/lessons-*.ts', -1, `lesson "${id}": ${terms.length} terms (need 1..5)`);
+    }
+    if (practice.length < 2 || practice.length > 5) {
+      fail('lib/freecodecamp/lessons-*.ts', -1, `lesson "${id}": ${practice.length} practice items (need 2..5)`);
+    }
     for (const [ti, t] of terms.entries()) {
-      if (!String(t?.en ?? '').trim() || !String(t?.ar ?? '').trim()) fail('lib/programmingadvices-videos.ts', -1, `video "${vid}" term ${ti}: empty en or ar`);
-      checkMixed('lib/programmingadvices-videos.ts', `video "${vid}" term ${ti}`, t.ar);
-      if (t.example) {
-        if (!String(t.example.en ?? '').trim() || !String(t.example.ar ?? '').trim()) fail('lib/programmingadvices-videos.ts', -1, `video "${vid}" term ${ti}: incomplete example`);
-        checkMixed('lib/programmingadvices-videos.ts', `video "${vid}" term ${ti} example`, t.example.ar);
+      if (!String(t?.term ?? '').trim() || !String(t?.ar ?? '').trim()) {
+        fail('lib/freecodecamp/lessons-*.ts', -1, `lesson "${id}" term ${ti}: empty term or ar`);
       }
+      checkMixed('lib/freecodecamp/lessons-*.ts', `lesson "${id}" term ${ti}`, t.ar);
+      if (!String(t.example?.ar ?? '').trim() || !String(t.example?.en ?? '').trim()) {
+        fail('lib/freecodecamp/lessons-*.ts', -1, `lesson "${id}" term ${ti}: incomplete example`);
+      }
+      checkMixed('lib/freecodecamp/lessons-*.ts', `lesson "${id}" term ${ti} example`, t.example.ar);
     }
     practice.forEach((p, pi) => {
-      const tag = `video "${vid}" practice ${pi} (${p?.type})`;
-      if (!String(p?.hint ?? '').trim() || !String(p?.hintEn ?? '').trim()) fail('lib/programmingadvices-videos.ts', -1, `${tag}: empty hint/hintEn`);
-      if (!String(p?.explanation ?? '').trim() || !String(p?.explanationEn ?? '').trim()) fail('lib/programmingadvices-videos.ts', -1, `${tag}: empty explanation/explanationEn`);
-      checkMixed('lib/programmingadvices-videos.ts', `${tag} hint`, p?.hint);
-      checkMixed('lib/programmingadvices-videos.ts', `${tag} explanation`, p?.explanation);
-      if (p?.type !== 'match') {
-        if (!String(p?.prompt ?? '').trim() || !String(p?.promptEn ?? '').trim()) fail('lib/programmingadvices-videos.ts', -1, `${tag}: empty prompt/promptEn`);
-        checkMixed('lib/programmingadvices-videos.ts', `${tag} prompt`, p?.prompt);
+      const tag = `lesson "${id}" practice ${pi}`;
+      if (!String(p?.prompt ?? '').trim() || !String(p?.promptEn ?? '').trim()) {
+        fail('lib/freecodecamp/lessons-*.ts', -1, `${tag}: empty prompt/promptEn`);
       }
-      if (p.type === 'mcq') {
-        const opts = (p.options ?? []).map((o) => String(o ?? '').trim());
-        if (opts.length < 2) fail('lib/programmingadvices-videos.ts', -1, `${tag}: fewer than 2 options`);
-        if (opts.some((o) => !o)) fail('lib/programmingadvices-videos.ts', -1, `${tag}: empty option`);
-        if (new Set(opts).size !== opts.length) fail('lib/programmingadvices-videos.ts', -1, `${tag}: duplicate option strings`);
-        if (!Number.isInteger(p.answer) || p.answer < 0 || p.answer >= opts.length) fail('lib/programmingadvices-videos.ts', -1, `${tag}: invalid answer key ${p.answer}`);
-        if (p.optionsEn !== undefined) {
-          if (!Array.isArray(p.optionsEn) || p.optionsEn.length !== opts.length) fail('lib/programmingadvices-videos.ts', -1, `${tag}: optionsEn length mismatch`);
-          if (p.optionsEn.some((o) => !String(o ?? '').trim())) fail('lib/programmingadvices-videos.ts', -1, `${tag}: empty English option`);
-        }
-      } else if (p.type === 'fill' || p.type === 'trace' || p.type === 'pseudocode') {
-        if (!String(p.answer ?? '').trim()) fail('lib/programmingadvices-videos.ts', -1, `${tag}: empty answer`);
-        if ((p.type === 'trace' || p.type === 'pseudocode') && !String(p.code ?? '').trim()) fail('lib/programmingadvices-videos.ts', -1, `${tag}: empty code snippet`);
-        if (p.accept !== undefined && (!Array.isArray(p.accept) || p.accept.some((a) => !String(a ?? '').trim()))) fail('lib/programmingadvices-videos.ts', -1, `${tag}: invalid accept list`);
-      } else if (p.type === 'match') {
-        const pairs = p.pairs ?? [];
-        if (pairs.length < 2) fail('lib/programmingadvices-videos.ts', -1, `${tag}: fewer than 2 pairs`);
-        const lefts = pairs.map((pr) => String(pr?.left ?? '').trim());
-        const rights = pairs.map((pr) => String(pr?.right ?? '').trim());
-        if (lefts.some((x) => !x) || rights.some((x) => !x)) fail('lib/programmingadvices-videos.ts', -1, `${tag}: empty pair side`);
-        if (new Set(lefts).size !== lefts.length) fail('lib/programmingadvices-videos.ts', -1, `${tag}: duplicate left side`);
-        if (new Set(rights).size !== rights.length) fail('lib/programmingadvices-videos.ts', -1, `${tag}: duplicate right side`);
-        if (pairs.some((pr) => pr.rightEn !== undefined && !String(pr.rightEn).trim())) fail('lib/programmingadvices-videos.ts', -1, `${tag}: empty rightEn`);
-      } else if (p.type === 'order') {
-        const steps = (p.steps ?? []).map((s) => String(s ?? '').trim());
-        if (steps.length < 2) fail('lib/programmingadvices-videos.ts', -1, `${tag}: fewer than 2 steps`);
-        if (steps.some((s) => !s)) fail('lib/programmingadvices-videos.ts', -1, `${tag}: empty step`);
-        if (new Set(steps).size !== steps.length) fail('lib/programmingadvices-videos.ts', -1, `${tag}: duplicate steps`);
-        if (p.stepsEn !== undefined) {
-          if (!Array.isArray(p.stepsEn) || p.stepsEn.length !== steps.length) fail('lib/programmingadvices-videos.ts', -1, `${tag}: stepsEn length mismatch`);
-          if (p.stepsEn.some((s) => !String(s ?? '').trim())) fail('lib/programmingadvices-videos.ts', -1, `${tag}: empty English step`);
-        }
-      } else {
-        fail('lib/programmingadvices-videos.ts', -1, `${tag}: unknown type "${p?.type}"`);
+      checkMixed('lib/freecodecamp/lessons-*.ts', `${tag} prompt`, p?.prompt);
+      if (!String(p?.explanation ?? '').trim() || !String(p?.explanationEn ?? '').trim()) {
+        fail('lib/freecodecamp/lessons-*.ts', -1, `${tag}: empty explanation/explanationEn`);
+      }
+      checkMixed('lib/freecodecamp/lessons-*.ts', `${tag} explanation`, p?.explanation);
+      const opts = (p.options ?? []).map((o) => String(o ?? '').trim());
+      if (opts.length < 2) fail('lib/freecodecamp/lessons-*.ts', -1, `${tag}: fewer than 2 options`);
+      if (opts.some((o) => !o)) fail('lib/freecodecamp/lessons-*.ts', -1, `${tag}: empty option`);
+      if (new Set(opts).size !== opts.length) fail('lib/freecodecamp/lessons-*.ts', -1, `${tag}: duplicate option strings`);
+      if (!Number.isInteger(p.answer) || p.answer < 0 || p.answer >= opts.length) {
+        fail('lib/freecodecamp/lessons-*.ts', -1, `${tag}: invalid answer key ${p.answer}`);
+      }
+      if (!Array.isArray(p.optionsEn) || p.optionsEn.length !== opts.length) {
+        fail('lib/freecodecamp/lessons-*.ts', -1, `${tag}: optionsEn length mismatch`);
+      } else if (p.optionsEn.some((o) => !String(o ?? '').trim())) {
+        fail('lib/freecodecamp/lessons-*.ts', -1, `${tag}: empty English option`);
       }
     });
   }
-  for (const c of courses) {
-    const count = perCourse.get(c.id) ?? 0;
-    if (count > c.videoCount) fail('lib/programmingadvices-videos.ts', -1, `course "${c.id}": ${count} videos exceeds declared ${c.videoCount}`);
+  if (lessons.length !== 33) {
+    fail('lib/freecodecamp/lessons-*.ts', -1, `expected exactly 33 lessons, got ${lessons.length}`);
   }
-  // The roadmap CTA is allowed at most once across the whole PA UI.
-  let roadmapLinks = 0;
-  for (const dir of ['app', 'components']) {
+  for (const [courseId, expected] of expectedCourses) {
+    const count = perCourse.get(courseId) ?? 0;
+    if (count !== expected.count) {
+      fail('lib/freecodecamp/lessons-*.ts', -1, `course "${courseId}": ${count} lessons (expected ${expected.count})`);
+    }
+  }
+
+  const examIds = new Set();
+  const questionIds = new Set();
+  const validateQuestions = (exam, file) => {
+    const questions = exam?.questions ?? [];
+    for (const [qi, q] of questions.entries()) {
+      const qid = String(q?.id ?? '');
+      if (!qid) fail(file, -1, `${exam.id} question ${qi}: empty id`);
+      if (questionIds.has(qid)) fail(file, -1, `duplicate question id "${qid}"`);
+      questionIds.add(qid);
+      if (!String(q.prompt ?? '').trim() || !String(q.promptEn ?? '').trim()) {
+        fail(file, -1, `${qid}: empty prompt/promptEn`);
+      }
+      checkMixed(file, `${qid} prompt`, q.prompt);
+      const opts = (q.options ?? []).map((o) => String(o ?? '').trim());
+      if (opts.length < 2) fail(file, -1, `${qid}: fewer than 2 options`);
+      if (opts.some((o) => !o)) fail(file, -1, `${qid}: empty option`);
+      if (new Set(opts).size !== opts.length) fail(file, -1, `${qid}: duplicate option strings`);
+      if (!Array.isArray(q.optionsEn) || q.optionsEn.length !== opts.length) {
+        fail(file, -1, `${qid}: optionsEn length mismatch`);
+      } else if (q.optionsEn.some((o) => !String(o ?? '').trim())) {
+        fail(file, -1, `${qid}: empty English option`);
+      }
+      if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= opts.length) {
+        fail(file, -1, `${qid}: invalid answer key ${q.answer}`);
+      }
+      if (!String(q.explanation ?? '').trim() || !String(q.explanationEn ?? '').trim()) {
+        fail(file, -1, `${qid}: empty explanation/explanationEn`);
+      }
+      checkMixed(file, `${qid} explanation`, q.explanation);
+    }
+  };
+  if (courseExams.length !== 6) {
+    fail('lib/freecodecamp/exams.ts', -1, `expected exactly 6 course exams, got ${courseExams.length}`);
+  }
+  for (const exam of courseExams) {
+    if (examIds.has(exam.id)) fail('lib/freecodecamp/exams.ts', -1, `duplicate exam id "${exam.id}"`);
+    examIds.add(exam.id);
+    if (exam.kind !== 'course') fail('lib/freecodecamp/exams.ts', -1, `exam "${exam.id}": kind must be course`);
+    if (!expectedCourses.has(exam.courseId)) {
+      fail('lib/freecodecamp/exams.ts', -1, `exam "${exam.id}": unknown courseId "${exam.courseId}"`);
+    }
+    if ((exam.questions ?? []).length !== 6) {
+      fail('lib/freecodecamp/exams.ts', -1, `exam "${exam.id}": ${exam.questions?.length ?? 0} questions (expected 6)`);
+    }
+    if (!String(exam.title ?? '').trim() || !String(exam.titleEn ?? '').trim()) {
+      fail('lib/freecodecamp/exams.ts', -1, `exam "${exam.id}": empty title/titleEn`);
+    }
+    if (!String(exam.description ?? '').trim() || !String(exam.descriptionEn ?? '').trim()) {
+      fail('lib/freecodecamp/exams.ts', -1, `exam "${exam.id}": empty description/descriptionEn`);
+    }
+    validateQuestions(exam, 'lib/freecodecamp/exams.ts');
+  }
+  if (!finalExam) {
+    fail('lib/freecodecamp/exams.ts', -1, 'missing final exam');
+  } else {
+    if (examIds.has(finalExam.id)) fail('lib/freecodecamp/exams.ts', -1, `duplicate exam id "${finalExam.id}"`);
+    examIds.add(finalExam.id);
+    if (finalExam.kind !== 'final') fail('lib/freecodecamp/exams.ts', -1, `final exam kind must be final`);
+    if ((finalExam.questions ?? []).length !== 15) {
+      fail('lib/freecodecamp/exams.ts', -1, `final exam: ${finalExam.questions?.length ?? 0} questions (expected 15)`);
+    }
+    if (!String(finalExam.title ?? '').trim() || !String(finalExam.titleEn ?? '').trim()) {
+      fail('lib/freecodecamp/exams.ts', -1, 'final exam: empty title/titleEn');
+    }
+    if (!String(finalExam.description ?? '').trim() || !String(finalExam.descriptionEn ?? '').trim()) {
+      fail('lib/freecodecamp/exams.ts', -1, 'final exam: empty description/descriptionEn');
+    }
+    validateQuestions(finalExam, 'lib/freecodecamp/exams.ts');
+  }
+  const totalQuestions = [...courseExams, finalExam]
+    .filter(Boolean)
+    .reduce((sum, exam) => sum + (exam.questions?.length ?? 0), 0);
+  if (totalQuestions !== 51) {
+    fail('lib/freecodecamp/exams.ts', -1, `${totalQuestions} exam questions (expected 51)`);
+  }
+
+  // The old Programming Advices track is permanently removed. Guard against
+  // reintroducing its routes, data or imports anywhere in the live app.
+  let paRefs = 0;
+  for (const dir of ['app', 'components', 'lib']) {
     const walk = (d) => {
       for (const entry of fs.readdirSync(d)) {
         const p = path.join(d, entry);
         const st = fs.statSync(p);
         if (st.isDirectory()) walk(p);
-        else if (p.endsWith('.tsx')) {
+        else if (/\.(ts|tsx|mjs)$/.test(p)) {
           const src = fs.readFileSync(p, 'utf8');
-          roadmapLinks += (src.match(/https:\/\/programmingadvices\.com\/courses/g) ?? []).length;
-          roadmapLinks += (src.match(/href=\{ETM_PA_ROADMAP\}/g) ?? []).length;
+          if (/programmingadvices/i.test(src)) paRefs += 1;
         }
       }
     };
     walk(path.join(cwd, dir));
   }
-  if (roadmapLinks > 1) fail('components/', -1, `roadmap link appears ${roadmapLinks} times (max 1)`);
-  console.log(`programmingadvices: ${courses.length} courses, ${videos.length} videos`);
+  if (fs.existsSync(path.join(cwd, 'lib', 'programmingadvices-videos.ts'))) {
+    fail('lib/programmingadvices-videos.ts', -1, 'Programming Advices data file must not exist');
+  }
+  if (paRefs > 0) {
+    fail('app/components/lib', -1, `Programming Advices references remain in ${paRefs} file(s)`);
+  }
+  console.log(
+    `freecodecamp: ${courses.length} courses, ${lessons.length} lessons, ${totalQuestions} exam questions`,
+  );
 }
 
 // ---------- linux videos: integrity ----------
@@ -1135,9 +1276,19 @@ function validateLinuxCourseSet(file, label, videos, expectedCount, idPattern, c
   const { securityChapters: securityChaptersRaw, SECURITY_COURSE_ID: securityCourseId } = await importLib('lib/linux-security.ts');
   const linuxVideoIds = new Set([...(linuxVideosRaw ?? []), ...(ahmedEidChaptersRaw ?? []), ...(yoctoVideosRaw ?? []), ...(securityChaptersRaw ?? [])].map((v) => String(v.id)));
   const linuxCourseIds = new Set([...(linuxCoursesRaw ?? []).map((c) => String(c.id)), String(ahmedEidCourseId), String(yoctoCourseId), String(securityCourseId)]);
-  const { paVideos: paVideosRaw, paCourses: paCoursesRaw } = await importLib('lib/programmingadvices-videos.ts');
-  const paVideoIds = new Set((paVideosRaw ?? []).map((v) => String(v.id)));
-  const paCourseIds = new Set((paCoursesRaw ?? []).map((c) => String(c.id)));
+  const {
+    FREECODECAMP_COURSES: fccCoursesRaw,
+    FREECODECAMP_LESSONS: fccLessonsRaw,
+    FREECODECAMP_COURSE_EXAMS: fccCourseExamsRaw,
+    FREECODECAMP_FINAL_EXAM: fccFinalExamRaw,
+  } = await importLib('lib/freecodecamp.ts');
+  const fccCourseIds = new Set((fccCoursesRaw ?? []).map((c) => String(c.id)));
+  const fccVideoIds = new Set((fccLessonsRaw ?? []).map((v) => String(v.id)));
+  const fccExamIds = new Set(
+    [...(fccCourseExamsRaw ?? []), fccFinalExamRaw]
+      .filter(Boolean)
+      .map((e) => String(e.id)),
+  );
   const { ANAHR_PLAYLISTS: anahrPlaylistsRaw, ANAHR_VIDEOS: anahrVideosRaw } = await importLib('lib/anahr.ts');
   const { BIGDATA_PLAYLISTS: bigdataPlaylistsRaw, BIGDATA_VIDEOS: bigdataVideosRaw } = await importLib('lib/bigdata.ts');
   const bigdataPlaylistIds = new Set((bigdataPlaylistsRaw ?? []).map((p) => String(p.id)));
@@ -1155,8 +1306,8 @@ function validateLinuxCourseSet(file, label, videos, expectedCount, idPattern, c
           ? bigdataPlaylistIds.has(segs[2])
           : segs[0] === 'linux'
           ? linuxCourseIds.has(segs[2])
-          : segs[0] === 'programmingadvices'
-            ? paCourseIds.has(segs[2])
+          : segs[0] === 'freecodecamp'
+            ? fccCourseIds.has(segs[2])
             : courseIds.has(segs[2]) && courseStage.get(segs[2]) === segs[1],
     lesson: (v, segs) =>
       segs[0] === 'anahr'
@@ -1173,9 +1324,10 @@ function validateLinuxCourseSet(file, label, videos, expectedCount, idPattern, c
           ? cs50xLectureIds.has(segs[1])
           : segs[0] === 'linux'
           ? linuxVideoIds.has(segs[1])
-          : segs[0] === 'programmingadvices'
-            ? paVideoIds.has(segs[1])
+          : segs[0] === 'freecodecamp'
+            ? fccVideoIds.has(segs[1])
             : videoIds.has(segs[1]),
+    exam: (v, segs) => segs[0] === 'freecodecamp' && fccExamIds.has(segs[2]),
   };
   const resolves = (pathname) => {
     let segs = pathname.split('/').filter(Boolean);

@@ -8,7 +8,10 @@ import { linuxVideos } from "@/lib/linux-videos";
 import { AHMED_EID_COURSE_ID, ahmedEidChapters } from "@/lib/linux-chapters";
 import { YOCTO_COURSE_ID, yoctoVideos } from "@/lib/linux-yocto";
 import { SECURITY_COURSE_ID, securityChapters } from "@/lib/linux-security";
-import { paCourses, paVideos } from "@/lib/programmingadvices-videos";
+import {
+  FREECODECAMP_COURSES,
+  orderedFreecodecampLessons,
+} from "@/lib/freecodecamp";
 import { allReligiousLessons, religiousCourses } from "@/lib/religious";
 import { SELF_DEVELOPMENT_BOOKS } from "@/lib/self-development";
 import { ANAHR_PLAYLISTS, orderedAnahrVideos } from "@/lib/anahr";
@@ -89,14 +92,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   [...ahmedEidChapters, ...yoctoVideos, ...securityChapters].forEach((video) => {
     entries.push(entry(`/linux/${video.id}`, "monthly", 0.5));
   });
-  entries.push(entry("/programmingadvices", "weekly", 0.8));
-  paCourses.forEach((course) => {
-    entries.push(entry(`/programmingadvices/course/${course.id}`, "monthly", 0.6));
+  entries.push(entry("/freecodecamp", "weekly", 0.8));
+  entries.push(entry("/freecodecamp/review", "monthly", 0.4));
+  FREECODECAMP_COURSES.forEach((course) => {
+    entries.push(entry(`/freecodecamp/course/${course.id}`, "monthly", 0.6));
   });
-  paVideos.forEach((video) => {
-    entries.push(entry(`/programmingadvices/${video.id}`, "monthly", 0.5));
+  orderedFreecodecampLessons.forEach((lesson) => {
+    entries.push(entry(`/freecodecamp/${lesson.id}`, "monthly", 0.5));
   });
-  entries.push(entry("/programmingadvices/review", "monthly", 0.4));
   entries.push(entry("/anahr", "weekly", 0.8));
   entries.push(entry("/anahr/quick-battle", "monthly", 0.5));
   entries.push(entry("/anahr/review", "monthly", 0.4));
