@@ -1,4 +1,28 @@
-# ETM — Home Handoff (transfer of this session to the home machine)
+# ETM — Handoff (current state)
+
+**Updated**: 2026-12-05 · **Branch**: `main` · **Production**: https://etm-learning.vercel.app (auto-deploys on push to `main`).
+
+Read in order: `docs/PROGRESS.md` (newest entry first) → this file. The sections below the historical marker are kept for context and are superseded.
+
+## Latest completed step — freeCodeCamp engineering track replaces Programming Advices
+
+1. Programming Advices is permanently removed from navigation, routes, data, progress, notes, tests, sitemap, scripts and live docs. Legacy stored `programmingadvices` progress and notes are preserved but ignored: they no longer inflate C++ and are no longer exported/imported.
+2. New track: 6 official freeCodeCamp.org courses / 33 lessons / 51 exam questions — electronics 7, C 4, C++ 4, Linux 8, Arduino 4, Linux device drivers 6; course exams 6×6 plus a 15-question final. Videos stay on YouTube; nothing was downloaded, re-hosted, scraped or transcribed.
+3. Routes: `/freecodecamp`, `/freecodecamp/course/[course]`, `/freecodecamp/[lesson]`, `/freecodecamp/review`, `/freecodecamp/exam/[exam]`. The nested layout renders the exact credit `Content by freeCodeCamp.org on YouTube. This platform is not affiliated with freeCodeCamp.org.` on every page.
+4. Notes use `etm-freecodecamp-notes-v1` and are included in export/import/delete. Dashboard review row, Maryam tips, header and footer point at the new track. The landing page has a thanks/credits section covering every source.
+5. All 33 lessons and 51 questions are `reviewed:false` because captions were unavailable. Timestamps exist only for Electronics, Linux and Drivers; C, C++ and Arduino are full-video study units.
+6. Gates already green: `npx tsc --noEmit`; `npm run lint` (pre-existing warnings only); `npm run test:content -- --strict`; `npm run test:unit` 181/181; `npm run build` (2890 static pages); FCC E2E 8/8 desktop + 8/8 mobile; internal-links + 404 + phase1-routes 127/127 desktop.
+
+### Exact next action
+
+1. Push `main` and confirm Vercel production picks up the commit.
+2. Open `/freecodecamp`, one lesson (e.g. `/freecodecamp/fcc-el-01`), `/freecodecamp/review`, `/freecodecamp/exam/fcc-exam-final`, and confirm `/programmingadvices` returns HTTP 404.
+3. Human review: watch the six official videos, compare the 33 summaries and 51 questions, and flip `reviewed:true` only where correct.
+4. Optional: set `YOUTUBE_API_KEY` and verify `status.embeddable`, exact duration and public state for the seven official video ids (`zJ-LqeX_fLU`, `KJgsSFOSQv0`, `MIL2BK02X8A`, `vLnPwxZdW4Y`, `sWbUDq4S6Y8`, `DPqiIzK97K0`, `iSiyDHobXHA`).
+
+---
+
+# Historical handoff — 2026-11-11 (superseded)
 
 **Date**: 2026-11-11 · **Author**: this OpenCode session (you asked to carry everything to the home machine)
 **Answers**: everything below is the distilled memory of the whole working session. The raw chat transcript is **not stored anywhere** — this digest is the authoritative handoff, kept in the repo so a fresh AI session at home can continue without it.

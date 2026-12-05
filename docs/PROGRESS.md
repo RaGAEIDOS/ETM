@@ -3,7 +3,19 @@
 Single source of truth for the multi-phase master plan (`docs/MASTER_PROMPT.md`).
 Update after every task. If a session is interrupted, resume from here.
 
-**Updated**: 2026-12-04 · **Branches**: `feat/bigdata-and-linux-chapters` (Task A) and `feat/linux-advanced-and-security` (Task B); both pilots complete, gates green, merged for production.
+**Updated**: 2026-12-05 · **Branch**: `main` (production, auto-deploys on push).
+
+## freeCodeCamp engineering track — replaces Programming Advices (2026-12-05, done)
+
+1. Scope: Programming Advices is permanently removed from navigation, routes, data, progress, notes, tests, sitemap, scripts and live docs. Legacy stored `programmingadvices` progress/notes are preserved but ignored: PA events no longer inflate C++, and PA notes are no longer exported or imported.
+2. Catalogue: `lib/freecodecamp.ts` + `lib/freecodecamp/*` — 6 official freeCodeCamp.org courses / 33 lessons / 51 exam questions (6 course exams × 6 questions + final exam × 15). Lesson split: electronics 7, C 4, C++ 4, Linux 8, Arduino 4, drivers 6. Every video is an official YouTube embed; nothing was downloaded, re-hosted, scraped or transcribed.
+3. Content: original Arabic/English summaries, key terms and practice for every lesson; every course and the final exam grade locally and record `quiz_attempt` events under the `freecodecamp` track. All content is `reviewed:false` because captions were unavailable. Timestamps were verified only for Electronics (`zJ-LqeX_fLU`), Linux (`sWbUDq4S6Y8`) and Drivers (`iSiyDHobXHA`); C, C++ and Arduino are full-video study units, and `fcc-c-04` uses the second official C video `MIL2BK02X8A`.
+4. Routes/UI: `/freecodecamp`, `/freecodecamp/course/[course]`, `/freecodecamp/[lesson]`, `/freecodecamp/review`, `/freecodecamp/exam/[exam]`; the nested layout renders the exact credit `Content by freeCodeCamp.org on YouTube. This platform is not affiliated with freeCodeCamp.org.` on every page. Notes use `etm-freecodecamp-notes-v1` and are covered by export/import/delete. Dashboard review row, Maryam tips, header and footer point at the new track.
+5. Landing: the new thanks/credits section lists every source (Elzero Web School, zAmericanEnglish, freeCodeCamp.org, بالعربي Big Data, @anaHr, CS50, Linuxtopia, Ahmed Eid, TechLeef, Security Jordan, Sameh Elgendawey) and shows the exact FCC non-affiliation line.
+6. Tests/tools: `tests/unit/freecodecamp-catalogue.test.ts` (10 tests) and `tests/e2e/freecodecamp.spec.ts` (8 tests). The validator expects 6 courses / 33 lessons / 51 questions and fails if any Programming Advices route, data file or import returns.
+7. Gates: `npx tsc --noEmit` clean; `npm run lint` pre-existing warnings only; `npm run test:content -- --strict` PASS (`freecodecamp: 6 courses, 33 lessons, 51 exam questions`); `npm run test:unit` 181/181; `npm run build` PASS (2890 static pages, all FCC routes); FCC E2E 8/8 chromium-desktop and 8/8 mobile-chrome; internal-links + 404 + phase1-routes 127/127 chromium-desktop.
+8. Blocked/unverified: no `YOUTUBE_API_KEY`, so embeddability, exact duration and public status remain formally UNVERIFIED. All 33 lessons and 51 questions stay `reviewed:false`.
+9. Next action: push `main`, confirm the Vercel production deployment, then open `/freecodecamp`, one lesson, `/freecodecamp/review`, the final exam and confirm `/programmingadvices` returns 404. After that, a human must review the 33 lessons and 51 questions against the videos and flip `reviewed:true` only where correct.
 
 ## Post-merge audit fixes (2026-12-04)
 
