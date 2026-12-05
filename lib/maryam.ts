@@ -173,14 +173,14 @@ export const PAGE_TIPS: Record<string, Record<Locale, MaryamTip>> = {
       body: "Free courses from @ZAmericanEnglish: Arabic summaries, key-term flashcards, drills and a pronunciation tab — and your position is saved automatically.",
     },
   },
-  programmingadvices: {
+  freecodecamp: {
     ar: {
-      title: "مسار Programming Advices 🎓",
-      body: "دورتان مجانيتان للدكتور محمد أبو هدهود: أساسيات الحاسوب ثم الخوارزميات. لكل درس ملخص وتمارين أصلية، وتلميح مني قبل الإجابة وشرح ليه إجابتك غلط. الفيديوهات بتتشاف من YouTube الرسمي فقط.",
+      title: "مسار الهندسة من freeCodeCamp 🎓",
+      body: "ست دورات مجانية من freeCodeCamp.org: الإلكترونيات، لغة C، C++، لينكس، Arduino وتعريفات أجهزة لينكس. كل درس له ملخص أصلي ومصطلحات وتمرين، واختبار لكل دورة واختبار نهائي — والفيديوهات بتتشاف من YouTube الرسمي فقط.",
     },
     en: {
-      title: "Programming Advices track 🎓",
-      body: "Two free Dr. Mohammed Abu-Hadhoud courses: computing foundations, then algorithms. Every lesson has an original summary and drills, plus a hint from me before you answer and an explanation when you miss. Videos play through official YouTube only.",
+      title: "freeCodeCamp engineering track 🎓",
+      body: "Six free freeCodeCamp.org courses: electronics, C, C++, Linux, Arduino and Linux device drivers. Every lesson has an original summary, key terms and practice, plus a course exam and a final exam — and every video plays through official YouTube only.",
     },
   },
   cs50x: {
@@ -343,7 +343,7 @@ export function tipForPath(pathname: string, locale: Locale): MaryamTip {
   if (n.startsWith("/elzero-web")) return PAGE_TIPS.elzeroWeb[locale];
   if (n.startsWith("/elzero")) return PAGE_TIPS.elzero[locale];
   if (n.startsWith("/english")) return PAGE_TIPS.english[locale];
-  if (n.startsWith("/programmingadvices")) return PAGE_TIPS.programmingadvices[locale];
+  if (n.startsWith("/freecodecamp")) return PAGE_TIPS.freecodecamp[locale];
   if (n.startsWith("/cs50x")) return PAGE_TIPS.cs50x[locale];
   if (n.startsWith("/leaderboard")) return PAGE_TIPS.leaderboard[locale];
   if (n.startsWith("/linux")) return PAGE_TIPS.linux[locale];
