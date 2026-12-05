@@ -33,6 +33,7 @@ import {
   GraduationCap,
   Swords,
   Layers3,
+  Cpu,
 } from "lucide-react";
 
 const COPY = {
@@ -85,6 +86,8 @@ const COPY = {
     anahrReviewBody: "بطاقات @anaHr التي حان وقت مراجعتها اليوم.",
     bigdataReviewDue: "مصطلحات بيج داتا مستحقة",
     bigdataReviewBody: "بطاقات قناة بالعربي Big Data التي حان وقت مراجعتها اليوم.",
+    fccReviewDue: "مصطلحات مسار الهندسة مستحقة",
+    fccReviewBody: "بطاقات freeCodeCamp التي حان وقت مراجعتها اليوم.",
   },
   en: {
     loading: "Loading...",
@@ -135,6 +138,8 @@ const COPY = {
     anahrReviewBody: "Cards from @anaHr lessons that are ready for review today.",
     bigdataReviewDue: "Big Data terms due",
     bigdataReviewBody: "Cards from بالعربي Big Data lessons that are ready for review today.",
+    fccReviewDue: "Engineering track terms due",
+    fccReviewBody: "Cards from freeCodeCamp lessons that are ready for review today.",
   },
 } as const;
 
@@ -164,6 +169,7 @@ export default function DashboardClient() {
   const enTermsDue = ready ? deriveSrs(file.events).dueCount : 0;
   const anahrTermsDue = ready ? deriveSrs(file.events, undefined, "anahr").dueCount : 0;
   const bigdataTermsDue = ready ? deriveSrs(file.events, undefined, "bigdata").dueCount : 0;
+  const fccTermsDue = ready ? deriveSrs(file.events, undefined, "freecodecamp").dueCount : 0;
 
   const cards = [
     {
@@ -384,6 +390,27 @@ export default function DashboardClient() {
           </div>
         </div>
         <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-300 group-hover:text-emerald-200">
+          {c.reviewCta}
+          <ArrowLeft className="h-3.5 w-3.5 ltr:rotate-180" />
+        </span>
+      </Link>
+
+      {/* freeCodeCamp spaced review — flat row linking to the engineering track */}
+      <Link
+        href="/freecodecamp/review"
+        className="group mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/20 bg-gradient-to-l from-amber-500/[0.08] to-emerald-500/[0.06] px-5 py-4 transition-colors hover:border-amber-500/35"
+      >
+        <div className="flex items-center gap-3">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-500/15 text-amber-300">
+            <Cpu className="h-5 w-5" />
+          </span>
+          <div>
+            <span className="text-sm font-bold text-white">{c.fccReviewDue}</span>
+            <span className="ms-2 font-black text-amber-200">{formatNumber(fccTermsDue)}</span>
+            <p className="text-[11px] leading-5 text-slate-500">{c.fccReviewBody}</p>
+          </div>
+        </div>
+        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 group-hover:text-amber-200">
           {c.reviewCta}
           <ArrowLeft className="h-3.5 w-3.5 ltr:rotate-180" />
         </span>

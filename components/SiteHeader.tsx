@@ -31,7 +31,7 @@ const COURSE_LINKS = [
   { href: "/linux", key: "linux" },
   { href: "/anahr", key: "anahr" },
   { href: "/bigdata", key: "bigdata" },
-  { href: "/programmingadvices", key: "programmingadvices" },
+  { href: "/freecodecamp", key: "freecodecamp" },
   { href: "/islamic-studies", key: "religious" },
 ] as const;
 
@@ -47,7 +47,7 @@ const COPY = {
     linux: "لينكس",
     anahr: "أنا حر",
     bigdata: "بيج داتا بالعربي",
-    programmingadvices: "Programming Advices",
+    freecodecamp: "freeCodeCamp",
     religious: "الدورات الدينية",
     playground: "المحرر",
     leaderboard: "صدارة المتعلمين",
@@ -72,7 +72,7 @@ const COPY = {
     linux: "Linux",
     anahr: "I'm Free",
     bigdata: "Big Data in Arabic",
-    programmingadvices: "Programming Advices",
+    freecodecamp: "freeCodeCamp",
     religious: "Islamic Studies",
     playground: "Playground",
     leaderboard: "Front-Runners",

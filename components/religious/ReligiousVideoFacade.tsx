@@ -9,7 +9,7 @@
  *   we degrade to a plain nocookie embed without resume or speed controls.
  * - Resume position is derived from the learner's own `video_progress` events
  *   (upserted every ~5s) under the `religious` track — the same mechanism the
- *   Linux and Programming Advices tracks use.
+ *   Linux and freeCodeCamp tracks use.
  * - No autoplay before the click; after the click the embed starts because the
  *   click itself is the gesture. playsinline for iOS.
  */

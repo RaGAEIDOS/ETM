@@ -14,7 +14,7 @@ const COPY = {
     elzero: "فيديوهات ElZero",
     elzeroWeb: "مسار الويب ElZero",
     english: "قسم الإنجليزية",
-    programmingadvices: "Programming Advices",
+    freecodecamp: "freeCodeCamp — مسار الهندسة",
     cs50x: "مسار CS50x",
     leaderboard: "صدارة المتعلمين",
     linux: "قسم لينكس",
@@ -39,7 +39,7 @@ const COPY = {
     elzero: "ElZero Videos",
     elzeroWeb: "ElZero Web Track",
     english: "English Section",
-    programmingadvices: "Programming Advices",
+    freecodecamp: "freeCodeCamp — Engineering Track",
     cs50x: "CS50x Track",
     leaderboard: "Front-Runners",
     linux: "Linux Section",
@@ -89,7 +89,7 @@ export default function SiteFooter() {
               <li><Link href="/elzero" className="hover:text-cyan-300 transition-colors">{c.elzero}</Link></li>
               <li><Link href="/elzero-web" className="hover:text-cyan-300 transition-colors">{c.elzeroWeb}</Link></li>
               <li><Link href="/english" className="hover:text-cyan-300 transition-colors">{c.english}</Link></li>
-              <li><Link href="/programmingadvices" className="hover:text-cyan-300 transition-colors">{c.programmingadvices}</Link></li>
+              <li><Link href="/freecodecamp" className="hover:text-cyan-300 transition-colors">{c.freecodecamp}</Link></li>
               <li><Link href="/cs50x" className="hover:text-cyan-300 transition-colors">{c.cs50x}</Link></li>
               <li><Link href="/leaderboard" className="hover:text-cyan-300 transition-colors">{c.leaderboard}</Link></li>
               <li><Link href="/linux" className="hover:text-cyan-300 transition-colors">{c.linux}</Link></li>
