@@ -15,10 +15,9 @@ Read in order: `docs/PROGRESS.md` (newest entry first) → this file. The sectio
 
 ### Exact next action
 
-1. Push `main` and confirm Vercel production picks up the commit.
-2. Open `/freecodecamp`, one lesson (e.g. `/freecodecamp/fcc-el-01`), `/freecodecamp/review`, `/freecodecamp/exam/fcc-exam-final`, and confirm `/programmingadvices` returns HTTP 404.
-3. Human review: watch the six official videos, compare the 33 summaries and 51 questions, and flip `reviewed:true` only where correct.
-4. Optional: set `YOUTUBE_API_KEY` and verify `status.embeddable`, exact duration and public state for the seven official video ids (`zJ-LqeX_fLU`, `KJgsSFOSQv0`, `MIL2BK02X8A`, `vLnPwxZdW4Y`, `sWbUDq4S6Y8`, `DPqiIzK97K0`, `iSiyDHobXHA`).
+1. ~~Push `main` and verify Vercel~~ — done (2026-12-05, `main` @ `6f30984`): the five FCC routes and `/en/freecodecamp` return 200, `/programmingadvices` returns 404, and the exact credit is live on the hub, lesson, review, exam and landing pages.
+2. Human review: watch the six official videos, compare the 33 summaries and 51 questions, and flip `reviewed:true` only where correct.
+3. Optional: set `YOUTUBE_API_KEY` and verify `status.embeddable`, exact duration and public state for the seven official video ids (`zJ-LqeX_fLU`, `KJgsSFOSQv0`, `MIL2BK02X8A`, `vLnPwxZdW4Y`, `sWbUDq4S6Y8`, `DPqiIzK97K0`, `iSiyDHobXHA`).
 
 ---
 

@@ -15,7 +15,7 @@ Update after every task. If a session is interrupted, resume from here.
 6. Tests/tools: `tests/unit/freecodecamp-catalogue.test.ts` (10 tests) and `tests/e2e/freecodecamp.spec.ts` (8 tests). The validator expects 6 courses / 33 lessons / 51 questions and fails if any Programming Advices route, data file or import returns.
 7. Gates: `npx tsc --noEmit` clean; `npm run lint` pre-existing warnings only; `npm run test:content -- --strict` PASS (`freecodecamp: 6 courses, 33 lessons, 51 exam questions`); `npm run test:unit` 181/181; `npm run build` PASS (2890 static pages, all FCC routes); FCC E2E 8/8 chromium-desktop and 8/8 mobile-chrome; internal-links + 404 + phase1-routes 127/127 chromium-desktop.
 8. Blocked/unverified: no `YOUTUBE_API_KEY`, so embeddability, exact duration and public status remain formally UNVERIFIED. All 33 lessons and 51 questions stay `reviewed:false`.
-9. Next action: push `main`, confirm the Vercel production deployment, then open `/freecodecamp`, one lesson, `/freecodecamp/review`, the final exam and confirm `/programmingadvices` returns 404. After that, a human must review the 33 lessons and 51 questions against the videos and flip `reviewed:true` only where correct.
+9. Live verification (2026-12-05): `main` pushed at `6f30984`; `/freecodecamp`, `/freecodecamp/fcc-el-01`, `/freecodecamp/review`, `/freecodecamp/exam/fcc-exam-final` and `/en/freecodecamp` return 200, `/programmingadvices` returns 404, and the exact credit is present on the hub, lesson, review, exam and landing pages. Next action: a human must review the 33 lessons and 51 questions against the videos and flip `reviewed:true` only where correct.
 
 ## Post-merge audit fixes (2026-12-04)
 
