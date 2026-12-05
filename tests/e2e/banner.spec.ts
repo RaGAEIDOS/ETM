@@ -3,17 +3,21 @@ import { seedMaryamDone } from "./helpers/ui";
 
 const THEMES = ["light", "dark", "terminal", "cozy"] as const;
 
-test.describe("Maryam hero banner", () => {
+test.describe("Editorial landing hero", () => {
   test.beforeEach(async ({ page }) => {
     seedMaryamDone(page);
   });
 
-  test("landing hero shows both taglines and the required CTAs", async ({ page }) => {
+  test("shows the giant wordmark, headline, both taglines and the required CTAs", async ({
+    page,
+  }) => {
     await page.goto("/landing", { waitUntil: "domcontentloaded" });
     const hero = page.locator('section[role="banner"]');
 
     await expect(hero).toBeVisible();
-    await expect(hero.getByRole("heading", { level: 1 })).toContainText("ETM");
+    const heading = hero.getByRole("heading", { level: 1 });
+    await expect(heading).toContainText("ETM");
+    await expect(heading).toContainText("تعلّم البرمجة من الصفر");
     await expect(
       hero.getByText("منصتك لتعلّم البرمجة والذكاء الاصطناعي", { exact: true })
     ).toBeVisible();
@@ -27,9 +31,19 @@ test.describe("Maryam hero banner", () => {
       hero.getByRole("link", { name: /تعرّف على مريم|Meet Maryam/i })
     ).toHaveAttribute("href", "/about");
     await expect(hero.getByText(/مريم تقول:|Maryam says:/)).toBeVisible();
+
+    const wordmark = hero.getByTestId("hero-wordmark");
+    await expect(wordmark).toBeVisible();
+    expect(await wordmark.locator("img").first().getAttribute("src")).toContain(
+      "/mascot/logo_full.png"
+    );
+
+    const avatar = hero.getByTestId("hero-quote-avatar");
+    await expect(avatar).toBeVisible();
+    expect(await avatar.getAttribute("src")).toContain("/mascot/maryam_icon.svg");
   });
 
-  test("ETM takes its colour from each theme accent token", async ({ page }) => {
+  test("the accent label follows the theme accent token", async ({ page }) => {
     for (const theme of THEMES) {
       await page.goto("/landing", { waitUntil: "domcontentloaded" });
       await page.evaluate(
@@ -40,108 +54,49 @@ test.describe("Maryam hero banner", () => {
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 
       const colors = await page.evaluate(() => {
-        const heading = document.querySelector('section[role="banner"] h1');
+        const label = document.querySelector('[data-testid="hero-accent"]');
         const accent = getComputedStyle(document.documentElement)
           .getPropertyValue("--color-accent")
           .trim()
           .split(/\s+/)
           .join(", ");
         return {
-          heading: heading ? getComputedStyle(heading).color : "",
+          label: label ? getComputedStyle(label).color : "",
           accent: `rgb(${accent})`,
         };
       });
 
-      expect(colors.heading, theme).toBe(colors.accent);
+      expect(colors.label, theme).toBe(colors.accent);
     }
   });
-});
 
-test.describe("hero responsive layout", () => {
-  test("uses the real banner, cutout and quote avatar assets", async ({
-    page,
-  }) => {
-    seedMaryamDone(page);
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto("/landing", { waitUntil: "domcontentloaded" });
-
+  test("English hero is fully localized", async ({ page }) => {
+    await page.goto("/en/landing", { waitUntil: "domcontentloaded" });
     const hero = page.locator('section[role="banner"]');
-    const quoteAvatar = hero.getByTestId("hero-quote-avatar");
-    await expect(quoteAvatar).toBeVisible();
-    expect(await quoteAvatar.getAttribute("src")).toContain(
-      "/mascot/maryam_icon.svg"
-    );
 
-    const banner = hero.getByTestId("hero-banner");
-    await expect(banner).toBeVisible();
-    const bannerSources = await banner
-      .locator('source[type="image/webp"]')
-      .getAttribute("srcset");
-    expect(bannerSources, "banner srcset").toContain(
-      "/mascot/maryam_banner-480.webp 480w"
+    await expect(hero.getByRole("heading", { level: 1 })).toContainText(
+      "Learn programming from zero"
     );
-    expect(bannerSources, "banner srcset").toContain(
-      "/mascot/maryam_banner-1920.webp 1920w"
+    await expect(hero.getByRole("link", { name: /Start Now/i })).toHaveAttribute(
+      "href",
+      "/en/curriculum"
     );
-    expect(await banner.locator("img").getAttribute("src")).toContain(
-      "/mascot/maryam_banner.png"
+    await expect(hero.getByRole("link", { name: /Meet Maryam/i })).toHaveAttribute(
+      "href",
+      "/en/about"
     );
-
-    const cutout = hero.getByTestId("hero-cutout");
-    await expect(cutout).toBeVisible();
-    expect(await cutout.locator("img").getAttribute("src")).toContain(
-      "/mascot/maryam_cutout.png"
-    );
-    expect(await cutout.locator("source").getAttribute("srcset")).toContain(
-      "/mascot/maryam_cutout.webp"
-    );
+    await expect(hero.getByText("Maryam says:", { exact: true })).toBeVisible();
   });
 
-  test("desktop uses the exact 55/45 hero columns", async ({ page }) => {
-    seedMaryamDone(page);
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto("/landing", { waitUntil: "domcontentloaded" });
-
-    const columns = await page
-      .getByTestId("hero-grid")
-      .evaluate((grid) => getComputedStyle(grid).gridTemplateColumns);
-    const widths = columns.split(/\s+/).map(Number.parseFloat);
-    expect(widths, `grid-template-columns: ${columns}`).toHaveLength(2);
-    const ratio = widths[0] / (widths[0] + widths[1]);
-    expect(ratio, `first column ratio ${ratio}`).toBeGreaterThan(0.54);
-    expect(ratio, `first column ratio ${ratio}`).toBeLessThan(0.56);
-  });
-
-  test("mobile shows the 120px avatar and hides the full banner", async ({
-    page,
-  }) => {
-    seedMaryamDone(page);
+  test("fits a phone width without horizontal scrolling", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/landing", { waitUntil: "domcontentloaded" });
 
-    const hero = page.locator('section[role="banner"]');
-    const avatar = hero.getByTestId("hero-mobile-avatar");
-    const banner = hero.getByTestId("hero-banner");
-
-    await expect(avatar).toBeVisible();
-    await expect(banner).toBeHidden();
-    const box = await avatar.boundingBox();
-    expect(box, "mobile avatar box").not.toBeNull();
-    expect(Math.round(box!.width), "mobile avatar width").toBe(120);
-    expect(Math.round(box!.height), "mobile avatar height").toBe(120);
-  });
-
-  test("desktop shows the banner frame and hides the mobile avatar", async ({
-    page,
-  }) => {
-    seedMaryamDone(page);
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto("/landing", { waitUntil: "domcontentloaded" });
-
-    const hero = page.locator('section[role="banner"]');
-    await expect(hero.getByTestId("hero-banner")).toBeVisible();
-    await expect(hero.getByTestId("hero-cutout")).toBeVisible();
-    await expect(hero.getByTestId("hero-mobile-avatar")).toBeHidden();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflow, "landing horizontal overflow").toBeLessThanOrEqual(1);
+    await expect(page.getByTestId("hero-wordmark")).toBeVisible();
   });
 });
 
