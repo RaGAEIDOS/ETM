@@ -4,7 +4,20 @@
 
 Read in order: `docs/PROGRESS.md` (newest entry first) → this file. The sections below the historical marker are kept for context and are superseded.
 
-## Latest completed step — freeCodeCamp engineering track replaces Programming Advices
+## Latest completed step — editorial landing redesign (2026-12-05)
+
+1. Scope: `/landing` and `/en/landing` now use the dark editorial structure of getartcraft.com — structure and visual language only; all copy, course data, logos and icons are original ETM material. Routes, progress, notes, themes, the freeCodeCamp track and Terminal Lab are unchanged.
+2. Sections: giant `SiteLogo` wordmark hero with status bar, both taglines, start/about CTAs and a Maryam quote; platform stats; mono ticker; four track cards; a dense 19-course index plus a full-curriculum accent card; six features; an editorial religious band for both complete Islamic Studies courses; a five-item FAQ accordion; an 11-source credits grid plus an all-sources card; and a large final CTA.
+3. Header/type: `SiteHeader` renders a landing-only editorial nav (Curriculum, freeCodeCamp, Religious, Sources) plus a start CTA when `bare` is true. Archivo is the Latin display face while Arabic display headings stay on Cairo 900; every colour uses the existing theme tokens, and the ticker stops under `prefers-reduced-motion`. The exact freeCodeCamp credit stays in a `dir="ltr"` callout.
+4. Tests/gates: `tests/e2e/banner.spec.ts` covers the editorial hero and `tests/e2e/landing.spec.ts` covers the tracks, course index, features, FAQ, all sources, the exact FCC credit and English localization. Typecheck clean; lint pre-existing warnings only; content strict PASS; unit 181/181; build 2890 static pages; full chromium-desktop E2E 331/331; mobile 25 passed + 1 skipped; webkit banner/landing 9/9; axe `/landing` passed.
+5. Deployment: `main` pushed at `06ec678`; `/landing` and `/en/landing` serve the new hero and course index with the exact FCC credit, all five freeCodeCamp routes return 200 with the credit, and `/programmingadvices` returns 404.
+
+### Exact next action
+
+1. Human review: watch the six freeCodeCamp videos, compare the 33 summaries and 51 questions, and flip `reviewed:true` only where correct.
+2. Optional: set `YOUTUBE_API_KEY` and verify `status.embeddable`, exact duration and public state for the seven official video ids (`zJ-LqeX_fLU`, `KJgsSFOSQv0`, `MIL2BK02X8A`, `vLnPwxZdW4Y`, `sWbUDq4S6Y8`, `DPqiIzK97K0`, `iSiyDHobXHA`).
+
+## Previous completed step — freeCodeCamp engineering track replaces Programming Advices
 
 1. Programming Advices is permanently removed from navigation, routes, data, progress, notes, tests, sitemap, scripts and live docs. Legacy stored `programmingadvices` progress and notes are preserved but ignored: they no longer inflate C++ and are no longer exported/imported.
 2. New track: 6 official freeCodeCamp.org courses / 33 lessons / 51 exam questions — electronics 7, C 4, C++ 4, Linux 8, Arduino 4, Linux device drivers 6; course exams 6×6 plus a 15-question final. Videos stay on YouTube; nothing was downloaded, re-hosted, scraped or transcribed.
@@ -13,11 +26,9 @@ Read in order: `docs/PROGRESS.md` (newest entry first) → this file. The sectio
 5. All 33 lessons and 51 questions are `reviewed:false` because captions were unavailable. Timestamps exist only for Electronics, Linux and Drivers; C, C++ and Arduino are full-video study units.
 6. Gates already green: `npx tsc --noEmit`; `npm run lint` (pre-existing warnings only); `npm run test:content -- --strict`; `npm run test:unit` 181/181; `npm run build` (2890 static pages); FCC E2E 8/8 desktop + 8/8 mobile; internal-links + 404 + phase1-routes 127/127 desktop.
 
-### Exact next action
+### freeCodeCamp live verification
 
-1. ~~Push `main` and verify Vercel~~ — done (2026-12-05, `main` @ `6f30984`): the five FCC routes and `/en/freecodecamp` return 200, `/programmingadvices` returns 404, and the exact credit is live on the hub, lesson, review, exam and landing pages.
-2. Human review: watch the six official videos, compare the 33 summaries and 51 questions, and flip `reviewed:true` only where correct.
-3. Optional: set `YOUTUBE_API_KEY` and verify `status.embeddable`, exact duration and public state for the seven official video ids (`zJ-LqeX_fLU`, `KJgsSFOSQv0`, `MIL2BK02X8A`, `vLnPwxZdW4Y`, `sWbUDq4S6Y8`, `DPqiIzK97K0`, `iSiyDHobXHA`).
+1. Done (2026-12-05, `main` @ `6f30984`): the five FCC routes and `/en/freecodecamp` return 200, `/programmingadvices` returns 404, and the exact credit is live on the hub, lesson, review, exam and landing pages.
 
 ---
 

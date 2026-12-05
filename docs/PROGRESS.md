@@ -5,6 +5,16 @@ Update after every task. If a session is interrupted, resume from here.
 
 **Updated**: 2026-12-05 · **Branch**: `main` (production, auto-deploys on push).
 
+## Editorial landing redesign — getartcraft-inspired (2026-12-05, done)
+
+1. Scope: `/landing` and `/en/landing` rebuilt around the dark editorial structure of getartcraft.com — structure and visual language only; every word, course, logo and icon is original ETM material. Routes, progress, notes, themes, the freeCodeCamp track and Terminal Lab are unchanged.
+2. Sections: giant `SiteLogo` wordmark hero with status bar, both taglines, start/about CTAs and a Maryam quote; platform stats; mono ticker; four track cards; a dense 19-course index plus a full-curriculum accent card; six features; an editorial religious band for both complete Islamic Studies courses; a five-item FAQ accordion; an 11-source credits grid plus an all-sources card; and a large final CTA.
+3. Header: `SiteHeader` keeps the normal app navigation everywhere else and renders a landing-only editorial nav (Curriculum, freeCodeCamp, Religious, Sources) plus a start CTA when `bare` is true. The exact freeCodeCamp credit stays in a `dir="ltr"` callout in the credits section.
+4. Type/theme: Archivo is the Latin display face (`--font-display`, Tailwind `font-display`, `.landing-display`); Arabic display headings stay on Cairo 900. Every colour resolves to the existing theme tokens, so dark/light/terminal/cozy and RTL/LTR keep working. The ticker stops under `prefers-reduced-motion`.
+5. Tests: `tests/e2e/banner.spec.ts` now covers the editorial hero (wordmark asset, avatar, both taglines, CTAs, theme accent, English, 390 px overflow); new `tests/e2e/landing.spec.ts` covers the tracks, course index, features, FAQ, every source, the exact FCC credit and English localization.
+6. Gates: `npm run typecheck` clean; `npm run lint` pre-existing warnings only; `npm run test:content -- --strict` PASS; `npm run test:unit` 181/181; `npm run build` PASS (2890 static pages); full `chromium-desktop` E2E 331/331; mobile-chrome banner/landing/islamic-studies 25 passed + 1 skipped; webkit banner/landing 9/9; axe `/landing` passed.
+7. Live verification (2026-12-05): `main` pushed at `06ec678`; `/landing` and `/en/landing` serve the new hero and course index, both carry the exact FCC credit, `/freecodecamp`, `/freecodecamp/fcc-el-01`, `/freecodecamp/review` and `/freecodecamp/exam/fcc-exam-final` return 200 with the credit, and `/programmingadvices` returns 404.
+
 ## freeCodeCamp engineering track — replaces Programming Advices (2026-12-05, done)
 
 1. Scope: Programming Advices is permanently removed from navigation, routes, data, progress, notes, tests, sitemap, scripts and live docs. Legacy stored `programmingadvices` progress/notes are preserved but ignored: PA events no longer inflate C++, and PA notes are no longer exported or imported.
