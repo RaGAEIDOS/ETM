@@ -87,11 +87,11 @@ export default function FreecodecampHubPage({ params }: { params: { locale: stri
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-      <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-emerald-500/[0.09] via-transparent to-cyan-500/[0.09] p-6 sm:p-10">
-        <p className="text-xs font-black uppercase tracking-[0.2em] text-emerald-400">
+      <section className="editorial-panel editorial-reveal relative overflow-hidden p-6 sm:p-10">
+        <p className="editorial-kicker">
           {c.eyebrow}
         </p>
-        <h1 className="mt-3 text-4xl font-black leading-tight text-white sm:text-6xl">
+        <h1 className="editorial-title mt-4 text-4xl text-white sm:text-6xl">
           {c.titleLead} <span className="text-emerald-300">{c.titleAccent}</span>
         </h1>
         <p className="mt-4 max-w-3xl text-sm leading-8 text-slate-300 sm:text-base">{c.intro}</p>
@@ -100,19 +100,19 @@ export default function FreecodecampHubPage({ params }: { params: { locale: stri
             href={FREECODECAMP_CHANNEL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-bold text-slate-200 hover:bg-white/10"
+            className="editorial-cta inline-flex items-center gap-2 border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-bold text-slate-200 hover:bg-white/10"
           >
             <Youtube className="h-4 w-4 text-rose-400" />
             {c.channel}
           </a>
           <span
-            className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-slate-500"
+            className="editorial-chip text-slate-500"
             dir="ltr"
           >
             @freecodecamp
           </span>
         </div>
-        <dl className="mt-7 grid max-w-2xl grid-cols-3 gap-3">
+        <dl className="editorial-grid mt-7 max-w-2xl grid-cols-3">
           {[
             { value: FREECODECAMP_COURSES.length, label: c.stats.courses },
             { value: FREECODECAMP_TOTAL_LESSONS, label: c.stats.lessons },
@@ -120,7 +120,7 @@ export default function FreecodecampHubPage({ params }: { params: { locale: stri
           ].map((item) => (
             <div
               key={item.label}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3"
+              className="px-4 py-3"
             >
               <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                 {item.label}

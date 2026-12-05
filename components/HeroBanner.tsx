@@ -79,7 +79,7 @@ export default function HeroBanner({ locale }: { locale: Locale }) {
     <section
       role="banner"
       aria-labelledby="hero-title"
-      className="relative overflow-hidden border-b border-white/5"
+      className="relative overflow-hidden border-b border-white/10"
     >
       <div className="hero-banner-glow pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="grid-bg pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
@@ -88,7 +88,7 @@ export default function HeroBanner({ locale }: { locale: Locale }) {
         data-testid="hero-grid"
         className="relative mx-auto grid max-w-7xl items-stretch gap-8 px-4 py-10 sm:px-6 md:grid-cols-[55%_45%] md:gap-0 md:py-0"
       >
-        <div className="relative z-10 flex flex-col justify-center py-2 md:min-h-[560px] md:py-16 md:pe-12">
+        <div className="relative z-10 flex flex-col justify-center py-2 md:min-h-[600px] md:py-16 md:pe-12">
           <div
             data-testid="hero-mobile-avatar"
             className="mx-auto mb-6 h-[120px] w-[120px] shrink-0 overflow-hidden rounded-full border border-cyan-400/40 bg-white/[0.04] shadow-lg shadow-cyan-500/10 md:hidden"
@@ -102,35 +102,42 @@ export default function HeroBanner({ locale }: { locale: Locale }) {
             />
           </div>
 
+          <p className="editorial-kicker">
+            <span>ETM</span>
+            <span className="editorial-kicker__slash" aria-hidden>
+              /
+            </span>
+            <span dir="ltr">EDUCATION TECHNOLOGY MARYAM</span>
+          </p>
+
           <h1
             id="hero-title"
-            className="font-mono text-[clamp(2rem,5vw,3.5rem)] font-black leading-none tracking-tight text-cyan-400"
+            className="editorial-title mt-5 text-4xl text-white sm:text-6xl"
           >
-            ETM
-            <span className="sr-only">
-              {" "}
-              — {TAGLINE_AR} / {TAGLINE_EN}
+            <span className="block" dir="rtl" lang="ar">
+              {TAGLINE_AR}
             </span>
+            <span
+              className="mt-3 block font-mono text-lg font-semibold tracking-tight text-cyan-300 sm:text-xl"
+              dir="ltr"
+              lang="en"
+            >
+              {TAGLINE_EN}
+            </span>
+            <span className="sr-only">ETM</span>
           </h1>
 
-          <p dir="rtl" lang="ar" className="mt-5 text-2xl font-black leading-snug text-white sm:text-3xl">
-            {TAGLINE_AR}
-          </p>
-          <p dir="ltr" lang="en" className="mt-2 text-base font-semibold text-slate-400 sm:text-lg">
-            {TAGLINE_EN}
-          </p>
-
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/curriculum"
-              className="group inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-6 py-3.5 font-bold text-ink-950 shadow-lg shadow-cyan-500/20 transition-colors hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950"
+              className="editorial-cta group inline-flex items-center gap-2 bg-cyan-400 px-6 py-3.5 font-bold text-ink-950 shadow-lg shadow-cyan-500/20 transition-colors hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950"
             >
               {copy.ctaStart}
               <ArrowLeft className="h-5 w-5 transition-transform ltr:rotate-180 ltr:group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
             </Link>
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950"
+              className="editorial-cta inline-flex items-center gap-2 border border-white/20 bg-white/5 px-6 py-3.5 font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950"
             >
               <Sparkles className="h-5 w-5 text-cyan-400" />
               {copy.ctaAbout}
@@ -138,7 +145,7 @@ export default function HeroBanner({ locale }: { locale: Locale }) {
           </div>
 
           <div
-            className="mt-8 flex max-w-md items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm"
+            className="mt-8 flex max-w-md items-start gap-3 border border-white/15 bg-white/[0.04] p-4 backdrop-blur-sm"
             dir={locale === "ar" ? "rtl" : "ltr"}
           >
             <span
@@ -159,7 +166,7 @@ export default function HeroBanner({ locale }: { locale: Locale }) {
               />
             </span>
             <div className="min-w-0">
-              <div className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-400">
+              <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-400">
                 {copy.quoteLabel}
               </div>
               <HeroQuote quotes={quotes} />
@@ -167,8 +174,8 @@ export default function HeroBanner({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="relative hidden min-h-[420px] md:block md:min-h-[560px]" aria-hidden="true">
-          <div className="hero-banner-frame absolute inset-y-6 end-0 start-6 overflow-hidden rounded-3xl border border-white/10 bg-ink-900/40">
+        <div className="relative hidden min-h-[420px] md:block md:min-h-[600px]" aria-hidden="true">
+          <div className="hero-banner-frame absolute inset-y-6 end-0 start-6 overflow-hidden border border-white/15 bg-ink-900/40">
             <AssetPicture
               asset={MASCOT_ASSETS.banner}
               sizes="(min-width: 768px) 45vw, 100vw"

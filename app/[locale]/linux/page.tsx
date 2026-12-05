@@ -131,12 +131,12 @@ export default function LinuxHubPage({ params }: { params: { locale: string } })
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-12">
       {/* Hero */}
-      <div className="mx-auto mb-10 max-w-3xl text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-sm font-bold text-amber-300">
+      <header className="editorial-panel editorial-reveal mx-auto mb-10 max-w-3xl p-6 text-center sm:p-10">
+        <span className="editorial-chip border-amber-500/30 text-amber-300">
           <Terminal className="h-4 w-4" />
           {c.eyebrow}
         </span>
-        <h1 className="mt-5 text-4xl sm:text-6xl font-black leading-tight text-white">
+        <h1 className="editorial-title mt-5 text-4xl text-white sm:text-6xl">
           {c.titleLead}{" "}
           <span className="gradient-text">{c.titleAccent}</span>
         </h1>
@@ -151,7 +151,7 @@ export default function LinuxHubPage({ params }: { params: { locale: string } })
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-400">
           {c.whatToDo.map((item) => (
-            <span key={item} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
+            <span key={item} className="editorial-chip">
               <CheckCircle2 className="h-3.5 w-3.5 text-amber-400" />
               {item}
             </span>
@@ -162,14 +162,14 @@ export default function LinuxHubPage({ params }: { params: { locale: string } })
             href={LINUXTOPA_CHANNEL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-bold text-slate-200 hover:bg-white/10 hover:text-white"
+            className="editorial-cta inline-flex items-center gap-2 border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-bold text-slate-200 hover:bg-white/10 hover:text-white"
           >
             <PlayCircle className="h-5 w-5 text-amber-400" />
             {c.channel}
             <ExternalLink className="h-4 w-4" />
           </a>
         </div>
-      </div>
+      </header>
 
       {/* Continue where you left off */}
       <div className="mb-10">
@@ -187,7 +187,7 @@ export default function LinuxHubPage({ params }: { params: { locale: string } })
           {locale === "ar" ? "مساران للتعلّم" : "Two learning paths"}
         </h2>
         <div className="grid gap-4 lg:grid-cols-2">
-          <div className="rounded-2xl border border-sky-500/20 bg-white/[0.02] p-5">
+          <div className="editorial-card editorial-card--static border-sky-500/20 p-5">
             <p className="text-xs font-black uppercase tracking-widest text-sky-400">
               {locale === "ar" ? "مبتدئ" : "Beginner"}
             </p>
@@ -206,7 +206,7 @@ export default function LinuxHubPage({ params }: { params: { locale: string } })
               </li>
             </ul>
           </div>
-          <div className="rounded-2xl border border-violet-500/20 bg-white/[0.02] p-5">
+          <div className="editorial-card editorial-card--static border-violet-500/20 p-5">
             <p className="text-xs font-black uppercase tracking-widest text-violet-400">
               {locale === "ar" ? "متقدم" : "Advanced"}
             </p>
@@ -216,7 +216,7 @@ export default function LinuxHubPage({ params }: { params: { locale: string } })
             </Link>
           </div>
         </div>
-        <div className="mt-4 rounded-2xl border border-amber-500/20 bg-amber-500/[0.06] p-5">
+        <div className="editorial-card editorial-card--static mt-4 border-amber-500/20 bg-amber-500/[0.06] p-5">
           <p className="text-sm font-black text-amber-100">
             {locale === "ar" ? "المسار المقترح" : "Suggested path"}
           </p>
@@ -230,9 +230,9 @@ export default function LinuxHubPage({ params }: { params: { locale: string } })
 
       {/* The course card */}
       <h2 className="mb-5 text-2xl font-black text-white">{c.coursesTitle}</h2>
-      <div className="rounded-2xl border border-white/10 bg-ink-900/60 p-6 transition-all hover:border-amber-500/25">
+      <div className="editorial-card editorial-card--static p-6">
         {linuxVideos[0] && (
-          <div className="-mx-6 -mt-6 mb-4 overflow-hidden rounded-t-2xl border-b border-white/5 bg-black">
+          <div className="-mx-6 -mt-6 mb-4 overflow-hidden border-b border-white/10 bg-black">
             <YouTubeThumbnail
               youtubeId={linuxVideos[0].youtubeId}
               alt={course.title}

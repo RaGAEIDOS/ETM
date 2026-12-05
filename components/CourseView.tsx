@@ -54,63 +54,82 @@ export default function CourseView({
 
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-10">
-      <nav className="flex flex-wrap items-center gap-1.5 text-sm text-slate-500 mb-6">
-        <Link href="/curriculum" className="hover:text-cyan-300">
+      <nav className="mb-6 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+        <Link href="/curriculum" className="editorial-link hover:text-cyan-300">
           {c.curriculum}
         </Link>
         <ChevronLeft className="h-3.5 w-3.5 rtl:rotate-180" />
-        <Link href={`/learn/${stage.id}`} className="hover:text-cyan-300">
+        <Link
+          href={`/learn/${stage.id}`}
+          className="editorial-link hover:text-cyan-300"
+        >
           {stageName}
         </Link>
         <ChevronLeft className="h-3.5 w-3.5 rtl:rotate-180" />
         <span className="text-slate-300">{courseTitle}</span>
       </nav>
 
-      <header className="rounded-2xl border border-white/10 bg-gradient-to-l from-cyan-500/[0.08] to-violet-500/[0.08] p-8">
-        <div className="flex flex-wrap items-center gap-2">
+      <header className="editorial-panel editorial-reveal p-6 sm:p-10">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
+          <p className="editorial-kicker">
+            <span>COURSE</span>
+            <span className="editorial-kicker__slash" aria-hidden>
+              /
+            </span>
+            <span dir="ltr">{stage.nameEn}</span>
+          </p>
+          <span className="editorial-chip border-cyan-500/30 text-cyan-300">
+            {formatNumber(percent)}% {c.complete}
+          </span>
+        </div>
+
+        <div className="mt-7 flex flex-wrap items-center gap-2">
           <span
-            className={`rounded-full bg-gradient-to-l ${stage.color} px-3 py-1 text-xs font-bold text-ink-950`}
+            className={`inline-flex items-center gap-1.5 bg-gradient-to-l ${stage.color} px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-ink-950`}
           >
             {stageName}
           </span>
-          <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1 text-xs text-slate-400">
+          <span className="editorial-chip">
             {c.lessons(formatNumber(course.lessons.length))}
           </span>
-          <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1 text-xs text-slate-400">
+          <span className="editorial-chip">
             {c.minutes(formatNumber(totalMinutes))}
           </span>
         </div>
+
         <h1
-          className="mt-4 text-3xl sm:text-4xl font-black text-white"
+          className="editorial-title mt-6 text-4xl text-white sm:text-5xl"
           dir={isAr ? "rtl" : undefined}
         >
           {courseTitle}
         </h1>
         {isAr && (
-          <p className="mt-1 text-sm font-mono text-slate-500" dir="ltr">
+          <p className="mt-2 font-mono text-xs text-slate-500" dir="ltr">
             {course.titleEn}
           </p>
         )}
-        <p className="mt-4 text-lg text-slate-300 leading-8 max-w-3xl" dir="rtl">
+        <p
+          className="mt-5 max-w-3xl text-base leading-8 text-slate-300"
+          dir="rtl"
+        >
           {course.description}
         </p>
 
-        <div className="mt-6 flex items-center gap-4">
-          <div className="h-2 flex-1 max-w-xs rounded-full bg-white/10 overflow-hidden">
-            <div
-              className="h-full rounded-full bg-gradient-to-l from-cyan-400 to-violet-500 transition-all"
-              style={{ width: `${percent}%` }}
-            />
+        <div className="mt-7 flex items-center gap-4">
+          <div className="editorial-progress h-2 max-w-xs flex-1">
+            <span style={{ width: `${percent}%` }} />
           </div>
-          <span className="text-sm font-bold text-cyan-300 tabular-nums">
+          <span className="font-mono text-xs font-bold tabular-nums text-cyan-300">
             {formatNumber(percent)}%
           </span>
-          <span className="text-sm text-slate-400">{c.complete}</span>
+          <span className="text-xs text-slate-400">{c.complete}</span>
         </div>
 
         {course.sources.length > 0 && (
-          <div className="mt-6">
-            <h3 className="text-sm font-bold text-slate-400 mb-2">{c.sources}</h3>
+          <div className="mt-7">
+            <h3 className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">
+              {c.sources}
+            </h3>
             <div className="flex flex-wrap gap-2">
               {course.sources.map((s) => (
                 <a
@@ -118,7 +137,7 @@ export default function CourseView({
                   href={s.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-slate-300 hover:text-cyan-300 hover:border-cyan-500/30 transition-colors"
+                  className="inline-flex items-center gap-1.5 border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-slate-300 transition-colors hover:border-cyan-500/30 hover:text-cyan-300"
                 >
                   <ExternalLink className="h-3 w-3" />
                   {s.name}
@@ -129,17 +148,17 @@ export default function CourseView({
         )}
       </header>
 
-      <div className="mt-8 space-y-3">
+      <div className="mt-8 border border-white/15">
         {course.lessons.map((lesson, i) => {
           const completed = ready && isDone(lesson.id);
           return (
             <Link
               key={lesson.id}
               href={`/learn/${stage.id}/${course.id}/${lesson.id}`}
-              className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-5 hover:border-cyan-500/30 hover:bg-white/[0.05] transition-all"
+              className="editorial-row group flex items-center gap-4 border-b border-white/10 px-4 py-4 last:border-b-0 hover:bg-white/[0.04] sm:px-6"
             >
               <span
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-black ${
+                className={`flex h-10 w-10 shrink-0 items-center justify-center font-mono text-xs font-black ${
                   completed
                     ? "bg-emerald-500/15 text-emerald-300"
                     : "bg-white/5 text-slate-400"
@@ -147,22 +166,25 @@ export default function CourseView({
               >
                 {completed ? <CheckCircle2 className="h-5 w-5" /> : formatNumber(i + 1)}
               </span>
-              <span className="flex-1 min-w-0">
+              <span className="min-w-0 flex-1">
                 <span
-                  className="block font-bold text-white group-hover:text-cyan-300 transition-colors"
+                  className="block font-bold text-white transition-colors group-hover:text-cyan-300"
                   dir={isAr ? "rtl" : undefined}
                 >
                   {isAr ? lesson.title : lesson.titleEn}
                 </span>
-                <span className="mt-0.5 block text-sm text-slate-500 leading-6 line-clamp-1" dir="rtl">
+                <span
+                  className="mt-0.5 block line-clamp-1 text-sm leading-6 text-slate-500"
+                  dir="rtl"
+                >
                   {lesson.description}
                 </span>
               </span>
-              <span className="hidden sm:flex items-center gap-1 text-xs text-slate-500 shrink-0">
+              <span className="hidden shrink-0 items-center gap-1 font-mono text-[10px] uppercase tracking-[0.1em] text-slate-500 sm:flex">
                 <Clock className="h-3.5 w-3.5" />
                 {c.duration(formatNumber(durationMinutes(lesson.duration)))}
               </span>
-              <PlayCircle className="h-5 w-5 shrink-0 text-slate-600 group-hover:text-cyan-400 transition-colors" />
+              <PlayCircle className="h-5 w-5 shrink-0 text-slate-600 transition-colors group-hover:text-cyan-400" />
             </Link>
           );
         })}

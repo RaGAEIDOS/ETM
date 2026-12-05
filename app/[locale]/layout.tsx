@@ -150,7 +150,11 @@ export default function LocaleLayout({ children, params }: Props) {
           <MaryamProvider>
             <AuthProvider>
               <SiteHeader />
-              <main className="min-h-screen">{children}</main>
+              <div className="site-atmosphere" aria-hidden="true">
+                <span className="site-aurora site-aurora--a" />
+                <span className="site-aurora site-aurora--b" />
+              </div>
+              <main className="site-main min-h-screen">{children}</main>
               <SiteFooter />
               <Pomodoro />
             </AuthProvider>

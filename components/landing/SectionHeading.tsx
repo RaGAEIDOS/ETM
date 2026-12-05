@@ -4,11 +4,13 @@ type Props = {
   /** Two-digit section number, e.g. "01". */
   index: string;
   label: string;
-  title: string;
+  title: ReactNode;
   lead?: string;
   id?: string;
   action?: ReactNode;
   accent?: "cyan" | "amber";
+  /** Heading level. Page headers use h1; landing sections keep h2. */
+  as?: "h1" | "h2";
 };
 
 /**
@@ -24,6 +26,7 @@ export default function SectionHeading({
   id,
   action,
   accent = "cyan",
+  as: Heading = "h2",
 }: Props) {
   const accentClass = accent === "amber" ? "text-amber-300" : "text-cyan-400";
 
@@ -39,12 +42,12 @@ export default function SectionHeading({
           </span>
           {label}
         </p>
-        <h2
+        <Heading
           id={id}
           className="landing-display mt-4 text-4xl text-white sm:text-5xl lg:text-6xl"
         >
           {title}
-        </h2>
+        </Heading>
         {lead ? (
           <p className="mt-4 max-w-2xl text-base leading-8 text-slate-400">
             {lead}

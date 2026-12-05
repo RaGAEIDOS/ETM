@@ -103,13 +103,13 @@ export default function AnahrHubPage({ params }: { params: { locale: string } })
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-cyan-500/[0.09] via-transparent to-violet-500/[0.09] p-6 sm:p-10">
+      <section className="editorial-panel editorial-reveal relative overflow-hidden p-6 sm:p-10">
         <div
           aria-hidden
           className="pointer-events-none absolute -top-24 -end-24 h-64 w-64 rounded-full bg-cyan-400/10 blur-3xl"
         />
-        <p className="text-xs font-black uppercase tracking-[0.2em] text-cyan-400">{c.eyebrow}</p>
-        <h1 className="mt-3 text-4xl font-black leading-tight text-white sm:text-6xl">
+        <p className="editorial-kicker">{c.eyebrow}</p>
+        <h1 className="editorial-title mt-4 text-4xl text-white sm:text-6xl">
           {c.titleLead} <span className="text-cyan-300">{c.titleAccent}</span>
           <span className="ms-3 align-middle font-mono text-lg font-bold text-slate-500" dir="ltr">
             @anaHr
@@ -122,17 +122,17 @@ export default function AnahrHubPage({ params }: { params: { locale: string } })
             href={ANAHR_CHANNEL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-bold text-slate-200 hover:bg-white/10"
+            className="editorial-cta inline-flex items-center gap-2 border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-bold text-slate-200 hover:bg-white/10"
           >
             <Youtube className="h-4 w-4 text-rose-400" />
             {c.channel}
           </a>
-          <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-slate-500" dir="ltr">
+          <span className="editorial-chip text-slate-500" dir="ltr">
             {ANAHR_CHANNEL_ID}
           </span>
         </div>
 
-        <dl className="mt-7 grid max-w-2xl grid-cols-3 gap-3">
+        <dl className="editorial-grid mt-7 max-w-2xl grid-cols-3">
           {[
             { value: ANAHR_PLAYLISTS.length, label: c.stats.playlists },
             { value: ANAHR_TOTAL_LISTED_VIDEOS, label: c.stats.videos },
@@ -140,7 +140,7 @@ export default function AnahrHubPage({ params }: { params: { locale: string } })
           ].map((item) => (
             <div
               key={item.label}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3"
+              className="px-4 py-3"
             >
               <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                 {item.label}
@@ -153,7 +153,7 @@ export default function AnahrHubPage({ params }: { params: { locale: string } })
         </dl>
       </section>
 
-      <p className="mt-4 rounded-2xl border border-amber-500/20 bg-amber-500/[0.06] px-5 py-4 text-xs leading-7 text-amber-100">
+      <p className="editorial-card editorial-card--static mt-4 border-amber-500/20 px-5 py-4 text-xs leading-7 text-amber-100">
         {c.pilot}
       </p>
 

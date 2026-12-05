@@ -221,25 +221,25 @@ export default function GuidePage({
 
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-12">
-      <div className="text-center max-w-2xl mx-auto">
-        <div className="flex justify-center mb-4">
+      <header className="editorial-panel editorial-reveal mx-auto max-w-2xl p-6 text-center sm:p-10">
+        <div className="mb-4 flex justify-center">
           <MaryamAvatar size={88} />
         </div>
-        <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-sm font-bold text-cyan-300">
+        <span className="editorial-chip border-cyan-500/30 text-cyan-300">
           <GraduationCap className="h-4 w-4" />
           {c.badge}
         </span>
-        <h1 className="mt-5 text-3xl sm:text-5xl font-black text-white leading-tight">
+        <h1 className="editorial-title mt-5 text-4xl text-white sm:text-5xl">
           {c.titleLead} <span className="gradient-text">{c.titleHighlight}</span>
         </h1>
-        <p className="mt-4 text-slate-400 leading-8 text-base sm:text-lg">
+        <p className="mt-4 text-base leading-8 text-slate-400 sm:text-lg">
           {c.intro1} <b className="text-white">{c.name}</b>
           {c.intro2}
         </p>
-      </div>
+      </header>
 
       {/* quick start */}
-      <div className="mt-10 rounded-2xl border border-white/10 bg-ink-900/60 p-6 sm:p-8">
+      <div className="editorial-card editorial-card--static mt-10 p-6 sm:p-8">
         <h2 className="font-black text-white flex items-center gap-2">
           <Sparkles className="h-5 w-5 text-cyan-400" />
           {c.quickStartTitle}
@@ -256,7 +256,7 @@ export default function GuidePage({
         </ol>
         <Link
           href="/curriculum"
-          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-cyan-400 to-violet-500 px-6 py-3 font-bold text-ink-950"
+          className="editorial-cta mt-6 inline-flex items-center gap-2 bg-gradient-to-l from-cyan-400 to-violet-500 px-6 py-3 font-bold text-ink-950"
         >
           {c.startLesson} <ArrowLeft className="h-4 w-4 ltr:rotate-180" />
         </Link>
@@ -267,10 +267,10 @@ export default function GuidePage({
         {SECTIONS.map((s) => (
           <div
             key={s.title.en}
-            className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 hover:border-white/20 transition-colors"
+            className="editorial-card p-6"
           >
             <span
-              className={`inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${s.color} text-ink-950`}
+              className={`inline-flex h-11 w-11 items-center justify-center bg-gradient-to-br ${s.color} text-ink-950`}
             >
               <s.icon className="h-5 w-5" />
             </span>
@@ -289,22 +289,22 @@ export default function GuidePage({
       </div>
 
       {/* bottom cta */}
-      <div className="mt-10 rounded-2xl border border-white/10 bg-gradient-to-l from-cyan-500/10 to-violet-500/10 p-8 text-center">
-        <CheckCircle2 className="h-10 w-10 text-cyan-400 mx-auto" />
+      <div className="editorial-panel mt-10 p-8 text-center">
+        <CheckCircle2 className="mx-auto h-10 w-10 text-cyan-400" />
         <h2 className="mt-3 text-2xl font-black text-white">{c.bottomTitle}</h2>
-        <p className="mt-2 text-slate-400 max-w-xl mx-auto leading-7">
+        <p className="mx-auto mt-2 max-w-xl leading-7 text-slate-400">
           {c.bottomBody}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             href="/curriculum"
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-cyan-400 to-violet-500 px-6 py-3 font-bold text-ink-950"
+            className="editorial-cta inline-flex items-center gap-2 bg-gradient-to-l from-cyan-400 to-violet-500 px-6 py-3 font-bold text-ink-950"
           >
             {c.startLearning} <ArrowLeft className="h-4 w-4 ltr:rotate-180" />
           </Link>
           <Link
             href="/dashboard"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 font-bold text-white hover:bg-white/10"
+            className="editorial-cta inline-flex items-center gap-2 border border-white/15 bg-white/5 px-6 py-3 font-bold text-white hover:bg-white/10"
           >
             <LayoutDashboard className="h-4 w-4" /> {c.goDashboard}
           </Link>

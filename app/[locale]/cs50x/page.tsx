@@ -113,12 +113,12 @@ export default function Cs50xHubPage({ params }: { params: { locale: string } })
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-12">
       {/* Hero */}
-      <div className="max-w-3xl mx-auto text-center mb-10">
-        <span className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1.5 text-sm font-bold text-rose-300">
+      <header className="editorial-panel editorial-reveal mx-auto mb-10 max-w-3xl p-6 text-center sm:p-10">
+        <span className="editorial-chip border-rose-500/30 text-rose-300">
           <GraduationCap className="h-4 w-4" />
           {c.eyebrow}
         </span>
-        <h1 className="mt-5 text-4xl sm:text-6xl font-black text-white leading-tight">
+        <h1 className="editorial-title mt-5 text-4xl text-white sm:text-6xl">
           {c.titleLead}{" "}
           <span className="gradient-text">{c.titleAccent}</span>
         </h1>
@@ -126,16 +126,18 @@ export default function Cs50xHubPage({ params }: { params: { locale: string } })
         <p className="mt-3 font-mono text-sm font-bold text-rose-300">
           {c.catalogue(CS50X_LECTURES.length, hours)}
         </p>
-        <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-400">
-          <Sparkles className="h-3.5 w-3.5 text-amber-400" />
-          {c.free}
+        <div className="mt-4 inline-flex items-center gap-2">
+          <span className="editorial-chip border-white/10 text-slate-400">
+            <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+            {c.free}
+          </span>
         </div>
-        <p className="mx-auto mt-3 max-w-2xl rounded-xl border border-amber-500/20 bg-amber-500/[0.06] px-4 py-2 text-xs leading-6 text-amber-200/90">
+        <p className="mx-auto mt-3 max-w-2xl border border-amber-500/20 bg-amber-500/[0.06] px-4 py-2 text-xs leading-6 text-amber-200/90">
           {c.pilot}
         </p>
         <ul className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-400">
           {c.whatToDo.map((item) => (
-            <li key={item} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
+            <li key={item} className="editorial-chip">
               <CheckCircle2 className="h-3.5 w-3.5 text-rose-400" />
               {item}
             </li>
@@ -146,7 +148,7 @@ export default function Cs50xHubPage({ params }: { params: { locale: string } })
             href={CS50X_OFFICIAL_SITE}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-bold text-slate-200 hover:text-white hover:bg-white/10"
+            className="editorial-cta inline-flex items-center gap-2 border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-bold text-slate-200 hover:bg-white/10 hover:text-white"
           >
             <Globe className="h-5 w-5 text-rose-400" />
             {c.official}
@@ -156,7 +158,7 @@ export default function Cs50xHubPage({ params }: { params: { locale: string } })
             href={CS50X_PLAYLIST_URL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-bold text-slate-200 hover:text-white hover:bg-white/10"
+            className="editorial-cta inline-flex items-center gap-2 border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-bold text-slate-200 hover:bg-white/10 hover:text-white"
           >
             <ListVideo className="h-5 w-5 text-rose-400" />
             {c.playlist}
@@ -166,13 +168,13 @@ export default function Cs50xHubPage({ params }: { params: { locale: string } })
             href={CS50X_CHANNEL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-slate-500 hover:text-slate-300"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-slate-500 hover:text-slate-300"
           >
             {CS50X_CHANNEL_HANDLE}
             <ExternalLink className="h-4 w-4" />
           </a>
         </div>
-      </div>
+      </header>
 
       {/* Continue where you left off */}
       <div className="mb-8">

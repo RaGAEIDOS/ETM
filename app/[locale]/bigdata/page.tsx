@@ -61,27 +61,27 @@ export default function BigdataHubPage({ params }: { params: { locale: string } 
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-      <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-cyan-500/[0.09] via-transparent to-violet-500/[0.09] p-6 sm:p-10">
-        <p className="text-xs font-black uppercase tracking-[0.2em] text-cyan-400">{c.eyebrow}</p>
-        <h1 className="mt-3 text-4xl font-black leading-tight text-white sm:text-6xl">
+      <section className="editorial-panel editorial-reveal relative overflow-hidden p-6 sm:p-10">
+        <p className="editorial-kicker">{c.eyebrow}</p>
+        <h1 className="editorial-title mt-4 text-4xl text-white sm:text-6xl">
           {c.titleLead} <span className="text-cyan-300">{c.titleAccent}</span>
           <span className="ms-3 align-middle font-mono text-lg font-bold text-slate-500" dir="ltr">@bigdata4756</span>
         </h1>
         <p className="mt-4 max-w-3xl text-sm leading-8 text-slate-300 sm:text-base">{c.intro}</p>
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          <a href={BIGDATA_CHANNEL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-bold text-slate-200 hover:bg-white/10">
+          <a href={BIGDATA_CHANNEL} target="_blank" rel="noreferrer" className="editorial-cta inline-flex items-center gap-2 border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-bold text-slate-200 hover:bg-white/10">
             <Youtube className="h-4 w-4 text-rose-400" />
             {c.channel}
           </a>
-          <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-slate-500" dir="ltr">{BIGDATA_CHANNEL_ID}</span>
+          <span className="editorial-chip text-slate-500" dir="ltr">{BIGDATA_CHANNEL_ID}</span>
         </div>
-        <dl className="mt-7 grid max-w-2xl grid-cols-3 gap-3">
+        <dl className="editorial-grid mt-7 max-w-2xl grid-cols-3">
           {[
             { value: BIGDATA_PLAYLISTS.length, label: c.stats.playlists },
             { value: BIGDATA_TOTAL_LISTED_VIDEOS, label: c.stats.videos },
             { value: BIGDATA_VIDEOS.length, label: c.stats.ready },
           ].map((item) => (
-            <div key={item.label} className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
+            <div key={item.label} className="px-4 py-3">
               <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-500">{item.label}</dt>
               <dd className="mt-1 text-2xl font-black text-white" dir="ltr">{formatNumber(item.value)}</dd>
             </div>
@@ -89,7 +89,7 @@ export default function BigdataHubPage({ params }: { params: { locale: string } 
         </dl>
       </section>
 
-      <p className="mt-4 rounded-2xl border border-amber-500/20 bg-amber-500/[0.06] px-5 py-4 text-xs leading-7 text-amber-100">{c.pilot}</p>
+      <p className="editorial-card editorial-card--static mt-4 border-amber-500/20 px-5 py-4 text-xs leading-7 text-amber-100">{c.pilot}</p>
 
       <Link href={localePath(locale, "/bigdata/review")} className="group mt-6 flex items-center gap-4 rounded-2xl border border-violet-500/20 bg-gradient-to-l from-violet-500/[0.08] to-emerald-500/[0.05] p-5 transition-colors hover:border-violet-400/40">
         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-violet-500/15 text-violet-300"><RefreshCw className="h-6 w-6" /></span>

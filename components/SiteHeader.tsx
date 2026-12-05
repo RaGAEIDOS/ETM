@@ -136,8 +136,8 @@ export default function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b ${
-        bare ? "border-white/15 bg-ink-950/90 backdrop-blur-xl" : "glass border-white/5"
+      className={`site-header sticky top-0 z-50 border-b ${
+        bare ? "border-white/15" : "border-white/10"
       }`}
     >
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6">

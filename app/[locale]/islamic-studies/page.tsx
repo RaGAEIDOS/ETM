@@ -116,39 +116,39 @@ export default function IslamicStudiesPage({ params }: { params: { locale: strin
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-      <header className="rounded-3xl border border-amber-500/20 bg-gradient-to-br from-amber-500/[0.08] via-ink-900/60 to-cyan-500/[0.06] p-6 sm:p-8">
+      <header className="editorial-panel editorial-reveal p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[11px] font-black text-amber-200">
+            <span className="editorial-chip border-amber-500/30 text-amber-200">
               <MoonStar className="h-3.5 w-3.5" aria-hidden />
               {c.badge}
             </span>
-            <h1 className="mt-4 text-3xl font-black text-white sm:text-4xl">
+            <h1 className="editorial-title mt-4 text-4xl text-white sm:text-5xl">
               {c.titleLead} <span className="gradient-text">{c.titleAccent}</span>
             </h1>
             <p className="mt-4 text-sm leading-8 text-slate-300" dir="auto">
               {c.intro}
             </p>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-center">
+          <div className="editorial-card editorial-card--static p-4 text-center">
             <p dir="ltr" className="font-mono text-3xl font-black text-white">
               {formatNumber(religiousCourses.length)}
             </p>
             <p className="mt-1 text-xs text-slate-400">
               {c.courses(formatNumber(religiousCourses.length))}
             </p>
-            <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-1 text-[11px] font-bold text-amber-200">
+            <p className="editorial-chip mt-2 border-amber-500/20 text-amber-200">
               <GraduationCap className="h-3.5 w-3.5" aria-hidden />
               {lessonCount > 0
                 ? c.lessons(formatNumber(lessonCount))
                 : c.soon}
             </p>
-            <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-cyan-500/10 px-2.5 py-1 text-[11px] font-bold text-cyan-200">
+            <p className="editorial-chip mt-1 border-cyan-500/20 text-cyan-200">
               <Layers className="h-3.5 w-3.5" aria-hidden />
               {c.categories(formatNumber(RELIGIOUS_CATEGORIES.length))}
             </p>
             {pdfCount > 0 && (
-              <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-200">
+              <p className="editorial-chip mt-1 border-emerald-500/20 text-emerald-200">
                 <FileText className="h-3.5 w-3.5" aria-hidden />
                 {c.pdfs(formatNumber(pdfCount))}
               </p>
@@ -171,9 +171,9 @@ export default function IslamicStudiesPage({ params }: { params: { locale: strin
             return (
               <div
                 key={item.title}
-                className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"
+                className="editorial-card p-5"
               >
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-ink-950">
+                <span className="inline-flex h-10 w-10 items-center justify-center bg-gradient-to-br from-amber-400 to-orange-500 text-ink-950">
                   <Icon className="h-5 w-5" aria-hidden />
                 </span>
                 <h3 className="mt-3 text-sm font-black text-white">{item.title}</h3>
@@ -184,7 +184,7 @@ export default function IslamicStudiesPage({ params }: { params: { locale: strin
         </div>
       </section>
 
-      <section className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+      <section className="editorial-card editorial-card--static mt-8 p-5">
         <h2 className="flex items-center gap-2 text-sm font-black text-white">
           <ShieldCheck className="h-5 w-5 text-emerald-400" aria-hidden />
           {c.honestyTitle}

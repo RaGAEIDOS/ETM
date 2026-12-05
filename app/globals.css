@@ -798,3 +798,530 @@ kbd {
 .token.preprocessor {
   color: rgb(var(--color-danger));
 }
+
+/* ==========================================================================
+   Site-wide editorial system
+   --------------------------------------------------------------------------
+   The guest landing established the visual language (giant display type,
+   mono labels, hairline borders, dense grids, restrained motion). These
+   primitives carry that language into every section and lesson while staying
+   theme-token driven, so dark / light / terminal / cozy all keep working.
+   ========================================================================== */
+
+:root {
+  --editorial-line: rgb(var(--color-text-primary) / 0.14);
+  --editorial-line-strong: rgb(var(--color-text-primary) / 0.3);
+  --editorial-surface: rgb(var(--color-surface) / 0.9);
+  --editorial-surface-2: rgb(var(--color-surface-2) / 0.72);
+}
+
+/* Fixed atmosphere: a slowly drifting technical grid plus two soft accent
+   auroras. Content sits above it; it never intercepts pointer events. */
+.site-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.site-atmosphere::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background-image:
+    linear-gradient(to right, rgb(var(--color-text-primary) / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--color-text-primary) / 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 62% at 50% 0%, #000 0%, transparent 76%);
+  mask-image: radial-gradient(ellipse 80% 62% at 50% 0%, #000 0%, transparent 76%);
+  animation: editorial-grid-drift 80s linear infinite;
+}
+
+.site-aurora {
+  position: absolute;
+  width: 52vw;
+  height: 52vw;
+  min-width: 420px;
+  min-height: 420px;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.5;
+  will-change: transform;
+}
+
+.site-aurora--a {
+  top: -20vw;
+  inset-inline-start: -14vw;
+  background: radial-gradient(circle at center, rgb(var(--color-accent) / 0.18), transparent 66%);
+  animation: editorial-aurora-a 34s ease-in-out infinite alternate;
+}
+
+.site-aurora--b {
+  bottom: -24vw;
+  inset-inline-end: -12vw;
+  background: radial-gradient(circle at center, rgb(var(--color-accent-2) / 0.14), transparent 66%);
+  animation: editorial-aurora-b 42s ease-in-out infinite alternate;
+}
+
+html[data-theme="light"] .site-aurora {
+  opacity: 0.32;
+}
+
+html[data-theme="terminal"] .site-aurora {
+  opacity: 0.38;
+}
+
+html[data-theme="cozy"] .site-aurora {
+  opacity: 0.46;
+}
+
+.site-main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Header: glass over the atmosphere, with a moving accent hairline. */
+.site-header {
+  background-color: rgb(var(--color-bg) / 0.78);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--color-accent) / 0.7),
+    rgb(var(--color-accent-2) / 0.55),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: editorial-header-line 16s linear infinite;
+}
+
+/* Display typography is applied broadly, but utilities such as font-mono win
+   because the rule lives inside :where() (zero specificity). */
+:where(.site-main h1, .site-main h2) {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.03;
+  text-wrap: balance;
+}
+
+html[lang="ar"] :where(.site-main h1:not([class*="font-mono"]), .site-main h2:not([class*="font-mono"])) {
+  font-family: var(--font-body);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1.18;
+}
+
+/* Every page headline gets the same short accent rule, centered when the
+   surrounding hero is centered. The landing and home heroes are excluded
+   because they carry their own composition. */
+:where(.site-main h1:not(.landing-display):not(#hero-title))::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 1.1rem;
+  background: linear-gradient(90deg, rgb(var(--color-accent)), rgb(var(--color-accent-2)));
+}
+
+:where(.site-main .text-center h1:not(.landing-display))::after {
+  margin-inline: auto;
+}
+
+.editorial-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+html[lang="ar"] .editorial-title {
+  font-family: var(--font-body);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1.16;
+}
+
+.editorial-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: rgb(var(--color-accent));
+}
+
+.editorial-kicker__slash {
+  color: rgb(var(--color-text-subtle));
+}
+
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--color-accent) / 0.55),
+    rgb(var(--color-text-primary) / 0.1) 45%,
+    transparent
+  );
+}
+
+html[dir="rtl"] .editorial-rule {
+  background: linear-gradient(
+    270deg,
+    rgb(var(--color-accent) / 0.55),
+    rgb(var(--color-text-primary) / 0.1) 45%,
+    transparent
+  );
+}
+
+/* Cards: hairline frame, paper-like surface, accent line that draws on hover,
+   and a restrained lift. Use --static to opt out of motion. */
+.editorial-card {
+  position: relative;
+  border: 1px solid var(--editorial-line);
+  background: linear-gradient(155deg, var(--editorial-surface), var(--editorial-surface-2));
+  transition:
+    transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 350ms ease,
+    box-shadow 350ms ease,
+    background-color 350ms ease;
+}
+
+.editorial-card::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgb(var(--color-accent)), rgb(var(--color-accent-2)));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+
+html[dir="rtl"] .editorial-card::before {
+  transform-origin: right;
+}
+
+.editorial-card:hover {
+  transform: translateY(-3px);
+  border-color: rgb(var(--color-accent) / 0.42);
+  box-shadow: 0 28px 60px -40px rgb(var(--color-accent) / 0.55);
+}
+
+.editorial-card:hover::before {
+  transform: scaleX(1);
+}
+
+.editorial-card--static:hover {
+  transform: none;
+}
+
+.editorial-card--static::before {
+  display: none;
+}
+
+.editorial-panel {
+  position: relative;
+  border: 1px solid var(--editorial-line);
+  background:
+    radial-gradient(ellipse 70% 90% at 0% 0%, rgb(var(--color-accent) / 0.09), transparent 62%),
+    radial-gradient(ellipse 60% 80% at 100% 100%, rgb(var(--color-accent-2) / 0.07), transparent 64%),
+    var(--editorial-surface);
+}
+
+/* Dense hairline grid used for indexes and course lists. Children paint their
+   own background, leaving the parent colour as the 1px rule. */
+.editorial-grid {
+  display: grid;
+  gap: 1px;
+  border: 1px solid var(--editorial-line);
+  background: var(--editorial-line);
+}
+
+.editorial-grid > * {
+  background: rgb(var(--color-bg));
+}
+
+.editorial-row {
+  position: relative;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+.editorial-row::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgb(var(--color-accent));
+  transform: scaleY(0);
+  transition: transform 300ms ease;
+}
+
+.editorial-row:hover::before,
+.editorial-row[data-active="true"]::before {
+  transform: scaleY(1);
+}
+
+.editorial-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--editorial-line);
+  background: rgb(var(--color-text-primary) / 0.025);
+  padding: 0.35rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: rgb(var(--color-text-muted));
+}
+
+.editorial-progress {
+  position: relative;
+  overflow: hidden;
+  height: 6px;
+  background: rgb(var(--color-text-primary) / 0.08);
+}
+
+.editorial-progress > span,
+.editorial-progress > div {
+  position: relative;
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, rgb(var(--color-accent)), rgb(var(--color-accent-2)));
+  transition: width 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.editorial-progress > span::after,
+.editorial-progress > div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.5), transparent);
+  transform: translateX(-110%);
+  animation: editorial-shimmer 2.8s ease-in-out infinite;
+}
+
+/* Text link with a rule that grows from the reading edge. */
+.editorial-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 300ms ease, color 200ms ease;
+}
+
+.editorial-link:hover,
+.editorial-link:focus-visible {
+  background-size: 100% 1px;
+}
+
+html[dir="rtl"] .editorial-link {
+  background-position: 100% 100%;
+}
+
+/* Primary action with a light sweep on hover. */
+.editorial-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.editorial-cta::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  bottom: -60%;
+  left: -35%;
+  width: 26%;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.38), transparent);
+  transition: transform 700ms ease;
+  pointer-events: none;
+}
+
+.editorial-cta:hover::after,
+.editorial-cta:focus-visible::after {
+  transform: translateX(560%) skewX(-18deg);
+}
+
+/* Animated gradient text (existing .gradient-text markup, new motion). */
+.gradient-text {
+  background-size: 200% auto;
+  animation: editorial-gradient 9s ease-in-out infinite;
+}
+
+/* Progressive enhancement: scroll-driven reveal without JavaScript. Browsers
+   without view timelines simply show the content. */
+@supports (animation-timeline: view()) {
+  .editorial-reveal {
+    animation: editorial-reveal both linear;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
+
+/* Site-wide sharpening: the editorial language is square. Pills and avatars
+   (rounded-full) keep their shape. */
+.rounded-sm {
+  border-radius: 1px;
+}
+.rounded-md {
+  border-radius: 2px;
+}
+.rounded-lg {
+  border-radius: 2px;
+}
+.rounded-xl {
+  border-radius: 3px;
+}
+.rounded-2xl {
+  border-radius: 4px;
+}
+.rounded-3xl {
+  border-radius: 6px;
+}
+.rounded-t-md {
+  border-top-left-radius: 2px;
+  border-top-right-radius: 2px;
+}
+.rounded-t-2xl {
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}
+
+/* Footer gets the same hairline + grid treatment as the learning surfaces. */
+.site-footer {
+  background:
+    linear-gradient(to bottom, rgb(var(--color-text-primary) / 0.025), transparent 55%),
+    rgb(var(--color-bg-soft) / 0.72);
+  border-top: 1px solid var(--editorial-line);
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--color-accent) / 0.45),
+    transparent
+  );
+}
+
+@keyframes editorial-grid-drift {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 64px 64px, 64px 64px;
+  }
+}
+
+@keyframes editorial-aurora-a {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(9vw, 7vh, 0) scale(1.14);
+  }
+}
+
+@keyframes editorial-aurora-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-8vw, -6vh, 0) scale(0.94);
+  }
+}
+
+@keyframes editorial-header-line {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes editorial-shimmer {
+  0% {
+    transform: translateX(-110%);
+  }
+  55%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes editorial-gradient {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes editorial-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-atmosphere::before,
+  .site-aurora,
+  .site-header::after,
+  .gradient-text,
+  .editorial-progress > span::after,
+  .editorial-progress > div::after,
+  .editorial-cta::after,
+  .editorial-reveal {
+    animation: none !important;
+  }
+
+  .editorial-card,
+  .editorial-card::before,
+  .editorial-row::before,
+  .editorial-cta::after {
+    transition: none !important;
+  }
+
+  .editorial-card:hover {
+    transform: none;
+  }
+}

@@ -36,48 +36,70 @@ export default function StageView({ stage }: { stage: Stage }) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10">
-      <nav className="flex flex-wrap items-center gap-1.5 text-sm text-slate-500 mb-6">
-        <Link href="/curriculum" className="hover:text-cyan-300">
+      <nav className="mb-6 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+        <Link href="/curriculum" className="editorial-link hover:text-cyan-300">
           {c.curriculum}
         </Link>
         <ChevronLeft className="h-3.5 w-3.5 rtl:rotate-180" />
         <span className="text-slate-300">{stageName}</span>
       </nav>
 
-      <header className="rounded-2xl border border-white/10 bg-white/[0.02] p-8">
-        <div className="flex flex-wrap items-center gap-4">
-          <span
-            className={`flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${stage.color} text-ink-950 font-black text-2xl shadow-lg`}
-          >
-            {stage.level}
+      <header className="editorial-panel editorial-reveal p-6 sm:p-10">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+          <p className="editorial-kicker">
+            <span>LEVEL {String(stage.level).padStart(2, "0")}</span>
+            <span className="editorial-kicker__slash" aria-hidden>
+              /
+            </span>
+            <span dir="ltr">{stage.nameEn}</span>
+          </p>
+          <span className="editorial-chip border-cyan-500/30 text-cyan-300">
+            {c.complete(formatNumber(comp.percent))}
           </span>
-          <div className="flex-1 min-w-0">
-            <h1 className="text-3xl sm:text-4xl font-black text-white">
+        </div>
+
+        <div className="mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div className="min-w-0">
+            <div
+              className={`mb-5 flex h-14 w-14 items-center justify-center bg-gradient-to-br ${stage.color} text-2xl font-black text-ink-950`}
+            >
+              {stage.level}
+            </div>
+            <h1 className="editorial-title text-4xl text-white sm:text-6xl">
               {c.level(formatNumber(stage.level), stageName)}
             </h1>
-            <p className="mt-1 text-lg font-semibold text-cyan-300" dir="rtl">
+            <p className="mt-4 text-lg font-semibold text-cyan-300" dir="rtl">
               {stage.tagline}
             </p>
           </div>
+
+          <div className="w-full max-w-xs shrink-0">
+            <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+              <span>{c.complete(formatNumber(comp.percent))}</span>
+              <span className="text-cyan-300">{formatNumber(comp.percent)}%</span>
+            </div>
+            <div className="editorial-progress mt-2">
+              <span style={{ width: `${comp.percent}%` }} />
+            </div>
+          </div>
         </div>
-        <p className="mt-5 text-slate-300 leading-8 max-w-3xl" dir="rtl">
+
+        <p className="mt-7 max-w-3xl leading-8 text-slate-300" dir="rtl">
           {stage.description}
         </p>
-        <div className="mt-6 flex flex-wrap items-center gap-4">
-          <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-sm text-slate-300">
+
+        <div className="mt-6 flex flex-wrap gap-2">
+          <span className="editorial-chip">
             {c.courses(formatNumber(stage.courses.length))}
           </span>
-          <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-sm text-slate-300">
+          <span className="editorial-chip">
             {c.lessons(formatNumber(comp.total))}
-          </span>
-          <span className="rounded-full bg-cyan-500/10 border border-cyan-500/30 px-3 py-1.5 text-sm font-bold text-cyan-300">
-            {c.complete(formatNumber(comp.percent))}
           </span>
         </div>
       </header>
 
-      <div className="mt-8 grid gap-5 md:grid-cols-2">
-        {stage.courses.map((course) => {
+      <div className="editorial-grid mt-8 md:grid-cols-2">
+        {stage.courses.map((course, index) => {
           const courseDone = course.lessons.filter((l) => map[l.id]).length;
           const coursePercent = course.lessons.length
             ? Math.round((courseDone / course.lessons.length) * 100)
@@ -85,48 +107,54 @@ export default function StageView({ stage }: { stage: Stage }) {
           return (
             <div
               key={course.id}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 hover:border-white/20 transition-colors"
+              className="group flex flex-col p-6 transition-colors hover:bg-white/[0.04]"
             >
               <div className="flex items-start justify-between gap-3">
-                <div>
-                  <h2
-                    className="text-xl font-black text-white"
-                    dir={isAr ? "rtl" : undefined}
-                  >
-                    {isAr ? course.title : course.titleEn}
-                  </h2>
-                  {isAr && (
-                    <p className="mt-0.5 text-xs font-mono text-slate-500" dir="ltr">
-                      {course.titleEn}
-                    </p>
-                  )}
-                </div>
-                <span className="shrink-0 rounded-full bg-white/5 border border-white/10 px-2.5 py-1 text-xs text-slate-400">
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-400">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="editorial-chip">
                   {c.lessons(formatNumber(course.lessons.length))}
                 </span>
               </div>
-              <p className="mt-3 text-sm text-slate-400 leading-6 line-clamp-3" dir="rtl">
+
+              <h2
+                className="mt-6 text-2xl font-black leading-tight text-white transition-colors group-hover:text-cyan-200"
+                dir={isAr ? "rtl" : undefined}
+              >
+                {isAr ? course.title : course.titleEn}
+              </h2>
+              {isAr && (
+                <p className="mt-1 font-mono text-[11px] text-slate-500" dir="ltr">
+                  {course.titleEn}
+                </p>
+              )}
+
+              <p
+                className="mt-3 line-clamp-3 text-sm leading-7 text-slate-400"
+                dir="rtl"
+              >
                 {course.description}
               </p>
-              <div className="mt-4 flex items-center gap-3">
-                <div className="h-1.5 flex-1 rounded-full bg-white/10 overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-l from-cyan-400 to-violet-500"
-                    style={{ width: `${coursePercent}%` }}
-                  />
+
+              <div className="mt-auto pt-6">
+                <div className="flex items-center gap-3">
+                  <div className="editorial-progress h-1 flex-1">
+                    <span style={{ width: `${coursePercent}%` }} />
+                  </div>
+                  <span className="font-mono text-[10px] font-bold tabular-nums text-cyan-300">
+                    {formatNumber(coursePercent)}%
+                  </span>
                 </div>
-                <span className="text-xs font-bold text-cyan-300 tabular-nums">
-                  {formatNumber(coursePercent)}%
-                </span>
+                <Link
+                  href={`/learn/${stage.id}/${course.id}`}
+                  className="editorial-cta mt-5 inline-flex items-center gap-2 border border-white/15 bg-white/[0.03] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:border-cyan-500/40 hover:bg-cyan-500/10 hover:text-cyan-200"
+                >
+                  <BookOpen className="h-4 w-4" />
+                  {c.viewCourse}
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
+                </Link>
               </div>
-              <Link
-                href={`/learn/${stage.id}/${course.id}`}
-                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 text-sm font-bold text-white hover:bg-cyan-500/10 hover:border-cyan-500/30 hover:text-cyan-300 transition-colors"
-              >
-                <BookOpen className="h-4 w-4" />
-                {c.viewCourse}
-                <ArrowRight className="h-4 w-4 rtl:rotate-180" />
-              </Link>
             </div>
           );
         })}

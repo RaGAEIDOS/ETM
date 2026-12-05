@@ -81,21 +81,21 @@ export default function LessonView({
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8">
       {/* Breadcrumb */}
-      <nav className="flex flex-wrap items-center gap-1.5 text-sm text-slate-500 mb-6">
-        <Link href="/curriculum" className="hover:text-cyan-300 transition-colors">
+      <nav className="mb-6 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+        <Link href="/curriculum" className="editorial-link transition-colors hover:text-cyan-300">
           {c.curriculum}
         </Link>
         <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
         <Link
           href={`/learn/${stage.id}`}
-          className="hover:text-cyan-300 transition-colors"
+          className="editorial-link transition-colors hover:text-cyan-300"
         >
           {stageName}
         </Link>
         <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
         <Link
           href={`/learn/${stage.id}/${course.id}`}
-          className="hover:text-cyan-300 transition-colors"
+          className="editorial-link transition-colors hover:text-cyan-300"
         >
           {courseTitle}
         </Link>
@@ -115,53 +115,60 @@ export default function LessonView({
 
         <article className="min-w-0 order-1 lg:order-2">
           {/* Header */}
-          <header>
-            <div className="flex flex-wrap items-center gap-2">
+          <header className="editorial-panel editorial-reveal p-6 sm:p-8">
+            <p className="editorial-kicker">
+              <span>LESSON {String(index + 1).padStart(2, "0")}</span>
+              <span className="editorial-kicker__slash" aria-hidden>
+                /
+              </span>
+              <span dir="auto">{courseTitle}</span>
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-2">
               <span
-                className={`rounded-full bg-gradient-to-l ${stage.color} px-3 py-1 text-xs font-bold text-ink-950`}
+                className={`bg-gradient-to-l ${stage.color} px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-ink-950`}
               >
                 {stageName}
               </span>
-              <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1 text-xs text-slate-400">
+              <span className="editorial-chip">
                 {c.lessonOf(
                   formatNumber(index + 1),
                   formatNumber(course.lessons.length)
                 )}
               </span>
-              <span className="flex items-center gap-1 rounded-full bg-white/5 border border-white/10 px-3 py-1 text-xs text-slate-400">
+              <span className="editorial-chip">
                 <Clock className="h-3 w-3" />
                 {c.duration(formatNumber(durationMinutes(lesson.duration)))}
               </span>
             </div>
             <h1
-              className="mt-4 text-3xl sm:text-4xl font-black text-white leading-tight"
+              className="editorial-title mt-6 text-3xl text-white sm:text-5xl"
               dir={isAr ? "rtl" : undefined}
             >
               {lessonTitle}
             </h1>
             {isAr && (
-              <p className="mt-1 text-sm font-mono text-slate-500" dir="ltr">
+              <p className="mt-2 font-mono text-xs text-slate-500" dir="ltr">
                 {lesson.titleEn}
               </p>
             )}
-            <p className="mt-4 text-lg text-slate-400 leading-8" dir="rtl">
+            <p className="mt-4 text-base leading-8 text-slate-400" dir="rtl">
               {lesson.description}
             </p>
           </header>
 
           {/* Sections */}
-          <div className="mt-8 space-y-6">
+          <div className="mt-8 space-y-5">
             {lesson.sections.map((section, i) => (
               <section
                 key={i}
-                className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-8"
+                className="editorial-card editorial-card--static p-5 sm:p-8"
               >
                 {section.heading && (
                   <h2
-                    className="text-xl font-bold text-white mb-4 flex items-center gap-2"
+                    className="mb-5 flex items-center gap-3 text-xl font-bold text-white"
                     dir="rtl"
                   >
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-500/15 text-sm font-black text-cyan-300">
+                    <span className="flex h-8 w-8 items-center justify-center bg-cyan-500/15 font-mono text-xs font-black text-cyan-300">
                       {formatNumber(i + 1)}
                     </span>
                     {section.heading}
@@ -192,7 +199,7 @@ export default function LessonView({
 
           {/* Terms */}
           {lesson.terms && lesson.terms.length > 0 && (
-            <div className="mt-8 rounded-2xl border border-violet-500/20 bg-violet-500/[0.05] p-6">
+            <div className="mt-8 border border-violet-500/20 bg-violet-500/[0.05] p-6">
               <h2 className="flex items-center gap-2 text-lg font-bold text-violet-300">
                 <BookMarked className="h-5 w-5" />
                 {c.terms}
@@ -201,14 +208,14 @@ export default function LessonView({
                 {lesson.terms.map((t) => (
                   <div
                     key={t.en}
-                    className="rounded-xl border border-white/10 bg-ink-900/60 p-4"
+                    className="border border-white/10 bg-ink-900/60 p-4"
                   >
                     <div className="flex items-center gap-2">
                       <span className="font-mono font-bold text-cyan-300" dir="ltr">
                         {t.en}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-sm text-slate-300 leading-6" dir="rtl">
+                    <p className="mt-1.5 text-sm leading-6 text-slate-300" dir="rtl">
                       {t.ar}
                     </p>
                   </div>
@@ -219,17 +226,17 @@ export default function LessonView({
 
           {/* Exercise */}
           {lesson.exercise && (
-            <div className="mt-8 rounded-2xl border border-amber-500/20 bg-amber-500/[0.05] p-6">
+            <div className="mt-8 border border-amber-500/20 bg-amber-500/[0.05] p-6">
               <h2 className="flex items-center gap-2 text-lg font-bold text-amber-300">
                 <PenLine className="h-5 w-5" />
                 {c.exercise}
               </h2>
-              <p className="mt-3 text-slate-200 leading-8" dir="rtl">
+              <p className="mt-3 leading-8 text-slate-200" dir="rtl">
                 {lesson.exercise}
               </p>
               <Link
                 href="/playground"
-                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-amber-500/15 border border-amber-500/30 px-4 py-2 text-sm font-bold text-amber-300 hover:bg-amber-500/25 transition-colors"
+                className="editorial-cta mt-4 inline-flex items-center gap-2 border border-amber-500/30 bg-amber-500/15 px-4 py-2 text-sm font-bold text-amber-300 transition-colors hover:bg-amber-500/25"
               >
                 <Lightbulb className="h-4 w-4" />
                 {c.tryExercise}

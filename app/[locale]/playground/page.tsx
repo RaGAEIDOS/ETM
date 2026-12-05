@@ -66,9 +66,9 @@ export default function PlaygroundPage({
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12">
-      <div className="text-center max-w-2xl mx-auto mb-10">
-        <span className="text-sm font-bold text-cyan-400">{c.eyebrow}</span>
-        <h1 className="mt-3 text-4xl sm:text-5xl font-black text-white">
+      <header className="editorial-panel editorial-reveal mx-auto mb-10 max-w-2xl p-6 text-center sm:p-10">
+        <p className="editorial-kicker justify-center">{c.eyebrow}</p>
+        <h1 className="editorial-title mt-4 text-4xl text-white sm:text-5xl">
           {c.titleLead} <span className="gradient-text">{c.titleHighlight}</span>
         </h1>
         <p className="mt-4 text-lg text-slate-400 leading-8">
@@ -82,15 +82,15 @@ export default function PlaygroundPage({
             </>
           )}
         </p>
-      </div>
+      </header>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+      <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {features.map((f) => (
           <div
             key={f.title}
-            className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4"
+            className="editorial-card editorial-card--static flex items-center gap-3 p-4"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-400">
+            <span className="flex h-10 w-10 items-center justify-center bg-cyan-500/10 text-cyan-400">
               <f.icon className="h-5 w-5" />
             </span>
             <div>

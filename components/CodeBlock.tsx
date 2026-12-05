@@ -83,16 +83,19 @@ export default function CodeBlock({
   };
 
   return (
-    <div className="my-6 rounded-xl border border-white/10 bg-[rgb(var(--color-code-bg))] overflow-hidden" dir="ltr">
-      <div className="flex items-center justify-between gap-3 border-b border-white/5 bg-white/[0.03] px-4 py-2.5">
-        <div className="flex items-center gap-2 min-w-0">
+    <div
+      className="my-6 overflow-hidden border border-white/15 bg-[rgb(var(--color-code-bg))] transition-shadow hover:shadow-[0_0_0_1px_rgb(var(--color-accent)/0.25)]"
+      dir="ltr"
+    >
+      <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-white/[0.04] px-4 py-2.5">
+        <div className="flex min-w-0 items-center gap-2">
           <span className="flex gap-1.5">
             <span className="h-3 w-3 rounded-full bg-rose-500/70" />
             <span className="h-3 w-3 rounded-full bg-amber-400/70" />
             <span className="h-3 w-3 rounded-full bg-emerald-400/70" />
           </span>
           <span
-            className="text-xs text-slate-400 truncate"
+            className="truncate font-mono text-[10px] uppercase tracking-[0.12em] text-slate-400"
             dir="auto"
           >
             {title || LANG_LABEL[lang] || language}
@@ -101,7 +104,7 @@ export default function CodeBlock({
         <div className="flex items-center gap-1.5">
           <button
             onClick={handleCopy}
-            className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-300 hover:bg-white/10 transition-colors min-h-[44px] min-w-[44px] justify-center"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em] text-slate-300 transition-colors hover:bg-white/10"
             aria-label="Copy code"
           >
             {copied ? (
@@ -113,7 +116,7 @@ export default function CodeBlock({
           </button>
           <Link
             href={`/playground?code=${encodeURIComponent(code)}`}
-            className="flex items-center gap-1.5 rounded-lg bg-cyan-500/10 px-3 py-2 text-xs font-medium text-cyan-300 hover:bg-cyan-500/20 transition-colors min-h-[44px] min-w-[44px] justify-center"
+            className="editorial-cta flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 bg-cyan-500/10 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em] text-cyan-300 transition-colors hover:bg-cyan-500/20"
             aria-label="Run in playground"
           >
             <Play className="h-4 w-4" />

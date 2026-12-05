@@ -76,20 +76,20 @@ export default function Quiz({ questions, track, itemId, topic }: QuizProps) {
 
   return (
     <div data-quiz className="my-8">
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
         <h3 className="flex items-center gap-2 text-xl font-bold text-white">
           <HelpCircle className="h-5 w-5 text-cyan-400" />
           {c.title}
         </h3>
         {answeredCount > 0 && (
           <div className="flex items-center gap-3">
-            <span className="text-sm text-slate-400">
+            <span className="font-mono text-xs text-slate-400">
               {formatNumber(correctCount)} / {formatNumber(answeredCount)}{" "}
               {c.correct}
             </span>
             <button
               onClick={reset}
-              className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs text-slate-400 hover:bg-white/5 transition-colors"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs text-slate-400 transition-colors hover:bg-white/5 hover:text-white"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               {c.retry}
@@ -105,7 +105,7 @@ export default function Quiz({ questions, track, itemId, topic }: QuizProps) {
           return (
             <div
               key={qi}
-              className="rounded-xl border border-white/10 bg-white/[0.03] p-5"
+              className="border border-white/10 bg-white/[0.025] p-5 transition-colors hover:border-white/20"
             >
               <p
                 className="font-semibold text-white mb-4 leading-7"
@@ -166,8 +166,8 @@ export default function Quiz({ questions, track, itemId, topic }: QuizProps) {
       </div>
 
       {allAnswered && (
-        <div className="mt-6 rounded-xl border border-white/10 bg-gradient-to-l from-cyan-500/10 to-violet-500/10 p-6 text-center">
-          <Trophy className="h-8 w-8 text-amber-400 mx-auto mb-3" />
+        <div className="editorial-card editorial-card--static mt-6 bg-gradient-to-l from-cyan-500/10 to-violet-500/10 p-6 text-center">
+          <Trophy className="mx-auto mb-3 h-8 w-8 text-amber-400" />
           <p className="text-lg font-bold text-white">
             {correctCount === questions.length
               ? c.excellent
@@ -176,7 +176,7 @@ export default function Quiz({ questions, track, itemId, topic }: QuizProps) {
                   formatNumber(questions.length)
                 )}
           </p>
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="mt-1 text-sm text-slate-400">
             {correctCount === questions.length ? c.readyNext : c.review}
           </p>
         </div>

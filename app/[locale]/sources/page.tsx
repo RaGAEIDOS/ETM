@@ -185,9 +185,9 @@ export default function SourcesPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12">
-      <div className="text-center max-w-2xl mx-auto mb-12">
-        <span className="text-sm font-bold text-cyan-400">{c.eyebrow}</span>
-        <h1 className="mt-3 text-4xl sm:text-5xl font-black text-white">
+      <header className="editorial-panel editorial-reveal mx-auto mb-12 max-w-2xl p-6 text-center sm:p-10">
+        <p className="editorial-kicker justify-center">{c.eyebrow}</p>
+        <h1 className="editorial-title mt-4 text-4xl text-white sm:text-5xl">
           {c.titleLead}{" "}
           <span className="gradient-text">{c.titleHighlight}</span>
         </h1>
@@ -203,7 +203,7 @@ export default function SourcesPage({
           </a>{" "}
           {c.intro2}
         </p>
-      </div>
+      </header>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {MAIN_SOURCES.map((s) => (
@@ -212,10 +212,10 @@ export default function SourcesPage({
             href={s.url}
             target="_blank"
             rel="noreferrer"
-            className="group flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-6 hover:border-cyan-500/30 hover:bg-white/[0.05] transition-all"
+            className="editorial-card group flex flex-col p-6"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="rounded-full bg-cyan-500/10 border border-cyan-500/30 px-2.5 py-0.5 text-xs font-bold text-cyan-300">
+              <span className="editorial-chip border-cyan-500/30 text-cyan-300">
                 {s.badge === "core" ? c.core : c.reference}
               </span>
               <ExternalLink className="h-4 w-4 text-slate-600 group-hover:text-cyan-400 transition-colors" />
@@ -248,7 +248,7 @@ export default function SourcesPage({
                 {stage.courses.map((course) => (
                   <div
                     key={course.id}
-                    className="rounded-xl border border-white/10 bg-white/[0.02] p-5"
+                    className="editorial-card editorial-card--static p-5"
                   >
                     <h4 className="font-bold text-white text-sm" dir="rtl">
                       {course.title}
@@ -275,8 +275,8 @@ export default function SourcesPage({
         </div>
       </div>
 
-      <div className="mt-16 rounded-2xl border border-white/10 bg-white/[0.02] p-8 text-center">
-        <Heart className="h-8 w-8 text-rose-400 mx-auto mb-4" />
+      <div className="editorial-panel mt-16 p-8 text-center">
+        <Heart className="mx-auto mb-4 h-8 w-8 text-rose-400" />
         <h2 className="text-2xl font-black text-white">{c.disclaimerTitle}</h2>
         <p className="mt-3 text-slate-400 leading-8 max-w-2xl mx-auto">
           {c.disclaimer}

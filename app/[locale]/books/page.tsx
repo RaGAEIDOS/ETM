@@ -246,17 +246,17 @@ export default function BooksPage({
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12">
       {/* Header */}
-      <div className="text-center max-w-2xl mx-auto mb-12">
-        <span className="text-sm font-bold text-cyan-400">{c.eyebrow}</span>
-        <h1 className="mt-3 text-4xl sm:text-5xl font-black text-white">
+      <header className="editorial-panel editorial-reveal mx-auto mb-12 max-w-2xl p-6 text-center sm:p-10">
+        <p className="editorial-kicker justify-center">{c.eyebrow}</p>
+        <h1 className="editorial-title mt-4 text-4xl text-white sm:text-5xl">
           {c.titleLead}{" "}
           <span className="gradient-text">{c.titleHighlight}</span>
         </h1>
-        <p className="mt-4 text-lg text-slate-400 leading-8">{c.intro}</p>
-      </div>
+        <p className="mt-4 text-lg leading-8 text-slate-400">{c.intro}</p>
+      </header>
 
       {/* Self-development collection */}
-      <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-5 sm:p-7">
+      <section className="editorial-panel p-5 sm:p-7">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="flex items-center gap-2 text-2xl font-black text-white">
@@ -267,7 +267,7 @@ export default function BooksPage({
               {c.selfDev.description}
             </p>
           </div>
-          <span className="rounded-full border border-cyan-500/20 bg-cyan-500/[0.06] px-3 py-1 text-[11px] font-bold text-cyan-300">
+          <span className="editorial-chip border-cyan-500/20 text-cyan-300">
             {c.selfDev.count(formatNumber(SELF_DEVELOPMENT_BOOKS.length))}
           </span>
         </div>
@@ -296,7 +296,7 @@ export default function BooksPage({
         </div>
 
         {/* Disclaimer scoped to the external free catalogue only */}
-        <div className="mb-8 rounded-2xl border border-amber-500/20 bg-amber-500/[0.06] p-4">
+        <div className="editorial-card editorial-card--static mb-8 border-amber-500/20 p-4">
           <div className="flex items-start gap-3">
             <Info className="h-5 w-5 text-amber-300 mt-0.5 shrink-0" />
             <p className="text-sm text-amber-100/80 leading-7">
@@ -329,15 +329,15 @@ export default function BooksPage({
       </section>
 
       {/* Footer CTA */}
-      <div className="mt-14 rounded-2xl border border-white/10 bg-white/[0.02] p-8 text-center">
-        <Github className="h-7 w-7 text-slate-500 mx-auto mb-3" />
+      <div className="editorial-panel mt-14 p-8 text-center">
+        <Github className="mx-auto mb-3 h-7 w-7 text-slate-500" />
         <h3 className="text-xl font-black text-white">{c.ctaTitle}</h3>
-        <p className="mt-2 text-slate-400 leading-7">{c.ctaBody}</p>
+        <p className="mt-2 leading-7 text-slate-400">{c.ctaBody}</p>
         <a
           href="https://github.com/RaGAEIDOS/ETM"
           target="_blank"
           rel="noreferrer"
-          className="mt-4 inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10 transition-colors"
+          className="editorial-cta mt-4 inline-flex items-center gap-2 border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/10"
         >
           <Github className="h-4 w-4" /> {c.contribute}
         </a>

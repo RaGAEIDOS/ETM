@@ -74,12 +74,12 @@ export default function ElzeroPage({ params }: { params: { locale: string } }) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-12">
-      <div className="max-w-3xl mx-auto text-center mb-10">
-        <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-sm font-bold text-cyan-300">
+      <header className="editorial-panel editorial-reveal mx-auto mb-10 max-w-3xl p-6 text-center sm:p-10">
+        <span className="editorial-chip border-cyan-500/30 text-cyan-300">
           <GraduationCap className="h-4 w-4" />
           {c.eyebrow}
         </span>
-        <h1 className="mt-5 text-3xl sm:text-5xl font-black text-white leading-tight">
+        <h1 className="editorial-title mt-5 text-4xl text-white sm:text-6xl">
           {c.titleLead}{" "}
           <span className="gradient-text" dir="ltr">
             {c.titleAccent}
@@ -97,26 +97,26 @@ export default function ElzeroPage({ params }: { params: { locale: string } }) {
             href="https://www.youtube.com/playlist?list=PLDoPjvoNmBAwy-rS6WKudwVeb_x63EzgS"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-cyan-400 to-violet-500 px-5 py-3 font-bold text-ink-950 hover:opacity-90"
+            className="editorial-cta inline-flex items-center gap-2 bg-gradient-to-l from-cyan-400 to-violet-500 px-5 py-3 font-bold text-ink-950 hover:opacity-90"
           >
             <PlayCircle className="h-5 w-5" />
             {c.openPlaylist}
           </a>
           <Link
             href={localePath(locale, "/learn/stage-1/elzero-fundamentals/zero-intro")}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-bold text-white hover:bg-white/10"
+            className="editorial-cta inline-flex items-center gap-2 border border-white/15 bg-white/5 px-5 py-3 font-bold text-white hover:bg-white/10"
           >
             {c.startFirst}
           </Link>
         </div>
-      </div>
+      </header>
 
       <div className="grid gap-2 sm:gap-3 sm:grid-cols-2 lg:grid-cols-5 mb-10">
         {sectionsList.map((s) => (
           <a
             key={s.en}
             href={`#sec-${s.en.replace(/\s+/g, "-")}`}
-            className="rounded-xl border border-white/10 bg-white/[0.03] p-4 hover:border-cyan-500/30 transition-colors block"
+            className="editorial-card block p-4"
           >
             <div className="text-xs font-bold text-cyan-400">{s.range}</div>
             <div className="mt-1 font-bold text-white text-sm">
@@ -164,10 +164,10 @@ export default function ElzeroPage({ params }: { params: { locale: string } }) {
                   <Link
                     key={v.id}
                     href={localePath(locale, `/elzero/${v.id}`)}
-                    className="group rounded-2xl border border-white/10 bg-ink-900/60 p-5 hover:border-cyan-500/30 transition-all hover:-translate-y-0.5 block"
+                    className="editorial-card group block p-5"
                   >
                     {youtubeId && (
-                      <div className="-mx-5 -mt-5 mb-4 overflow-hidden rounded-t-2xl border-b border-white/5 bg-black">
+                      <div className="-mx-5 -mt-5 mb-4 overflow-hidden border-b border-white/10 bg-black">
                         <YouTubeThumbnail
                           youtubeId={youtubeId}
                           alt={`${v.title} — ${v.titleEn}`}
@@ -176,10 +176,10 @@ export default function ElzeroPage({ params }: { params: { locale: string } }) {
                       </div>
                     )}
                     <div className="flex items-start justify-between gap-3">
-                      <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1 text-xs font-mono text-cyan-300">
+                      <span className="editorial-chip border-cyan-500/30 text-cyan-300">
                         #{v.id}
                       </span>
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-violet-500 text-ink-950 shrink-0">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-gradient-to-br from-cyan-400 to-violet-500 text-ink-950">
                         <PlayCircle className="h-5 w-5" />
                       </span>
                     </div>
@@ -202,11 +202,11 @@ export default function ElzeroPage({ params }: { params: { locale: string } }) {
                       {v.summary}
                     </p>
                     <div className="mt-4 flex flex-wrap gap-2 text-xs">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-500/10 border border-violet-500/20 px-3 py-1 text-violet-300">
+                      <span className="editorial-chip border-violet-500/20 text-violet-300">
                         <BookMarked className="h-3 w-3" />
                         {c.termCount(v.terms.length)}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 text-cyan-300">
+                      <span className="editorial-chip border-cyan-500/20 text-cyan-300">
                         <ListChecks className="h-3 w-3" />
                         {c.questionCount(v.quiz.length)}
                       </span>

@@ -3,6 +3,7 @@ import { formatNumber } from "@/lib/i18n/config";
 import { localeFromParams, pageMetadata } from "@/lib/i18n/server";
 import { stages, totalLessons, totalCourses } from "@/lib/data";
 import CurriculumAccordion from "@/components/CurriculumAccordion";
+import SectionHeading from "@/components/landing/SectionHeading";
 import Reveal from "@/components/Reveal";
 
 const COPY = {
@@ -54,23 +55,29 @@ export default function CurriculumPage({
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12">
       <Reveal>
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-sm font-bold text-cyan-400">{c.eyebrow}</span>
-          <h1 className="mt-3 text-4xl sm:text-5xl font-black text-white leading-tight">
-            {c.titleLead}{" "}
-            <span className="gradient-text">{c.titleHighlight}</span>
-          </h1>
-          <p className="mt-4 text-lg text-slate-400 leading-8">
-            {c.intro(
+        <div className="editorial-reveal border-b border-white/10 pb-10">
+          <SectionHeading
+            as="h1"
+            index="00"
+            label={c.eyebrow}
+            title={
+              <>
+                {c.titleLead}{" "}
+                <span className="gradient-text">{c.titleHighlight}</span>
+              </>
+            }
+            lead={c.intro(
               formatNumber(totalCourses()),
               formatNumber(totalLessons()),
               formatNumber(stages.length)
             )}
-          </p>
+          />
         </div>
       </Reveal>
 
-      <CurriculumAccordion stages={stages} />
+      <div className="mt-10">
+        <CurriculumAccordion stages={stages} />
+      </div>
     </div>
   );
 }

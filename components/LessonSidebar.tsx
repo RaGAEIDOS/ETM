@@ -45,33 +45,31 @@ export default function LessonSidebar({
 
   return (
     <aside className="lg:sticky lg:top-24">
-      <div className="rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden">
-        <div className="border-b border-white/5 px-5 py-4">
+      <div className="border border-white/15 bg-white/[0.025] overflow-hidden">
+        <div className="border-b border-white/10 px-5 py-5">
+          <p className="editorial-kicker">COURSE</p>
           <h3
-            className="font-bold text-white text-sm"
+            className="mt-2 text-sm font-bold text-white"
             dir={isAr ? "rtl" : undefined}
           >
             {courseTitle}
           </h3>
-          <div className="mt-3 flex items-center gap-3">
-            <div className="h-1.5 flex-1 rounded-full bg-white/10 overflow-hidden">
-              <div
-                className="h-full rounded-full bg-gradient-to-l from-cyan-400 to-violet-500 transition-all"
-                style={{ width: `${percent}%` }}
-              />
+          <div className="mt-4 flex items-center gap-3">
+            <div className="editorial-progress h-1.5 flex-1">
+              <span style={{ width: `${percent}%` }} />
             </div>
-            <span className="text-xs font-bold text-cyan-300 tabular-nums">
+            <span className="font-mono text-[10px] font-bold tabular-nums text-cyan-300">
               {formatNumber(percent)}%
             </span>
           </div>
-          <p className="mt-1.5 text-xs text-slate-500">
+          <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.1em] text-slate-500">
             {c.completed(
               formatNumber(done),
               formatNumber(course.lessons.length)
             )}
           </p>
         </div>
-        <nav className="max-h-[40vh] lg:max-h-[60vh] overflow-y-auto p-2">
+        <nav className="max-h-[40vh] overflow-y-auto p-2 lg:max-h-[60vh]">
           {course.lessons.map((lesson, i) => {
             const active = lesson.id === currentLessonId;
             const completed = isDone(lesson.id);
@@ -79,14 +77,15 @@ export default function LessonSidebar({
               <Link
                 key={lesson.id}
                 href={`/learn/${stageId}/${course.id}/${lesson.id}`}
-                className={`flex items-start gap-3 rounded-xl px-3 py-3 text-sm transition-colors ${
+                data-active={active ? "true" : undefined}
+                className={`editorial-row flex items-start gap-3 px-3 py-3 text-sm transition-colors ${
                   active
                     ? "bg-cyan-500/10 text-cyan-300"
                     : "text-slate-400 hover:bg-white/5 hover:text-white"
                 }`}
               >
                 <span
-                  className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                  className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center font-mono text-[10px] font-bold ${
                     completed
                       ? "bg-emerald-500/20 text-emerald-300"
                       : active
@@ -102,7 +101,7 @@ export default function LessonSidebar({
                 >
                   {isAr ? lesson.title : lesson.titleEn}
                 </span>
-                <span className="flex items-center gap-1 text-xs text-slate-600 shrink-0 mt-1">
+                <span className="mt-1 flex shrink-0 items-center gap-1 font-mono text-[9px] uppercase tracking-[0.08em] text-slate-600">
                   <Clock className="h-3 w-3" />
                   {c.duration(formatNumber(durationMinutes(lesson.duration)))}
                 </span>

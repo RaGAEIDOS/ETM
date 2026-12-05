@@ -28,12 +28,14 @@ export default function Stat({
   }, [value]);
 
   return (
-    <div className="text-center">
-      <div className="text-3xl sm:text-4xl font-black text-white tabular-nums" dir="ltr">
+    <div>
+      <div className="editorial-title text-3xl text-white sm:text-4xl" dir="ltr">
         {n.toLocaleString("en-US")}
         {suffix}
       </div>
-      <div className="mt-1 text-sm text-slate-400">{label}</div>
+      <div className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+        {label}
+      </div>
     </div>
   );
 }

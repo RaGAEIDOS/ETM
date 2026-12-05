@@ -61,7 +61,7 @@ const COPY = {
 export default function SiteFooter() {
   const c = useCopy(COPY);
   return (
-    <footer className="border-t border-white/5 bg-ink-900/60 mt-24">
+    <footer className="site-footer border-t border-white/5 mt-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
@@ -74,7 +74,7 @@ export default function SiteFooter() {
                 href="https://github.com/ossu/computer-science"
                 target="_blank"
                 rel="noreferrer"
-                className="text-cyan-400 hover:underline"
+                className="editorial-link text-cyan-400"
                 dir="ltr"
               >
                 OSSU
@@ -83,7 +83,7 @@ export default function SiteFooter() {
           </div>
 
           <div>
-            <h4 className="text-white font-bold mb-4">{c.platform}</h4>
+            <h4 className="mb-4 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">{c.platform}</h4>
             <ul className="space-y-2.5 text-sm text-slate-400">
               <li><Link href="/curriculum" className="hover:text-cyan-300 transition-colors">{c.curriculum}</Link></li>
               <li><Link href="/elzero" className="hover:text-cyan-300 transition-colors">{c.elzero}</Link></li>
@@ -105,7 +105,7 @@ export default function SiteFooter() {
           </div>
 
           <div>
-            <h4 className="text-white font-bold mb-4">{c.sources}</h4>
+            <h4 className="mb-4 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">{c.sources}</h4>
             <ul className="space-y-2.5 text-sm text-slate-400">
               <li>
                 <a href="https://github.com/ossu/computer-science" target="_blank" rel="noreferrer" className="hover:text-cyan-300 transition-colors">

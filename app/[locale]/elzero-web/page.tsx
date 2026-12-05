@@ -73,12 +73,12 @@ export default function ElzeroWebPage({ params }: { params: { locale: string } }
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-12">
-      <div className="max-w-3xl mx-auto text-center mb-10">
-        <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-sm font-bold text-cyan-300">
+      <header className="editorial-panel editorial-reveal mx-auto mb-10 max-w-3xl p-6 text-center sm:p-10">
+        <span className="editorial-chip border-cyan-500/30 text-cyan-300">
           <GraduationCap className="h-4 w-4" />
           {c.eyebrow}
         </span>
-        <h1 className="mt-5 text-3xl sm:text-5xl font-black text-white leading-tight">
+        <h1 className="editorial-title mt-5 text-4xl text-white sm:text-6xl">
           {c.titleLead}{" "}
           <span className="gradient-text" dir="ltr">
             {c.titleAccent}
@@ -93,7 +93,7 @@ export default function ElzeroWebPage({ params }: { params: { locale: string } }
             href={ELZERO_WEB_CHANNEL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-cyan-400 to-violet-500 px-5 py-3 font-bold text-ink-950 hover:opacity-90"
+            className="editorial-cta inline-flex items-center gap-2 bg-gradient-to-l from-cyan-400 to-violet-500 px-5 py-3 font-bold text-ink-950 hover:opacity-90"
           >
             <PlayCircle className="h-5 w-5" />
             {c.watchOnYoutube}
@@ -102,21 +102,21 @@ export default function ElzeroWebPage({ params }: { params: { locale: string } }
             href={ELZERO_WEB_SITE}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-bold text-white hover:bg-white/10"
+            className="editorial-cta inline-flex items-center gap-2 border border-white/15 bg-white/5 px-5 py-3 font-bold text-white hover:bg-white/10"
           >
             <ListChecks className="h-5 w-5" />
             {c.officialSite}
           </a>
         </div>
         <div className="mt-5 flex flex-wrap justify-center gap-2 text-xs">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-bold text-slate-300">
+          <span className="editorial-chip border-white/10 text-slate-300">
             <BadgeCheck className="h-3.5 w-3.5 text-emerald-400" />
             {formatNumber(totalVideos)} {locale === "ar" ? "حلقة بالترتيب الرسمي للقوائم" : "videos in official playlist order"}
           </span>
         </div>
-      </div>
+      </header>
 
-      <div className="mx-auto max-w-3xl mb-10 rounded-2xl border border-amber-500/20 bg-amber-500/[0.05] p-5">
+      <div className="editorial-card editorial-card--static mx-auto mb-10 max-w-3xl border-amber-500/20 p-5">
         <h2 className="flex items-center gap-2 text-sm font-black text-amber-300">
           <ListChecks className="h-4 w-4" />
           {c.credit}

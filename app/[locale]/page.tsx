@@ -33,6 +33,7 @@ import HeroBanner from "@/components/HeroBanner";
 import Stat from "@/components/Stat";
 import Reveal from "@/components/Reveal";
 import ResumeCard from "@/components/ResumeCard";
+import SectionHeading from "@/components/landing/SectionHeading";
 import ReligiousCoursesBand from "@/components/religious/ReligiousCoursesBand";
 
 const FEATURES: { key: string; icon: typeof BookOpen; color: string }[] = [
@@ -279,15 +280,21 @@ export default function HomePage() {
       <HeroBanner locale={locale} />
 
       {/* ============ STATS ============ */}
-      <section className="border-y border-white/5 bg-white/[0.02]">
+      <section className="border-y border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
-            <Stat value={lessonCount} label={c.statsLessons} />
-            <Stat value={courseCount} label={c.statsCourses} />
-            <Stat value={projects.length} label={c.statsProjects} />
-            <Stat value={4} label={c.statsLevels} />
+          <div className="grid grid-cols-2 gap-px border border-white/10 bg-white/10 md:grid-cols-4">
+            {[
+              { value: lessonCount, label: c.statsLessons },
+              { value: courseCount, label: c.statsCourses },
+              { value: projects.length, label: c.statsProjects },
+              { value: 4, label: c.statsLevels },
+            ].map((stat) => (
+              <div key={stat.label} className="bg-ink-950 p-5 sm:p-6">
+                <Stat value={stat.value} label={stat.label} />
+              </div>
+            ))}
           </div>
-          <div className="mt-8">
+          <div className="mt-6">
             <ResumeCard />
           </div>
         </div>
@@ -296,24 +303,30 @@ export default function HomePage() {
       {/* ============ FEATURES ============ */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-20">
         <Reveal>
-          <div className="text-center max-w-2xl mx-auto">
-            <span className="text-sm font-bold text-cyan-400">{c.whyEyebrow}</span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-black text-white">{c.whyTitle}</h2>
-            <p className="mt-4 text-lg text-slate-400 leading-8">{c.whyLead}</p>
-          </div>
+          <SectionHeading
+            index="01"
+            label={c.whyEyebrow}
+            title={c.whyTitle}
+            lead={c.whyLead}
+          />
         </Reveal>
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f, i) => {
             const t = FEATURES_COPY[locale][f.key];
             const Icon = f.icon;
             return (
               <Reveal key={f.key} delay={i * 80}>
-                <div className="group h-full rounded-2xl border border-white/10 bg-white/[0.03] p-6 hover:bg-white/[0.05] hover:border-white/20 transition-all">
-                  <span className={`inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${f.color} text-ink-950 shadow-lg group-hover:scale-110 transition-transform`}>
-                    <Icon className="h-6 w-6" />
-                  </span>
-                  <h3 className="mt-4 text-lg font-bold text-white">{t.title}</h3>
-                  <p className="mt-2 text-slate-400 leading-7">{t.desc}</p>
+                <div className="editorial-card group h-full p-6">
+                  <div className="flex items-start justify-between gap-3">
+                    <span className={`inline-flex h-12 w-12 items-center justify-center bg-gradient-to-br ${f.color} text-ink-950`}>
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-600">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 text-lg font-bold text-white">{t.title}</h3>
+                  <p className="mt-2 leading-7 text-slate-400">{t.desc}</p>
                 </div>
               </Reveal>
             );
@@ -325,17 +338,18 @@ export default function HomePage() {
       <ReligiousCoursesBand locale={locale} />
 
       {/* ============ LEVELS ============ */}
-      <section className="border-y border-white/5 bg-white/[0.02] py-20">
+      <section className="border-y border-white/10 bg-white/[0.015] py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal>
-            <div className="text-center max-w-2xl mx-auto">
-              <span className="text-sm font-bold text-cyan-400">{c.levelsEyebrow}</span>
-              <h2 className="mt-3 text-3xl sm:text-4xl font-black text-white">{c.levelsTitle}</h2>
-              <p className="mt-4 text-lg text-slate-400 leading-8">{c.levelsLead}</p>
-            </div>
+            <SectionHeading
+              index="02"
+              label={c.levelsEyebrow}
+              title={c.levelsTitle}
+              lead={c.levelsLead}
+            />
           </Reveal>
 
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {stages.map((stage, i) => {
               const Icon = [Sparkles, Layers, Cpu, Rocket][i] ?? Layers;
               const lessonCountStage = stage.courses.reduce(
@@ -344,25 +358,25 @@ export default function HomePage() {
               );
               return (
                 <Reveal key={stage.id} delay={i * 100}>
-                  <Link href={`/learn/${stage.id}`} className="group block h-full rounded-2xl border border-white/10 bg-ink-900/60 p-6 hover:border-white/25 transition-all hover:-translate-y-1">
+                  <Link href={`/learn/${stage.id}`} className="editorial-card group flex h-full flex-col p-6">
                     <div className="flex items-center justify-between">
-                      <span className={`inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${stage.color} text-ink-950 shadow-lg`}>
+                      <span className={`inline-flex h-12 w-12 items-center justify-center bg-gradient-to-br ${stage.color} text-ink-950`}>
                         <Icon className="h-6 w-6" />
                       </span>
-                      <span className="text-xs font-bold text-slate-500 bg-white/5 rounded-full px-3 py-1">
+                      <span className="editorial-chip">
                         {locale === "ar" ? `المستوى ${stage.level}` : `Level ${stage.level}`}
                       </span>
                     </div>
-                    <h3 className="mt-4 text-xl font-black text-white">{stage.nameEn}</h3>
+                    <h3 className="mt-5 text-xl font-black text-white">{stage.nameEn}</h3>
                     <p className="mt-1 text-sm font-semibold text-cyan-300" dir="rtl">{stage.name}</p>
-                    <p className="mt-3 text-sm text-slate-400 leading-6 line-clamp-3" dir="rtl">{stage.tagline}</p>
-                    <div className="mt-5 flex items-center justify-between text-sm">
-                      <span className="text-slate-500">
+                    <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-400" dir="rtl">{stage.tagline}</p>
+                    <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-4 text-sm">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate-500">
                         {locale === "ar"
                           ? `${stage.courses.length} كورسات · ${lessonCountStage} درساً`
                           : `${stage.courses.length} courses · ${lessonCountStage} lessons`}
                       </span>
-                      <span className="flex items-center gap-1 font-semibold text-cyan-400 group-hover:gap-2 transition-all">
+                      <span className="flex items-center gap-1 font-semibold text-cyan-400 transition-all group-hover:gap-2">
                         {c.start}
                         <ArrowLeft className="h-4 w-4 ltr:rotate-180" />
                       </span>
@@ -378,27 +392,30 @@ export default function HomePage() {
       {/* ============ HOW IT WORKS ============ */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-20">
         <Reveal>
-          <div className="text-center max-w-2xl mx-auto">
-            <span className="text-sm font-bold text-cyan-400">{c.howEyebrow}</span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-black text-white">{c.howTitle}</h2>
-          </div>
+          <SectionHeading
+            index="03"
+            label={c.howEyebrow}
+            title={c.howTitle}
+          />
         </Reveal>
-        <div className="mt-14 grid gap-8 md:grid-cols-3">
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
           {[
             { icon: BookOpen, step: "1", title: c.step1, desc: c.step1Desc },
             { icon: Code2, step: "2", title: c.step2, desc: c.step2Desc },
             { icon: Target, step: "3", title: c.step3, desc: c.step3Desc },
           ].map((s, i) => (
             <Reveal key={s.step} delay={i * 120}>
-              <div className="relative rounded-2xl border border-white/10 bg-white/[0.03] p-7 text-center">
-                <span className="absolute -top-4 right-6 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-cyan-400 to-violet-500 text-sm font-black text-ink-950">
-                  {s.step}
-                </span>
-                <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white/5 text-cyan-400">
-                  <s.icon className="h-7 w-7" />
-                </span>
-                <h3 className="mt-4 text-xl font-bold text-white">{s.title}</h3>
-                <p className="mt-2 text-slate-400 leading-7">{s.desc}</p>
+              <div className="editorial-card h-full p-7">
+                <div className="flex items-start justify-between">
+                  <span className="inline-flex h-12 w-12 items-center justify-center bg-white/5 text-cyan-400">
+                    <s.icon className="h-6 w-6" />
+                  </span>
+                  <span className="font-mono text-3xl font-black text-white/10">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h3 className="mt-5 text-xl font-bold text-white">{s.title}</h3>
+                <p className="mt-2 leading-7 text-slate-400">{s.desc}</p>
               </div>
             </Reveal>
           ))}
@@ -406,33 +423,44 @@ export default function HomePage() {
       </section>
 
       {/* ============ WHY C++ ============ */}
-      <section className="border-y border-white/5 bg-white/[0.02] py-20">
+      <section className="border-y border-white/10 bg-white/[0.015] py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
-            <Reveal>
-              <div>
-                <span className="text-sm font-bold text-cyan-400">{c.whyCppEyebrow}</span>
-                <h2 className="mt-3 text-3xl sm:text-4xl font-black text-white leading-tight">
-                  {c.whyCppTitle}
-                </h2>
-                <p className="mt-4 text-lg text-slate-400 leading-8">{c.whyCppLead}</p>
-                <Link href="/curriculum" className="mt-6 inline-flex items-center gap-2 font-bold text-cyan-400 hover:text-cyan-300">
+          <Reveal>
+            <SectionHeading
+              index="04"
+              label={c.whyCppEyebrow}
+              title={c.whyCppTitle}
+              lead={c.whyCppLead}
+              action={
+                <Link
+                  href="/curriculum"
+                  className="editorial-cta inline-flex items-center gap-2 border border-cyan-500/30 bg-cyan-500/10 px-5 py-3 font-bold text-cyan-200 transition-colors hover:bg-cyan-500/20"
+                >
                   {c.startLevel1}
                   <ArrowLeft className="h-5 w-5 ltr:rotate-180" />
                 </Link>
-              </div>
-            </Reveal>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {WHY_CPP.map((w, i) => (
-                <Reveal key={w.key} delay={i * 80}>
-                  <div className="rounded-xl border border-white/10 bg-ink-900/60 p-5 hover:border-cyan-500/30 transition-colors">
+              }
+            />
+          </Reveal>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2">
+            {WHY_CPP.map((w, i) => (
+              <Reveal key={w.key} delay={i * 80}>
+                <div className="editorial-card h-full p-6">
+                  <div className="flex items-start justify-between">
                     <w.icon className="h-7 w-7 text-cyan-400" />
-                    <h3 className="mt-3 font-bold text-white">{WHY_CPP_COPY[locale][w.key].title}</h3>
-                    <p className="mt-1 text-sm text-slate-400 leading-6">{WHY_CPP_COPY[locale][w.key].desc}</p>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-600">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                   </div>
-                </Reveal>
-              ))}
-            </div>
+                  <h3 className="mt-4 font-bold text-white">
+                    {WHY_CPP_COPY[locale][w.key].title}
+                  </h3>
+                  <p className="mt-1 text-sm leading-6 text-slate-400">
+                    {WHY_CPP_COPY[locale][w.key].desc}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -440,21 +468,34 @@ export default function HomePage() {
       {/* ============ SOURCES ============ */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-20">
         <Reveal>
-          <div className="text-center max-w-2xl mx-auto">
-            <span className="text-sm font-bold text-cyan-400">{c.sourcesEyebrow}</span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-black text-white">{c.sourcesTitle}</h2>
-            <p className="mt-4 text-lg text-slate-400 leading-8">{c.sourcesLead}</p>
-          </div>
+          <SectionHeading
+            index="05"
+            label={c.sourcesEyebrow}
+            title={c.sourcesTitle}
+            lead={c.sourcesLead}
+          />
         </Reveal>
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SOURCES.map((s, i) => (
             <Reveal key={s.key} delay={i * 60}>
-              <a href={s.url} target="_blank" rel="noreferrer" className="group block h-full rounded-xl border border-white/10 bg-white/[0.03] p-6 hover:border-cyan-500/30 hover:bg-white/[0.05] transition-all">
+              <a
+                href={s.url}
+                target="_blank"
+                rel="noreferrer"
+                className="editorial-card group block h-full p-6"
+              >
                 <div className="flex items-center justify-between">
-                  <h3 className="font-bold text-white group-hover:text-cyan-300 transition-colors">{s.name}</h3>
-                  <ArrowLeft className="h-4 w-4 ltr:rotate-180 text-slate-600 group-hover:text-cyan-400 group-hover:-translate-x-1 rtl:group-hover:translate-x-1 transition-all" />
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-600">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <ArrowLeft className="h-4 w-4 text-slate-600 transition-all group-hover:-translate-x-1 group-hover:text-cyan-400 ltr:rotate-180 rtl:group-hover:translate-x-1" />
                 </div>
-                <p className="mt-2 text-sm text-slate-400 leading-6">{SOURCES_COPY[locale][s.key]}</p>
+                <h3 className="mt-4 font-bold text-white transition-colors group-hover:text-cyan-300">
+                  {s.name}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-slate-400">
+                  {SOURCES_COPY[locale][s.key]}
+                </p>
               </a>
             </Reveal>
           ))}
@@ -462,23 +503,26 @@ export default function HomePage() {
       </section>
 
       {/* ============ FAQ ============ */}
-      <section className="border-y border-white/5 bg-white/[0.02] py-20">
+      <section className="border-y border-white/10 bg-white/[0.015] py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <Reveal>
-            <div className="text-center">
-              <span className="text-sm font-bold text-cyan-400">{c.faqEyebrow}</span>
-              <h2 className="mt-3 text-3xl sm:text-4xl font-black text-white">{c.faqTitle}</h2>
-            </div>
+            <SectionHeading
+              index="06"
+              label={c.faqEyebrow}
+              title={c.faqTitle}
+            />
           </Reveal>
-          <div className="mt-12 space-y-4">
+          <div className="mt-10 space-y-3">
             {FAQS[locale].map((f, i) => (
               <Reveal key={i} delay={i * 60}>
-                <details className="group rounded-xl border border-white/10 bg-ink-900/60 overflow-hidden">
-                  <summary className="flex cursor-pointer items-center justify-between gap-4 px-6 py-5 font-bold text-white list-none [&::-webkit-details-marker]:hidden">
+                <details className="group overflow-hidden border border-white/10 bg-ink-900/60">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-bold text-white [&::-webkit-details-marker]:hidden">
                     {f.q}
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/5 text-cyan-400 transition-transform group-open:rotate-45">+</span>
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center bg-white/5 text-cyan-400 transition-transform group-open:rotate-45">
+                      +
+                    </span>
                   </summary>
-                  <p className="px-6 pb-6 text-slate-400 leading-8">{f.a}</p>
+                  <p className="px-6 pb-6 leading-8 text-slate-400">{f.a}</p>
                 </details>
               </Reveal>
             ))}
@@ -489,34 +533,34 @@ export default function HomePage() {
       {/* ============ CTA ============ */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-24">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-l from-cyan-500/15 via-ink-900 to-violet-500/15 p-10 sm:p-16 text-center">
+          <div className="editorial-panel relative overflow-hidden bg-gradient-to-l from-cyan-500/15 via-ink-900 to-violet-500/15 p-10 text-center sm:p-16">
             <div className="absolute -top-20 right-1/3 h-64 w-64 rounded-full bg-cyan-500/20 blur-[100px]" />
             <div className="relative">
-              <GraduationCap className="h-14 w-14 text-cyan-400 mx-auto mb-6" />
-              <h2 className="text-3xl sm:text-4xl font-black text-white leading-tight">{c.ctaTitle}</h2>
-              <p className="mt-4 text-lg text-slate-400 max-w-2xl mx-auto leading-8">{c.ctaLead}</p>
-              <div className="mt-8 flex flex-wrap justify-center gap-4">
-                <Link href="/curriculum" className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-cyan-400 to-violet-500 px-8 py-4 font-bold text-ink-950 shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-shadow">
+              <GraduationCap className="mx-auto mb-6 h-14 w-14 text-cyan-400" />
+              <h2 className="editorial-title text-3xl leading-tight text-white sm:text-5xl">{c.ctaTitle}</h2>
+              <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-slate-400">{c.ctaLead}</p>
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
+                <Link href="/curriculum" className="editorial-cta inline-flex items-center gap-2 bg-gradient-to-l from-cyan-400 to-violet-500 px-8 py-4 font-bold text-ink-950 shadow-lg shadow-cyan-500/25 transition-shadow hover:shadow-cyan-500/40">
                   {c.ctaLesson}
                   <ArrowLeft className="h-5 w-5 ltr:rotate-180" />
                 </Link>
-                <Link href="/sources" className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-8 py-4 font-bold text-white hover:bg-white/10 transition-colors">
+                <Link href="/sources" className="editorial-cta inline-flex items-center gap-2 border border-white/15 bg-white/5 px-8 py-4 font-bold text-white transition-colors hover:bg-white/10">
                   <Github className="h-5 w-5" />
                   {c.ctaSources}
                 </Link>
-                <Link href="/books" className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-8 py-4 font-bold text-cyan-200 hover:bg-cyan-500/20 transition-colors">
+                <Link href="/books" className="editorial-cta inline-flex items-center gap-2 border border-cyan-500/30 bg-cyan-500/10 px-8 py-4 font-bold text-cyan-200 transition-colors hover:bg-cyan-500/20">
                   <BookOpen className="h-5 w-5" />
                   {c.ctaBooks}
                 </Link>
               </div>
               <div className="mt-6 flex flex-wrap justify-center gap-2 text-xs text-slate-500">
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/5 px-3 py-1">
+                <span className="editorial-chip">
                   <CheckCircle2 className="h-3 w-3 text-emerald-400" /> {c.freeForever}
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/5 px-3 py-1">
+                <span className="editorial-chip">
                   <Brain className="h-3 w-3 text-cyan-400" /> {c.maryamGuides}
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/5 px-3 py-1">
+                <span className="editorial-chip">
                   <Timer className="h-3 w-3 text-emerald-400" /> {c.pomodoro}
                 </span>
               </div>
