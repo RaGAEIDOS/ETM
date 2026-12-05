@@ -5,6 +5,15 @@ Update after every task. If a session is interrupted, resume from here.
 
 **Updated**: 2026-12-05 · **Branch**: `main` (production, auto-deploys on push).
 
+## Site-wide editorial rollout (2026-12-05, done)
+
+1. Scope: the landing's dark editorial language now covers every hub, the logged-in home, the curriculum header and the core learning templates (stage, course, lesson, sidebar, nav, quiz, code blocks, curriculum accordion). Routes, progress, notes, the four themes, Terminal Lab behavior and the exact freeCodeCamp credit are unchanged.
+2. System: `app/globals.css` gains shared primitives (`editorial-panel`, `editorial-card`, `editorial-kicker`, `editorial-chip`, `editorial-grid`, `editorial-row`, `editorial-progress`, `editorial-link`, `editorial-cta`, `editorial-title`, `editorial-reveal`), the animated `site-atmosphere` aurora, gradient-text motion, progress shimmer, CTA sheen, header accent line, global radius sharpening (pills/avatars stay round) and `prefers-reduced-motion` fallbacks. `app/[locale]/layout.tsx` mounts the atmosphere and `site-main` shell.
+3. Pages: elzero, elzero-web, english, cs50x, linux, anahr, bigdata, freecodecamp, islamic-studies, books, sources, projects, playground, guide, the logged-in home and curriculum; `SectionHeading` was extended with `as` and `ReactNode` for reusable h1/section headers. `SiteHeader`/`SiteFooter` share the glass/border treatment.
+4. Compatibility: the quiz DOM contract (`div.space-y-5 > div`), `data-testid` values, `hero-accent` computed color, rose wrong-option class, centered/panel compositions and all copy were preserved. `editorial-card` is not applied over Tailwind gradient cards because its background shorthand would override them.
+5. Verification: `npm run typecheck` clean; `npm run lint` pre-existing warnings only; `npm run test:content -- --strict` PASS; `npm run test:unit` 181/181; `npm run build` PASS (2890 static pages); targeted E2E 230/230 and hub E2E 274/274 on chromium-desktop; visual review of all four themes at 1440 px plus mobile 390 px; no horizontal overflow at either width.
+6. Live verification (2026-12-05): `main` pushed at `e344fa5`; the Vercel deployment serves `site-atmosphere` and the editorial classes on `/landing`, `/en/landing`, `/curriculum`, `/en/curriculum`, `/elzero`, `/linux`, `/books`, `/learn/stage-1/elzero-fundamentals/zero-intro` and `/en/learn/stage-1/elzero-fundamentals/zero-intro`; `/freecodecamp` still carries the exact credit; every checked route returns 200.
+
 ## Editorial landing redesign — getartcraft-inspired (2026-12-05, done)
 
 1. Scope: `/landing` and `/en/landing` rebuilt around the dark editorial structure of getartcraft.com — structure and visual language only; every word, course, logo and icon is original ETM material. Routes, progress, notes, themes, the freeCodeCamp track and Terminal Lab are unchanged.
