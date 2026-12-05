@@ -118,6 +118,7 @@
   --shadow-card: 0 24px 60px -30px rgb(0 0 0 / 0.9);
   --radius-card: 1rem;
   --font-body: "Cairo", "Tajawal", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Archivo", "Inter", "Segoe UI", system-ui, sans-serif;
   --font-mono: "Fira Code", "JetBrains Mono", Consolas, monospace;
   --scanline-opacity: 0;
 }
@@ -628,6 +629,59 @@ html[data-theme="terminal"] .site-logo[data-logo-variant="single"] .site-logo-im
 
 .glow-cyan {
   box-shadow: 0 0 40px -10px rgb(var(--color-accent) / 0.5);
+}
+
+/* ---------- Editorial landing ---------- */
+/* Latin display type follows the reference's Archivo-like voice. Arabic keeps
+   Cairo's heavier, wider letterforms so the display class never looks cramped. */
+.landing-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+html[lang="ar"] .landing-display {
+  font-family: var(--font-body);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+
+/* The shared SiteLogo is a fixed-height header mark. On the landing hero it
+   becomes an edge-to-edge wordmark without duplicating the artwork. */
+.landing-wordmark .site-logo,
+.landing-wordmark .site-logo-picture {
+  width: 100%;
+}
+
+.landing-wordmark .site-logo-img {
+  width: 100%;
+  height: auto;
+}
+
+.landing-marquee {
+  animation: landing-marquee 38s linear infinite;
+}
+
+@keyframes landing-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+details[open] .faq-plus {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-marquee {
+    animation: none;
+  }
 }
 
 /* ---------- Hero banner (theme-token driven) ---------- */

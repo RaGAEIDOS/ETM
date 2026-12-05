@@ -2,7 +2,7 @@
 
 
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, Flame, User, ChevronDown } from "lucide-react";
+import { Menu, X, Flame, User, ChevronDown, ArrowUpRight } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import Link from "@/lib/i18n/navigation";
 import { useCanonicalPathname } from "@/lib/i18n/navigation";
@@ -54,6 +54,7 @@ const COPY = {
     projects: "المشاريع",
     glossary: "المصطلحات",
     books: "الكتب",
+    sources: "المصادر",
     dashboard: "لوحتي",
     signIn: "تسجيل الدخول",
     start: "ابدأ التعلم",
@@ -79,6 +80,7 @@ const COPY = {
     projects: "Projects",
     glossary: "Glossary",
     books: "Books",
+    sources: "Sources",
     dashboard: "Dashboard",
     signIn: "Sign in",
     start: "Start learning",
@@ -133,7 +135,11 @@ export default function SiteHeader() {
   const navAfterCourses = NAV.slice(2);
 
   return (
-    <header className="sticky top-0 z-50 glass border-b border-white/5">
+    <header
+      className={`sticky top-0 z-50 border-b ${
+        bare ? "border-white/15 bg-ink-950/90 backdrop-blur-xl" : "glass border-white/5"
+      }`}
+    >
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6">
         <div className="flex min-h-16 items-center justify-between gap-2 py-2">
           <Link href="/" className="flex items-center group shrink-0" aria-label="ETM — Education Technology Maryam">
@@ -142,6 +148,26 @@ export default function SiteHeader() {
               eager
             />
           </Link>
+
+          {bare && (
+            <nav
+              aria-label={c.menu}
+              className="hidden lg:flex items-center gap-6 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400"
+            >
+              <Link href="/curriculum" className="transition-colors hover:text-white">
+                {c.curriculum}
+              </Link>
+              <Link href="/freecodecamp" className="transition-colors hover:text-white">
+                {c.freecodecamp}
+              </Link>
+              <Link href="/islamic-studies" className="transition-colors hover:text-white">
+                {c.religious}
+              </Link>
+              <Link href="/sources" className="transition-colors hover:text-white">
+                {c.sources}
+              </Link>
+            </nav>
+          )}
 
           {!bare && (
             <div className="hidden lg:flex min-w-0 flex-1 items-center justify-start gap-0.5">
@@ -240,6 +266,15 @@ export default function SiteHeader() {
           <div className="flex items-center gap-2 shrink-0">
             <ThemeSwitcher className="hidden lg:block" />
             <LanguageSwitcher className="hidden sm:inline-flex" />
+            {bare && (
+              <Link
+                href="/curriculum"
+                className="hidden sm:inline-flex min-h-[44px] items-center gap-2 border border-white bg-white px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-ink-950 transition-colors hover:bg-cyan-300"
+              >
+                {c.start}
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+              </Link>
+            )}
             {ready && user ? (
               <Link
                 href="/profile"

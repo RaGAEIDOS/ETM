@@ -20,6 +20,7 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-body)"],
+        display: ["var(--font-display)"],
         mono: ["var(--font-mono)"],
       },
       colors: {
