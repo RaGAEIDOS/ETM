@@ -1168,6 +1168,18 @@ html[dir="rtl"] .editorial-link {
   transform: translateX(560%) skewX(-18deg);
 }
 
+/* Video players: YouTube's IFrame API REPLACES its mount node with a fixed
+   640x360 iframe, so the styled container no longer applies to it. Force the
+   resulting iframe (API or plain nocookie embed) to fill the 16:9 frame.
+   !important is deliberate: the API also writes width/height hints. */
+.etm-video-frame iframe {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+}
+
 /* Animated gradient text (existing .gradient-text markup, new motion). */
 .gradient-text {
   background-size: 200% auto;

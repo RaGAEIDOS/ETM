@@ -248,7 +248,7 @@ export default function FreecodecampVideoFacade({
 
   return (
     <div>
-      <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/10 bg-black">
+      <div className="etm-video-frame relative aspect-video w-full overflow-hidden rounded-2xl border border-white/10 bg-black">
         {stage === "loading" && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-slate-300">
             <Loader2 className="h-8 w-8 animate-spin text-emerald-400" />

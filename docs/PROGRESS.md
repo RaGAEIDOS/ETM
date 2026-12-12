@@ -5,6 +5,13 @@ Update after every task. If a session is interrupted, resume from here.
 
 **Updated**: 2026-12-12 · **Branch**: `main` (production, auto-deploys on push).
 
+## Video players fill their frames (2026-12-12, done)
+
+1. Bug: every click-to-load player shrank to a 640×360 box inside its wider 16:9 frame. Root cause: YouTube's IFrame API **replaces** the styled mount `<div>` with a plain `<iframe>` carrying fixed `width`/`height` attributes, so the container's `absolute inset-0` no longer applied. Affected all nine facades: Crash Courses, CS50x, freeCodeCamp, ElZero Web, English, Linux, @anaHr, Islamic Studies and Big Data.
+2. Fix: added the shared `.etm-video-frame` class to every playing wrapper and one rule in `app/globals.css` that forces any iframe inside it to `position:absolute; inset:0; width:100%; height:100%; border:0` (with `!important`, because the API writes size hints). Plain nocookie fallbacks get the same guarantee. No player logic, progress events, routes or embeds changed.
+3. Regression test: `tests/e2e/video-frame.spec.ts` stubs the IFrame API with its real DOM behaviour (replaces the mount node with a 640×360 iframe) and asserts the resulting iframe matches the frame's origin and size on all nine tracks. 9/9 on `chromium-desktop`, `mobile-chrome` and `webkit`.
+4. Gates: `npm run typecheck` clean; `npm run lint` pre-existing warnings only; `npm run test:content -- --strict` PASS; `npm run test:unit` 186/186; `npm run build` PASS. Visual check at 1440 px and 390 px confirms the player fills the frame edge to edge.
+
 ## Crash courses & computing-history documentaries (2026-12-12, done)
 
 1. Scope: new bilingual hub `/crash-courses` (Arabic default + `/en`) with four paths and 72 public YouTube videos. Crash Course Computer Science (all 40 numbered episodes from the official playlist), freeCodeCamp's nine Harvard CS50 intro lectures, 13 freeCodeCamp computer-science crash/full courses, and ten documentaries about operating systems, Unix, Linux, GNU and open-source history. No existing route, progress track, notes store, theme or credit was changed.
