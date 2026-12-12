@@ -18,6 +18,7 @@ export type Track =
   | "english"
   | "freecodecamp"
   | "cs50x"
+  | "crash-courses"
   | "elzero-web"
   | "linux"
   | "religious"
@@ -289,6 +290,8 @@ export interface DerivedProgress {
   /** freeCodeCamp engineering track lesson ids completed (fcc-el-01 … fcc-drv-06). */
   doneFreecodecampVideoIds: string[];
   doneCs50xVideoIds: string[];
+  /** Crash Courses & documentaries video ids completed. */
+  doneCrashCoursesVideoIds: string[];
   /** ElZero Web track (HTML/CSS/JS/TS/SASS/Git) lesson ids completed. */
   doneElzeroWebVideoIds: string[];
   /** Linux (Linuxtopia) video ids completed, Linux track. */
@@ -299,7 +302,7 @@ export interface DerivedProgress {
   doneAnahrVideoIds: string[];
   /** بالعربي Big Data lesson ids completed (bd-01 …). */
   doneBigdataVideoIds: string[];
-  /** cpp + elzero + english + freecodecamp + cs50x + elzero-web + linux + religious + anahr + bigdata lessons completed. */
+  /** cpp + elzero + english + freecodecamp + cs50x + crash-courses + elzero-web + linux + religious + anahr + bigdata lessons completed. */
   totalCompletions: number;
   minutesByDay: Record<string, number>;
   totalFocusMinutes: number;
@@ -334,6 +337,7 @@ const TRACKS: Track[] = [
   "english",
   "freecodecamp",
   "cs50x",
+  "crash-courses",
   "elzero-web",
   "linux",
   "religious",
@@ -356,6 +360,7 @@ export function deriveProgress(events: ProgressEvent[], opts: DeriveOptions = {}
   );
 
   const doneCs50x = new Set<string>();
+  const doneCrashCourses = new Set<string>();
   const doneCpp = new Set<string>();
   const doneElzero = new Set<string>();
   const doneEnglish = new Set<string>();
@@ -403,6 +408,7 @@ export function deriveProgress(events: ProgressEvent[], opts: DeriveOptions = {}
         else if (e.track === "english") doneEnglish.add(e.itemId);
         else if (e.track === "freecodecamp") doneFreecodecamp.add(e.itemId);
         else if (e.track === "cs50x") doneCs50x.add(e.itemId);
+        else if (e.track === "crash-courses") doneCrashCourses.add(e.itemId);
         else if (e.track === "elzero-web") doneElzeroWeb.add(e.itemId);
         else if (e.track === "linux") doneLinux.add(e.itemId);
         else if (e.track === "religious") doneReligious.add(e.itemId);
@@ -417,6 +423,7 @@ export function deriveProgress(events: ProgressEvent[], opts: DeriveOptions = {}
         else if (e.track === "english") doneEnglish.delete(e.itemId);
         else if (e.track === "freecodecamp") doneFreecodecamp.delete(e.itemId);
         else if (e.track === "cs50x") doneCs50x.delete(e.itemId);
+        else if (e.track === "crash-courses") doneCrashCourses.delete(e.itemId);
         else if (e.track === "elzero-web") doneElzeroWeb.delete(e.itemId);
         else if (e.track === "linux") doneLinux.delete(e.itemId);
         else if (e.track === "religious") doneReligious.delete(e.itemId);
@@ -476,6 +483,7 @@ export function deriveProgress(events: ProgressEvent[], opts: DeriveOptions = {}
   for (const id of Array.from(doneAnahr)) map[`anahr-${id}`] = true;
   for (const id of Array.from(doneBigdata)) map[`bigdata-${id}`] = true;
   for (const id of Array.from(doneFreecodecamp)) map[`fcc-${id}`] = true;
+  for (const id of Array.from(doneCrashCourses)) map[`crash-${id}`] = true;
 
   const weakTopics = Object.entries(perTopic)
     .filter(([, t]) => t.attempts >= 2 && t.total > 0)
@@ -505,6 +513,7 @@ export function deriveProgress(events: ProgressEvent[], opts: DeriveOptions = {}
     doneEnglishVideoIds: Array.from(doneEnglish),
     doneFreecodecampVideoIds: Array.from(doneFreecodecamp),
     doneCs50xVideoIds: Array.from(doneCs50x),
+    doneCrashCoursesVideoIds: Array.from(doneCrashCourses),
     doneElzeroWebVideoIds: Array.from(doneElzeroWeb),
     doneLinuxVideoIds: Array.from(doneLinux),
     doneReligiousLessonIds: Array.from(doneReligious),
@@ -516,6 +525,7 @@ export function deriveProgress(events: ProgressEvent[], opts: DeriveOptions = {}
       doneEnglish.size +
       doneFreecodecamp.size +
       doneCs50x.size +
+      doneCrashCourses.size +
       doneElzeroWeb.size +
       doneLinux.size +
       doneReligious.size +

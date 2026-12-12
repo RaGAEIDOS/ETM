@@ -1228,6 +1228,41 @@ function validateLinuxCourseSet(file, label, videos, expectedCount, idPattern, c
   console.log(`cs50x: ${lectures.length} lectures, ${problems.length} problem(s)`);
 }
 
+// ---------- Crash courses + documentaries (lib/crash-courses.ts) ----------
+{
+  const m = await importLib('lib/crash-courses.ts');
+  const problems = typeof m.crashCatalogueProblems === 'function' ? m.crashCatalogueProblems() : ['crashCatalogueProblems() missing'];
+  for (const p of problems) fail('lib/crash-courses.ts', -1, p);
+  const courses = m.CRASH_COURSES ?? [];
+  const videos = m.ALL_CRASH_VIDEOS ?? [];
+  if (courses.length !== 4) fail('lib/crash-courses.ts', -1, `expected 4 crash-course paths, got ${courses.length}`);
+  if (videos.length !== 72) fail('lib/crash-courses.ts', -1, `expected 72 crash-course videos, got ${videos.length}`);
+  if ((m.DOC_VIDEOS ?? []).length !== 10) fail('lib/crash-courses.ts', -1, 'expected exactly 10 documentaries');
+  const exactCredits = [m.CRASH_COURSES_CREDIT, m.FCC_CRASH_CREDIT, m.DOCUMENTARIES_CREDIT];
+  for (const credit of exactCredits) {
+    if (typeof credit !== 'string' || !credit.includes('not affiliated')) fail('lib/crash-courses.ts', -1, `missing non-affiliation credit: ${credit}`);
+  }
+  const routeFiles = [
+    'app/[locale]/crash-courses/page.tsx',
+    'app/[locale]/crash-courses/course/[course]/page.tsx',
+    'app/[locale]/crash-courses/[video]/page.tsx',
+    'components/crash-courses/CrashCourseCredit.tsx',
+    'components/crash-courses/CrashCourseVideoFacade.tsx',
+  ];
+  for (const rel of routeFiles) {
+    const p = path.join(cwd, ...rel.split('/'));
+    if (!fs.existsSync(p)) { fail(rel, -1, 'missing crash-course route/component file'); continue; }
+    const src = fs.readFileSync(p, 'utf8');
+    if (rel.includes('page.tsx') || rel.includes('CrashCourseCredit')) {
+      if (!src.includes('CrashCourseCredit') && !src.includes('CRASH_COURSES_CREDIT')) {
+        fail(rel, -1, 'crash-course page must render the exact credit component');
+      }
+    }
+    if (!src.includes('crash-courses')) fail(rel, -1, 'crash-course page/component must use the crash-courses track');
+  }
+  console.log(`crash-courses: ${courses.length} paths, ${videos.length} videos, ${problems.length} problem(s)`);
+}
+
 // ---------- internal links: app/ + components/ hrefs ----------
 {
   const { stageMetas } = await importLib('lib/stages.ts');
@@ -1290,6 +1325,9 @@ function validateLinuxCourseSet(file, label, videos, expectedCount, idPattern, c
       .map((e) => String(e.id)),
   );
   const { ANAHR_PLAYLISTS: anahrPlaylistsRaw, ANAHR_VIDEOS: anahrVideosRaw } = await importLib('lib/anahr.ts');
+  const { CRASH_COURSES: crashCoursesRaw, ALL_CRASH_VIDEOS: crashVideosRaw } = await importLib('lib/crash-courses.ts');
+  const crashCourseIds = new Set((crashCoursesRaw ?? []).map((c) => String(c.id)));
+  const crashVideoIds = new Set((crashVideosRaw ?? []).map((v) => String(v.id)));
   const { BIGDATA_PLAYLISTS: bigdataPlaylistsRaw, BIGDATA_VIDEOS: bigdataVideosRaw } = await importLib('lib/bigdata.ts');
   const bigdataPlaylistIds = new Set((bigdataPlaylistsRaw ?? []).map((p) => String(p.id)));
   const bigdataVideoIds = new Set((bigdataVideosRaw ?? []).map((v) => String(v.id)));
@@ -1300,7 +1338,9 @@ function validateLinuxCourseSet(file, label, videos, expectedCount, idPattern, c
   const paramChecks = {
     stage: (v, segs) => segs[0] === 'learn' && stageIds.has(segs[1]),
     course: (v, segs) =>
-      segs[0] === 'anahr'
+      segs[0] === 'crash-courses'
+        ? crashCourseIds.has(segs[2])
+        : segs[0] === 'anahr'
         ? anahrPlaylistIds.has(segs[1])
         : segs[0] === 'bigdata'
           ? bigdataPlaylistIds.has(segs[2])
@@ -1318,7 +1358,9 @@ function validateLinuxCourseSet(file, label, videos, expectedCount, idPattern, c
           courseStage.get(segs[2]) === segs[1] &&
           Boolean(lessonsByCourse.get(segs[2])?.has(segs[3])),
     video: (v, segs) =>
-      segs[0] === 'bigdata'
+      segs[0] === 'crash-courses'
+        ? crashVideoIds.has(segs[1])
+        : segs[0] === 'bigdata'
         ? bigdataVideoIds.has(segs[1])
         : segs[0] === 'cs50x'
           ? cs50xLectureIds.has(segs[1])

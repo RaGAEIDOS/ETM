@@ -16,6 +16,7 @@ import { allReligiousLessons, religiousCourses } from "@/lib/religious";
 import { SELF_DEVELOPMENT_BOOKS } from "@/lib/self-development";
 import { ANAHR_PLAYLISTS, orderedAnahrVideos } from "@/lib/anahr";
 import { BIGDATA_PLAYLISTS, BIGDATA_VIDEOS } from "@/lib/bigdata";
+import { ALL_CRASH_VIDEOS, CRASH_COURSES } from "@/lib/crash-courses";
 
 const BASE_URL = "https://etm-learning.vercel.app";
 
@@ -99,6 +100,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   orderedFreecodecampLessons.forEach((lesson) => {
     entries.push(entry(`/freecodecamp/${lesson.id}`, "monthly", 0.5));
+  });
+  entries.push(entry("/crash-courses", "weekly", 0.8));
+  CRASH_COURSES.forEach((course) => {
+    entries.push(entry(`/crash-courses/course/${course.id}`, "monthly", 0.6));
+  });
+  ALL_CRASH_VIDEOS.forEach((video) => {
+    entries.push(entry(`/crash-courses/${video.id}`, "monthly", 0.5));
   });
   entries.push(entry("/anahr", "weekly", 0.8));
   entries.push(entry("/anahr/quick-battle", "monthly", 0.5));

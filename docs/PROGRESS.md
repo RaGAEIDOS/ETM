@@ -3,7 +3,16 @@
 Single source of truth for the multi-phase master plan (`docs/MASTER_PROMPT.md`).
 Update after every task. If a session is interrupted, resume from here.
 
-**Updated**: 2026-12-05 · **Branch**: `main` (production, auto-deploys on push).
+**Updated**: 2026-12-12 · **Branch**: `main` (production, auto-deploys on push).
+
+## Crash courses & computing-history documentaries (2026-12-12, done)
+
+1. Scope: new bilingual hub `/crash-courses` (Arabic default + `/en`) with four paths and 72 public YouTube videos. Crash Course Computer Science (all 40 numbered episodes from the official playlist), freeCodeCamp's nine Harvard CS50 intro lectures, 13 freeCodeCamp computer-science crash/full courses, and ten documentaries about operating systems, Unix, Linux, GNU and open-source history. No existing route, progress track, notes store, theme or credit was changed.
+2. Data: `lib/crash-courses-data.ts` holds the verified video rows and original bilingual summaries/terms; `lib/crash-courses.ts` adds ids, watch URLs, exact non-affiliation credits (`CRASH_COURSES_CREDIT`, `FCC_CRASH_CREDIT`, `DOCUMENTARIES_CREDIT`), finders and `crashCatalogueProblems()`. Every item stays `reviewed: false`.
+3. Verification of sources: crash-course ids came from the official playlists via search-indexed metadata cross-checked with the Nerdfighteria Wiki; all ten documentary ids were checked through YouTube oEmbed on 2026-12-12. The real series has **40** episodes, not 46 — no episode was invented. Direct YouTube playback/duration/region checks remain UNVERIFIED (no API key, YouTube network-blocked here); thumbnails fall back to a plain click-to-load poster.
+4. Routes/UI: `app/[locale]/crash-courses/page.tsx`, `course/[course]/page.tsx` and `[video]/page.tsx` follow the editorial system. `CrashCourseVideoFacade` reuses the track's no-request-before-click nocookie embed, speed controls and resume from `video_progress` events; `CrashCourseCredit` renders each exact credit verbatim; `CrashCourseProgress` and `CrashCourseCompletion` use a new isolated `crash-courses` progress track (`lib/progress/core.ts`, `store.ts`). Header/footer/sitemap link the hub.
+5. Gates: `npm run typecheck` clean; `npm run lint` pre-existing warnings only; `npm run test:content -- --strict` PASS (4 paths / 72 videos / 10 documentaries, 0 problems); `npm run test:unit` 186/186; `npm run build` PASS (3,044 static pages, +154); E2E `tests/e2e/crash-courses.spec.ts` 5/5 chromium-desktop; visual review across all four themes at 1440 px and 390 px with no horizontal overflow.
+6. Rights: linking/embedding only — nothing downloaded, re-hosted or transcribed. Archival films remain with their filmmakers (J.T.S. Moore, Hannu Puttonen, PBS/Channel 4, WGBH/BBC), Computer History Museum and AT&T Archives material keeps its institutional attribution. No file was copied from a reference site.
 
 ## Site-wide editorial rollout (2026-12-05, done)
 

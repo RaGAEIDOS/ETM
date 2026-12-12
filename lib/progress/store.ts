@@ -319,6 +319,8 @@ export function toggleCompletion(track: Track, itemId: string, topic?: string): 
           ? stats.doneFreecodecampVideoIds.includes(itemId)
           : track === "cs50x"
           ? stats.doneCs50xVideoIds.includes(itemId)
+          : track === "crash-courses"
+          ? stats.doneCrashCoursesVideoIds.includes(itemId)
           : track === "linux"
             ? stats.doneLinuxVideoIds.includes(itemId)
             : track === "religious"
@@ -340,6 +342,7 @@ export function isItemDone(file: ProgressFile, track: Track, itemId: string): bo
   if (track === "english") return stats.doneEnglishVideoIds.includes(itemId);
   if (track === "freecodecamp") return stats.doneFreecodecampVideoIds.includes(itemId);
   if (track === "cs50x") return stats.doneCs50xVideoIds.includes(itemId);
+  if (track === "crash-courses") return stats.doneCrashCoursesVideoIds.includes(itemId);
   if (track === "linux") return stats.doneLinuxVideoIds.includes(itemId);
   if (track === "religious") return stats.doneReligiousLessonIds.includes(itemId);
   if (track === "anahr") return stats.doneAnahrVideoIds.includes(itemId);
@@ -506,7 +509,9 @@ export function useProgressStore(): ProgressStore {
 
   const isDone = useCallback(
     (track: Track, itemId: string) =>
-      track === "elzero"
+      track === "crash-courses"
+        ? stats.doneCrashCoursesVideoIds.includes(itemId)
+        : track === "elzero"
         ? stats.doneVideoIds.includes(itemId)
         : track === "english"
           ? stats.doneEnglishVideoIds.includes(itemId)
